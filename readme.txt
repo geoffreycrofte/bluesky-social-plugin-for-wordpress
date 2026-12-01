@@ -101,6 +101,14 @@ In the shortcodes below, the complete list of attributes is displayed. You can o
 - `layout`: override the default feed layout (values: `default`, `layout_2` or `compact`). Leave empty to use the global setting
 - `account_id`: the UUID of a specific account to display. Leave empty to use the active account (multi-account feature)
 
+=== AI Used ===
+
+This plugin is developed with the assistance of Claude, Anthropic's AI model, through Claude Code. Claude helps with writing code, investigating bugs, security reviews and translations.
+
+All of this happens under human control: the maintainer, Geoffrey Crofte, decides what is built, reviews and tests the changes, and is responsible for every release.
+
+Some translations are AI-assisted. If you spot a mistake in your language, please open an issue on GitHub.
+
 == Installation ==
 
 1. Install the plugin through the WordPress plugins screen directly.

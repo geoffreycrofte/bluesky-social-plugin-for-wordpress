@@ -7,3 +7,6 @@ tests/vendor/
 
 # Crash dumps (Git Bash / Cygwin)
 *.stackdump
+
+# Backup files
+*.bak
