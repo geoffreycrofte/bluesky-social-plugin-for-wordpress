@@ -4,3 +4,6 @@ phpunit.phar
 
 # Test dependencies
 tests/vendor/
+
+# Crash dumps (Git Bash / Cygwin)
+*.stackdump
