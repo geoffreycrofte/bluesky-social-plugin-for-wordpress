@@ -282,64 +282,91 @@ class BlueSky_Render_Front
      */
     public function render_bluesky_post_content($post)
     {
-        if (isset($post["facets"]) && is_array($post["facets"])) {
-            $text = $post["text"];
-            $replacements = [];
-            $replacement_length = 0;
-            $replacement = "";
+        $text = isset($post["text"]) ? (string) $post["text"] : "";
 
-            foreach ($post["facets"] as $facet) {
-                $start = $facet["index"]["byteStart"];
-                $end = $facet["index"]["byteEnd"];
-                $length = $end - $start;
-                $substring = substr($text, $start, $length);
-
-                if (
-                    $facet["features"][0]['$type'] ===
-                    "app.bsky.richtext.facet#link"
-                ) {
-                    $uri = $facet["features"][0]["uri"];
-                    $replacement =
-                        '<a href="' .
-                        esc_url($uri) .
-                        '">' .
-                        esc_html($substring) .
-                        "</a>";
-                } elseif (
-                    $facet["features"][0]['$type'] ===
-                    "app.bsky.richtext.facet#tag"
-                ) {
-                    $tag = $facet["features"][0]["tag"];
-                    $replacement =
-                        '<a href="https://bsky.app/hashtag/' .
-                        esc_attr($tag) .
-                        '">' .
-                        esc_html($substring) .
-                        "</a>";
-                }
-
-                $replacements[] = [
-                    "start" => $start + $replacement_length,
-                    "end" => $end + $replacement_length,
-                    "string" => $substring,
-                    "replacement" => $replacement,
-                ];
-
-                $replacement_length += strlen($replacement) - $length;
-            }
-
-            foreach ($replacements as $replacement) {
-                $text = substr_replace(
-                    $text,
-                    $replacement["replacement"],
-                    $replacement["start"],
-                    $replacement["end"] - $replacement["start"],
-                );
-            }
-            return nl2br($text);
-        } else {
-            return nl2br(esc_html($post["text"]));
+        if (empty($post["facets"]) || !is_array($post["facets"])) {
+            return nl2br(esc_html($text));
         }
+
+        // Keep only well-formed facets, in byte order, without overlaps.
+        $facets = [];
+        $text_length = strlen($text);
+        foreach ($post["facets"] as $facet) {
+            if (
+                !isset($facet["index"]["byteStart"], $facet["index"]["byteEnd"])
+            ) {
+                continue;
+            }
+            $start = (int) $facet["index"]["byteStart"];
+            $end = (int) $facet["index"]["byteEnd"];
+            if ($start < 0 || $end <= $start || $end > $text_length) {
+                continue;
+            }
+            $facets[] = [
+                "start" => $start,
+                "end" => $end,
+                "feature" => isset($facet["features"][0])
+                    ? $facet["features"][0]
+                    : [],
+            ];
+        }
+        usort($facets, function ($a, $b) {
+            return $a["start"] - $b["start"];
+        });
+
+        // Build the output segment by segment: every piece of post text is
+        // escaped, only the anchors generated here are trusted markup.
+        $html = "";
+        $cursor = 0;
+        foreach ($facets as $facet) {
+            if ($facet["start"] < $cursor) {
+                continue; // Overlapping facet.
+            }
+            $html .= esc_html(
+                substr($text, $cursor, $facet["start"] - $cursor),
+            );
+            $substring = substr(
+                $text,
+                $facet["start"],
+                $facet["end"] - $facet["start"],
+            );
+            $html .= $this->render_facet_markup($facet["feature"], $substring);
+            $cursor = $facet["end"];
+        }
+        $html .= esc_html(substr($text, $cursor));
+
+        return nl2br($html);
+    }
+
+    /**
+     * Render a single rich-text facet as a link, or as escaped text when the
+     * facet type is unknown or its target is unusable.
+     * @param array  $feature   First feature of the facet
+     * @param string $substring Text covered by the facet (raw, unescaped)
+     * @return string Safe HTML
+     */
+    private function render_facet_markup($feature, $substring)
+    {
+        $type = isset($feature['$type']) ? $feature['$type'] : "";
+        $href = "";
+
+        if ($type === "app.bsky.richtext.facet#link" && !empty($feature["uri"])) {
+            $href = esc_url($feature["uri"], ["http", "https"]);
+        } elseif ($type === "app.bsky.richtext.facet#tag" && !empty($feature["tag"])) {
+            $href = esc_url(
+                "https://bsky.app/hashtag/" . rawurlencode($feature["tag"]),
+            );
+        } elseif ($type === "app.bsky.richtext.facet#mention" && !empty($feature["did"])) {
+            $href = esc_url(
+                "https://bsky.app/profile/" . rawurlencode($feature["did"]),
+            );
+        }
+
+        if ($href === "") {
+            return esc_html($substring);
+        }
+
+        return '<a href="' . $href . '">' . esc_html($substring) . "</a>";
     }
 
     // Shortcode for BlueSky profile card

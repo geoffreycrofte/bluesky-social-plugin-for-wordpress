@@ -687,8 +687,23 @@ class BlueSky_API_Handler
     }
 
     /**
+     * Image types Bluesky accepts as blobs.
+     */
+    const ALLOWED_IMAGE_MIME_TYPES = [
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+    ];
+
+    /**
+     * Maximum image size read before upload (bytes).
+     */
+    const MAX_IMAGE_BYTES = 5242880; // 5 MB
+
+    /**
      * Upload an image to Bluesky as a blob
-     * @param string $image_url URL or path to the image
+     * @param string $image_url Absolute http(s) URL of the image
      * @return array|false Blob data on success, false on failure
      */
     private function upload_image_blob($image_url)
@@ -697,40 +712,12 @@ class BlueSky_API_Handler
             return false;
         }
 
-        // Get image data
-        $image_data = null;
-        $mime_type = null;
-
-        // Check if it's a local file path or URL
-        if (filter_var($image_url, FILTER_VALIDATE_URL)) {
-            // It's a URL, fetch it
-            $response = wp_remote_get($image_url, [
-                "timeout" => 15,
-            ]);
-            if (is_wp_error($response)) {
-                return false;
-            }
-            $image_data = wp_remote_retrieve_body($response);
-            $mime_type = wp_remote_retrieve_header($response, "content-type");
-        } else {
-            // It's a local file path
-            if (!file_exists($image_url)) {
-                return false;
-            }
-            $image_data = file_get_contents($image_url);
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mime_type = finfo_file($finfo, $image_url);
-            finfo_close($finfo);
-        }
-
-        if (empty($image_data)) {
+        $image = $this->load_image_for_upload($image_url);
+        if ($image === false) {
             return false;
         }
-
-        // Ensure mime type is set
-        if (empty($mime_type)) {
-            $mime_type = "image/jpeg"; // Default fallback
-        }
+        $image_data = $image["data"];
+        $mime_type = $image["mime"];
 
         // Upload blob to Bluesky
         $response = wp_remote_post(
@@ -761,6 +748,109 @@ class BlueSky_API_Handler
         }
 
         return $body["blob"];
+    }
+
+    /**
+     * Load image bytes for upload, safely.
+     *
+     * The URL comes from post content (first <img> src), so it is untrusted:
+     * - only absolute http(s) URLs are accepted, never filesystem paths;
+     * - images under this site's uploads directory are read from disk,
+     *   confined to that directory;
+     * - other URLs go through wp_safe_remote_get(), which refuses private
+     *   and loopback hosts, including after redirects;
+     * - the bytes themselves must be an allowed image type.
+     *
+     * @param string $image_url Image URL
+     * @return array{data:string,mime:string}|false
+     */
+    private function load_image_for_upload($image_url)
+    {
+        $image_url = is_string($image_url) ? trim($image_url) : "";
+        if (
+            $image_url === "" ||
+            !wp_http_validate_url($image_url) ||
+            !in_array(
+                strtolower((string) wp_parse_url($image_url, PHP_URL_SCHEME)),
+                ["http", "https"],
+                true,
+            )
+        ) {
+            return false;
+        }
+
+        $local_path = $this->resolve_uploads_path($image_url);
+        if ($local_path !== false) {
+            if (filesize($local_path) > self::MAX_IMAGE_BYTES) {
+                return false;
+            }
+            $image_data = file_get_contents($local_path);
+        } else {
+            $response = wp_safe_remote_get($image_url, [
+                "timeout" => 15,
+                "redirection" => 3,
+                "limit_response_size" => self::MAX_IMAGE_BYTES,
+            ]);
+            if (
+                is_wp_error($response) ||
+                wp_remote_retrieve_response_code($response) !== 200
+            ) {
+                return false;
+            }
+            $image_data = wp_remote_retrieve_body($response);
+        }
+
+        if (empty($image_data)) {
+            return false;
+        }
+
+        // Trust the bytes, not the extension or the Content-Type header.
+        $info = @getimagesizefromstring($image_data);
+        $mime_type = is_array($info) && !empty($info["mime"]) ? $info["mime"] : "";
+        if (!in_array($mime_type, self::ALLOWED_IMAGE_MIME_TYPES, true)) {
+            return false;
+        }
+
+        return ["data" => $image_data, "mime" => $mime_type];
+    }
+
+    /**
+     * Map a URL under this site's uploads directory to its file on disk.
+     * @param string $image_url Absolute image URL
+     * @return string|false Real path inside the uploads directory, or false
+     */
+    private function resolve_uploads_path($image_url)
+    {
+        $uploads = wp_get_upload_dir();
+        if (!empty($uploads["error"]) || empty($uploads["basedir"])) {
+            return false;
+        }
+
+        // Compare without scheme so http/https variants both match.
+        $strip_scheme = function ($url) {
+            return preg_replace("#^https?:#i", "", $url);
+        };
+        $base_url = trailingslashit($strip_scheme($uploads["baseurl"]));
+        $url_path = $strip_scheme(strtok($image_url, "?#"));
+
+        if (strpos($url_path, $base_url) !== 0) {
+            return false;
+        }
+
+        $relative = rawurldecode(substr($url_path, strlen($base_url)));
+        $base_dir = realpath($uploads["basedir"]);
+        $real_path = realpath($uploads["basedir"] . "/" . $relative);
+
+        if (
+            $base_dir === false ||
+            $real_path === false ||
+            !is_file($real_path) ||
+            strpos($real_path, $base_dir . DIRECTORY_SEPARATOR) !== 0
+        ) {
+            return false;
+        }
+
+        return $real_path;
     }
 
     /**
