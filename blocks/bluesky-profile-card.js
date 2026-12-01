@@ -161,16 +161,16 @@
     styles: [
       {
         name: "default",
-        label: __("Rounded"),
+        label: __("Rounded", "social-integration-for-bluesky"),
         isDefault: true,
       },
       {
         name: "outline",
-        label: __("Outline"),
+        label: __("Outline", "social-integration-for-bluesky"),
       },
       {
         name: "squared",
-        label: __("Squared"),
+        label: __("Squared", "social-integration-for-bluesky"),
       },
     ],
     attributes: {

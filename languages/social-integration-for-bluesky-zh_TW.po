@@ -1972,3 +1972,67 @@ msgstr "預覽："
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "（將使用標題與摘要）"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "連結至 Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "已經將這篇文章發佈到 Bluesky 了嗎？貼上網址即可連結。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "已經將這篇文章發佈到 Bluesky 了嗎？貼上貼文網址即可連結。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "Bluesky 貼文網址"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "例如：https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "貼文已連結！正在重新載入…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "網路錯誤，請再試一次。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "無法連結貼文。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "正在連結…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "無效的 nonce。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "權限不足。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "請提供 Bluesky 貼文的網址。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "無效的 Bluesky 網址。預期格式：https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "無法解析 Bluesky 帳號代稱，請檢查網址後再試一次。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "貼文連結成功。"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "展開"

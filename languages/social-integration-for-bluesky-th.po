@@ -1972,3 +1972,67 @@ msgstr "ตัวอย่าง:"
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "(จะใช้ชื่อเรื่องและข้อความย่อ)"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "เชื่อมโยงกับ Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "เผยแพร่โพสต์นี้บน Bluesky แล้วใช่ไหม วาง URL เพื่อเชื่อมโยง"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "เผยแพร่โพสต์นี้บน Bluesky แล้วใช่ไหม วาง URL ของโพสต์เพื่อเชื่อมโยง"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "URL ของโพสต์ Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "เช่น https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "เชื่อมโยงโพสต์แล้ว! กำลังโหลดใหม่…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "เครือข่ายผิดพลาด กรุณาลองใหม่อีกครั้ง"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "ไม่สามารถเชื่อมโยงโพสต์ได้"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "กำลังเชื่อมโยง…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "nonce ไม่ถูกต้อง"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "สิทธิ์ไม่เพียงพอ"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "กรุณาระบุ URL ของโพสต์ Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "URL ของ Bluesky ไม่ถูกต้อง รูปแบบที่ต้องการ: https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "ไม่สามารถระบุแฮนเดิล Bluesky ได้ กรุณาตรวจสอบ URL แล้วลองใหม่อีกครั้ง"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "เชื่อมโยงโพสต์สำเร็จ"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "แบบขยาย"

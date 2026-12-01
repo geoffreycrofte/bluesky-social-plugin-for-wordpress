@@ -1972,3 +1972,67 @@ msgstr "미리보기:"
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "(제목과 요약이 사용됩니다)"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "Bluesky에 연결"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "이 게시물을 이미 Bluesky에 게시하셨나요? URL을 붙여 넣어 연결하세요."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "이 게시물을 이미 Bluesky에 게시하셨나요? 게시물 URL을 붙여 넣어 연결하세요."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "Bluesky 게시물 URL"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "예: https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "게시물이 연결되었습니다! 새로 고치는 중…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "네트워크 오류입니다. 다시 시도해 주십시오."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "게시물을 연결하지 못했습니다."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "연결하는 중…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "잘못된 nonce입니다."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "권한이 부족합니다."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "Bluesky 게시물 URL을 입력해 주십시오."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "잘못된 Bluesky URL입니다. 예상 형식: https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "Bluesky 핸들을 확인할 수 없습니다. URL을 확인한 후 다시 시도해 주십시오."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "게시물이 연결되었습니다."
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "확장형"

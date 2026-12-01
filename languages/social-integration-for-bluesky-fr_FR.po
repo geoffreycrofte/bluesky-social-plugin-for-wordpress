@@ -1994,3 +1994,67 @@ msgstr "Aperçu :"
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "(Le titre et l'extrait seront utilisés)"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "Lier à Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "Cet article est déjà publié sur Bluesky ? Collez l'URL pour le lier."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "Cet article est déjà publié sur Bluesky ? Collez l'URL de la publication pour le lier."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "URL de la publication Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "ex. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "Publication liée ! Rechargement…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "Erreur réseau. Veuillez réessayer."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "Échec de la liaison de la publication."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "Liaison…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "Nonce invalide."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "Permissions insuffisantes."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "Veuillez fournir l'URL d'une publication Bluesky."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "URL Bluesky invalide. Format attendu : https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "Impossible de résoudre l'identifiant Bluesky. Vérifiez l'URL et réessayez."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "Publication liée avec succès."
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "Étendu"
