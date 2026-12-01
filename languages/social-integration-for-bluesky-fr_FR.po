@@ -1157,6 +1157,11 @@ msgstr "Suspendre toute syndication vers Bluesky. Lorsque cette option est activ
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Réglage de l'extension"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Préférence système"
 

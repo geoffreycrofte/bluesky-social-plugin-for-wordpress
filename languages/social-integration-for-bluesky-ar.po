@@ -1209,6 +1209,11 @@ msgstr "إيقاف جميع عمليات النشر على Bluesky مؤقتًا.
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "إعداد الإضافة"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "تفضيل النظام"
 

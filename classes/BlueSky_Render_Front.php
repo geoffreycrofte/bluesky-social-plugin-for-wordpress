@@ -172,7 +172,7 @@ class BlueSky_Render_Front
         $display_embeds = $attributes["displayembeds"];
         $no_replies = $attributes["noreplies"];
         $no_reposts = $attributes["noreposts"];
-        $theme = $attributes["theme"];
+        $theme = $this->resolve_theme($attributes["theme"]);
         $number_of_posts = $attributes["numberofposts"];
         $no_counters = $attributes["nocounters"];
         $account_id = $attributes["account_id"];
@@ -273,6 +273,27 @@ class BlueSky_Render_Front
 
         do_action("bluesky_after_post_list_markup", $posts);
         return ob_get_clean();
+    }
+
+    /**
+     * Resolve the colour theme to apply.
+     *
+     * An empty or unknown value (blocks left on "Plugin setting", bad
+     * shortcode input) falls back to the global setting, then to "system".
+     * Only whitelisted values are returned, so the result is safe to put
+     * in a class attribute.
+     *
+     * @param string $theme Requested theme
+     * @return string "light", "dark" or "system"
+     */
+    private function resolve_theme($theme)
+    {
+        $allowed = ["light", "dark", "system"];
+        if (in_array($theme, $allowed, true)) {
+            return $theme;
+        }
+        $global = $this->options["theme"] ?? "system";
+        return in_array($global, $allowed, true) ? $global : "system";
     }
 
     /**
@@ -414,7 +435,7 @@ class BlueSky_Render_Front
      */
     private function render_profile_compact($profile, $attributes, $is_fresh, $cache_timestamp)
     {
-        $theme = $attributes["theme"] ?? ($this->options["theme"] ?? "system");
+        $theme = $this->resolve_theme($attributes["theme"] ?? "");
 
         // Check for missing banner - set flag for gradient fallback
         $needs_gradient_fallback = empty($profile['banner']);
@@ -466,6 +487,8 @@ class BlueSky_Render_Front
      */
     public function render_bluesky_profile_card($attributes = [])
     {
+        $attributes["theme"] = $this->resolve_theme($attributes["theme"] ?? "");
+
         // Extract account_id for cache scoping
         $account_id = $attributes["account_id"] ?? "";
 

@@ -1090,10 +1090,18 @@ class BlueSky_API_Handler
         return array_map(function ($post) {
             $post = $post["post"];
 
+            // Images and link cards live in the embed itself, or, for a
+            // quote post with attached media (app.bsky.embed.recordWithMedia),
+            // in embed.media while embed.record holds the quoted post.
+            $media = $post["embed"] ?? [];
+            if (isset($media["media"]) && is_array($media["media"])) {
+                $media = $media["media"];
+            }
+
             // Extract embedded images
             $images = [];
-            if (isset($post["embed"]["images"])) {
-                foreach ($post["embed"]["images"] as $image) {
+            if (!empty($media["images"]) && is_array($media["images"])) {
+                foreach ($media["images"] as $image) {
                     // Detect GIF images via MIME type from Bluesky API
                     $is_gif = isset($image["image"]["mimeType"]) &&
                               $image["image"]["mimeType"] === "image/gif";
@@ -1108,28 +1116,16 @@ class BlueSky_API_Handler
                 }
             }
 
-            // Extract external media
+            // Extract external media (link card)
             $external_media = null;
-            if (isset($post["embed"]["external"])) {
+            if (!empty($media["external"]["uri"])) {
+                $external = $media["external"];
                 $external_media = [
-                    "uri" => $post["embed"]["external"]["uri"],
-                    "title" => $post["embed"]["external"]["title"] ?? "",
-                    "alt" => $post["embed"]["external"]["alt"] ?? "",
-                    "thumb" => $post["embed"]["external"]["thumb"] ?? "",
-                    "description" =>
-                        $post["embed"]["external"]["description"] ?? "",
-                ];
-            } elseif (isset($post["embed"]["media"])) {
-                $external_media = [
-                    "uri" => $post["embed"]["media"]["external"]["uri"],
-                    "title" =>
-                        $post["embed"]["media"]["external"]["title"] ?? "",
-                    "alt" => $post["embed"]["media"]["external"]["alt"] ?? "",
-                    "thumb" =>
-                        $post["embed"]["media"]["external"]["thumb"] ?? "",
-                    "description" =>
-                        $post["embed"]["media"]["external"]["description"] ??
-                        "",
+                    "uri" => $external["uri"],
+                    "title" => $external["title"] ?? "",
+                    "alt" => $external["alt"] ?? "",
+                    "thumb" => $external["thumb"] ?? "",
+                    "description" => $external["description"] ?? "",
                 ];
             }
 

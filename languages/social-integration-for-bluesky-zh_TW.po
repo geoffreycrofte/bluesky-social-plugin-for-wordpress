@@ -1144,6 +1144,11 @@ msgstr "暫停所有到 Bluesky 的同步。啟用後，不會將任何文章同
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "外掛設定"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "系統偏好"
 

@@ -1157,6 +1157,11 @@ msgstr "Bluesky'a tum sendikasyonu duraklatinin. Etkinlestirildiginde, hicbir go
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Eklenti ayarı"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Sistem Tercihi"
 

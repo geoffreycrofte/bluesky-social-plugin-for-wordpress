@@ -1157,6 +1157,11 @@ msgstr "Pausar toda sindicação para o Bluesky. Quando habilitado, nenhum post 
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Configuração do plugin"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Preferência do Sistema"
 

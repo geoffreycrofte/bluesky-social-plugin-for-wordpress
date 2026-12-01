@@ -1130,7 +1130,7 @@ msgstr "添加账户"
 
 #: classes/BlueSky_Settings_Service.php:900
 msgid "Click \"Save Changes\" to save the new account."
-msgstr "点击"保存更改"以保存新账户。"
+msgstr "点击“保存更改”以保存新账户。"
 
 #: classes/BlueSky_Settings_Service.php:921
 msgid "Automatically syndicate new posts to BlueSky. You can change this behaviour post by post while editing it."
@@ -1141,6 +1141,11 @@ msgid "Pause all syndication to Bluesky. When enabled, no posts will be syndicat
 msgstr "暂停所有到 Bluesky 的同步。启用后，将不会向任何账户同步文章。可用于维护或故障排除。"
 
 #: classes/BlueSky_Settings_Service.php:975
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "插件设置"
+
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
@@ -1486,7 +1491,7 @@ msgstr "动态布局"
 
 #: templates/admin/settings-page.php:419
 msgid "Pick the layout that suits you best. Be careful, some of them could come later, and with specific pre-defined options. (e.g. \"no-replies\" by default)"
-msgstr "选择最适合您的布局。请注意，部分布局可能会稍后推出，且附带特定的预设选项（例如默认"不显示回复"）。"
+msgstr "选择最适合您的布局。请注意，部分布局可能会稍后推出，且附带特定的预设选项（例如默认“不显示回复”）。"
 
 #: templates/admin/settings-page.php:428
 msgid "Default layout"

@@ -1157,6 +1157,11 @@ msgstr "Sospendi tutte le pubblicazioni su Bluesky. Quando attivo, nessun artico
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Impostazione del plugin"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Preferenza di sistema"
 

@@ -1157,6 +1157,11 @@ msgstr "Alle Übertragungen an Bluesky pausieren. Wenn aktiviert, werden keine B
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Plugin-Einstellung"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Systemeinstellung"
 

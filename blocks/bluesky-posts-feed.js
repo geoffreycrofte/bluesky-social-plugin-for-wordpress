@@ -114,6 +114,13 @@
             options: [
               {
                 label: __(
+                  "Plugin setting",
+                  "social-integration-for-bluesky",
+                ),
+                value: "",
+              },
+              {
+                label: __(
                   "System Preference",
                   "social-integration-for-bluesky",
                 ),
@@ -199,7 +206,7 @@
       },
       theme: {
         type: "string",
-        default: "system",
+        default: "", // Empty = follow the plugin setting.
       },
       numberofposts: {
         type: "integer",

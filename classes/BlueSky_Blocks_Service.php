@@ -143,7 +143,7 @@ class BlueSky_Blocks_Service
                 ],
                 "theme" => [
                     "type" => "string",
-                    "default" => "system",
+                    "default" => "", // Empty = follow the plugin setting.
                 ],
                 "numberofposts" => [
                     "type" => "integer",
@@ -206,7 +206,7 @@ class BlueSky_Blocks_Service
                 ],
                 "theme" => [
                     "type" => "string",
-                    "default" => "system",
+                    "default" => "", // Empty = follow the plugin setting.
                 ],
                 "classname" => [
                     "type" => "string",
