@@ -326,6 +326,34 @@ class BlueSky_Helpers {
     }
 
     /**
+     * Post types that can be linked to a Bluesky post and show its discussion
+     * ("Link to Bluesky" panel, Discussion metabox, discussion below the content).
+     * Syndication itself stays limited to posts.
+     *
+     * Filter "bluesky_discussion_post_types" to add custom post types, e.g.:
+     * add_filter('bluesky_discussion_post_types', fn($types) => [...$types, 'product']);
+     *
+     * @return string[]
+     */
+    public static function get_discussion_post_types() {
+        $types = apply_filters( 'bluesky_discussion_post_types', [ 'post', 'page' ] );
+        if ( ! is_array( $types ) ) {
+            return [ 'post' ];
+        }
+        return array_values( array_unique( array_filter( array_map( 'sanitize_key', $types ) ) ) );
+    }
+
+    /**
+     * Whether a post type supports the Bluesky link and discussion.
+     *
+     * @param string $post_type
+     * @return bool
+     */
+    public static function supports_discussion( $post_type ) {
+        return in_array( $post_type, self::get_discussion_post_types(), true );
+    }
+
+    /**
      * Normalize a Bluesky handle input.
      * If the value is an email address, return it as-is (Bluesky accepts email login).
      * If it contains a dot, assume it's a full handle.

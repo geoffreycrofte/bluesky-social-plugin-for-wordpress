@@ -165,13 +165,15 @@ No it is not. But I'm always happy when core team developers suggest new feature
 == Changelog ==
 
 = 2.5.0 =
+* **New Feature**
+ * Pages can show their Bluesky discussion too: link a page to a Bluesky post with the "Link to Bluesky" panel. Developers can add custom post types with the `bluesky_discussion_post_types` filter. (#65)
+* **Bug fix**
+ * An empty font size field now keeps the layout's own default size. Saving the settings used to force the generic size, enlarging the text of the compact profile card.
 * **Improvements**
  * The Styles settings preview the profile and feed layouts, and the theme, live, before saving.
  * The theme is now chosen with visual cards instead of a drop-down list.
  * Style editor: a "Custom font sizes" switch compares the preview with the default sizes. (#20)
  * Style editor: a "Reset to default sizes" button empties the font size fields. (#19)
-* **Bug fix**
- * An empty font size field now keeps the layout's own default size. Saving the settings used to force the generic size, enlarging the text of the compact profile card.
 
 = 2.4.0 =
 * **New Feature**
