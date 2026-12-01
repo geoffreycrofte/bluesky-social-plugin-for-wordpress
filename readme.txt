@@ -5,7 +5,7 @@ Tags: BlueSky, Syndicate, Profile, Feed
 Requires at least: 5.0
 Tested up to: 6.9.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,7 +164,7 @@ No it is not. But I'm always happy when core team developers suggest new feature
 
 == Changelog ==
 
-= Unreleased =
+= 2.4.0 =
 * **New Feature**
  * A "Load more" button can be displayed below the Post Feed (plugin setting, block option or `loadmore` shortcode attribute). Focus moves to the first new post and the result is announced to screen readers. (#36)
 * **Security**
@@ -356,6 +356,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+This update stops repeated sign-in attempts (and the Bluesky 2FA e-mails they trigger) after a failed connection, and adds an optional "Load more" button to the Post Feed. Updating is recommended.
 
 = 2.3.0 =
 This update fixes two security issues and a fatal error on the edit screen of syndicated posts. Updating is recommended.
