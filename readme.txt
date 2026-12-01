@@ -164,6 +164,21 @@ No it is not. But I'm always happy when core team developers suggest new feature
 
 == Changelog ==
 
+= Unreleased =
+* **New Feature**
+ * A "Load more" button can be displayed below the Post Feed (plugin setting, block option or `loadmore` shortcode attribute). Focus moves to the first new post and the result is announced to screen readers. (#36)
+* **Security**
+ * The post language attribute is now escaped in the Post Feed markup.
+* **Bug fix**
+ * A failed sign-in (wrong password, email 2FA code required, rate limit) is no longer retried on every page load, and parallel requests share a single sign-in attempt. This stops the flood of Bluesky 2FA emails. (#43)
+ * A handle entered with a leading "@" (@name.bsky.social) now works. (#35)
+ * The video attached to a quote post is now displayed in the Post Feed.
+ * The number of posts setting was ignored when only reposts were hidden.
+ * Post Feeds loaded asynchronously ignored the selected layout.
+ * The rate limit reset time is no longer displayed when it is already past.
+* **Improvements**
+ * Turkish translation: restored the missing diacritics.
+
 = 2.3.0 =
 * **Security**
  * Bluesky post text is now fully escaped when it contains links, hashtags or mentions (stored XSS).
