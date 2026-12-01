@@ -984,27 +984,33 @@ class BlueSky_Settings_Service
     public function render_theme_field()
     {
         $theme = $this->options["theme"] ?? "system";
-        echo '<select name="bluesky_settings[theme]" id="' .
-            esc_attr(BLUESKY_PLUGIN_OPTIONS . "_theme") .
-            '">';
-        echo '<option value="system" ' .
-            selected("system", $theme, false) .
-            ">" .
-            esc_html(
-                __("System Preference", "social-integration-for-bluesky"),
-            ) .
-            "</option>";
-        echo '<option value="light" ' .
-            selected("light", $theme, false) .
-            ">" .
-            esc_html(__("Light", "social-integration-for-bluesky")) .
-            "</option>";
-        echo '<option value="dark" ' .
-            selected("dark", $theme, false) .
-            ">" .
-            esc_html(__("Dark", "social-integration-for-bluesky")) .
-            "</option>";
-        echo "</select>";
+        $choices = [
+            "system" => __("System Preference", "social-integration-for-bluesky"),
+            "light" => __("Light", "social-integration-for-bluesky"),
+            "dark" => __("Dark", "social-integration-for-bluesky"),
+        ];
+        if (!isset($choices[$theme])) {
+            $theme = "system";
+        }
+
+        // Radio cards, like the layout choices. The swatch is decorative:
+        // the visible name carries the choice.
+        echo '<fieldset class="bluesky-social-integration-theme-options" aria-describedby="bluesky-theme-description">';
+        echo '<legend class="screen-reader-text">' .
+            esc_html__("Theme", "social-integration-for-bluesky") .
+            "</legend>";
+        foreach ($choices as $value => $label) {
+            $id = BLUESKY_PLUGIN_OPTIONS . "_theme_" . $value;
+            echo '<label for="' . esc_attr($id) . '">';
+            echo '<input type="radio" id="' . esc_attr($id) .
+                '" name="bluesky_settings[theme]" value="' . esc_attr($value) . '"' .
+                checked($value, $theme, false) . ">";
+            echo '<span class="bluesky-theme-swatch bluesky-theme-swatch-' . esc_attr($value) .
+                '" aria-hidden="true"><span></span><span></span><span></span></span>';
+            echo '<span class="bluesky-theme-name">' . esc_html($label) . "</span>";
+            echo "</label>";
+        }
+        echo "</fieldset>";
     }
 
     /**

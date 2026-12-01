@@ -2079,3 +2079,7 @@ msgstr "显示"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "隐藏"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "您的 Bluesky 区块的配色。“跟随系统”会跟随每位访客设备的浅色或深色模式。"

@@ -101,6 +101,87 @@
     });
 
     /**
+     * Live layout preview
+     * Each preview holds one rendering per layout; the layout radios
+     * show the matching one (hidden keeps the others out of the
+     * accessibility tree too).
+     */
+    document
+      .querySelectorAll("[data-bluesky-layout-previews]")
+      .forEach((group) => {
+        const radios = document.querySelectorAll(
+          'input[type="radio"][name="' +
+            group.dataset.blueskyLayoutPreviews +
+            '"]',
+        );
+        const previews = group.querySelectorAll(
+          "[data-bluesky-layout-preview]",
+        );
+        const show = (layout) => {
+          previews.forEach((preview) => {
+            preview.hidden = preview.dataset.blueskyLayoutPreview !== layout;
+          });
+        };
+
+        radios.forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) {
+              show(radio.value);
+            }
+          });
+          // The browser may restore an unsaved choice on reload.
+          if (radio.checked) {
+            show(radio.value);
+          }
+        });
+      });
+
+    /**
+     * Live theme preview
+     * Swaps the theme-* class of the preview cards. Cards loaded later
+     * (async placeholders) arrive with the saved theme: the observer
+     * applies the current choice to them too.
+     */
+    const themeRadios = document.querySelectorAll(
+      'input[type="radio"][name="bluesky_settings[theme]"]',
+    );
+    const stylesTab = document.getElementById("styles");
+
+    if (themeRadios.length && stylesTab) {
+      let currentTheme = "";
+      const applyTheme = () => {
+        if (!currentTheme) {
+          return;
+        }
+        stylesTab
+          .querySelectorAll(
+            ".bluesky-social-integration-last-post, .bluesky-social-integration-profile-card",
+          )
+          .forEach((card) => {
+            if (!card.classList.contains("theme-" + currentTheme)) {
+              card.classList.remove("theme-system", "theme-light", "theme-dark");
+              card.classList.add("theme-" + currentTheme);
+            }
+          });
+      };
+
+      themeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            currentTheme = radio.value;
+            applyTheme();
+          }
+        });
+      });
+
+      // Only child list changes: the class swap above does not retrigger it.
+      new MutationObserver(applyTheme).observe(stylesTab, {
+        childList: true,
+        subtree: true,
+      });
+    }
+
+    /**
      * Debug bar menu
      */
     const debugbtn = document.querySelector(".bluesky-open-button");

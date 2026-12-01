@@ -2102,3 +2102,7 @@ msgstr "Exibir"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "Ocultar"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "Cores dos seus blocos do Bluesky. “Preferência do Sistema” segue o modo claro ou escuro do dispositivo de cada visitante."

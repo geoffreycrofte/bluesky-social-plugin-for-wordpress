@@ -269,6 +269,103 @@
     outline-offset: 2px;
 }
 
+/* Theme choice: radio cards, same pattern as the layout options */
+.bluesky-social-integration-theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+}
+
+.bluesky-social-integration-theme-options label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.bluesky-social-integration-theme-options label input {
+    position: absolute;
+    opacity: 0.01;
+}
+
+.bluesky-theme-swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 150px;
+    height: 96px;
+    padding: 0 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    opacity: 0.8;
+    transition: border-color .3s, box-shadow .3s, opacity .3s;
+}
+
+.bluesky-theme-swatch span {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: #8b98a5;
+}
+
+.bluesky-theme-swatch span:first-child {
+    width: 45%;
+    background: var(--primary);
+}
+
+.bluesky-theme-swatch span:last-child {
+    width: 70%;
+}
+
+.bluesky-theme-swatch-light {
+    background: #fff;
+}
+
+.bluesky-theme-swatch-light span:not(:first-child) {
+    background: #cfd9de;
+}
+
+.bluesky-theme-swatch-dark {
+    background: #161e27;
+}
+
+.bluesky-theme-swatch-dark span:not(:first-child) {
+    background: #4b5a69;
+}
+
+.bluesky-theme-swatch-system {
+    background: linear-gradient(135deg, #fff 50%, #161e27 50%);
+}
+
+/* Selected: thicker border and bold name, not color alone */
+.bluesky-social-integration-theme-options input:checked ~ .bluesky-theme-swatch {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+    opacity: 1;
+}
+
+.bluesky-social-integration-theme-options input:checked ~ .bluesky-theme-name {
+    font-weight: 600;
+}
+
+.bluesky-social-integration-theme-options input:focus-visible ~ .bluesky-theme-swatch {
+    outline: 2px dotted var(--primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bluesky-theme-swatch {
+        transition: none;
+    }
+}
+
 /* Interactive Editor */
 .bluesky-social-integration-admin-content .bluesky-social-integration-large-content {
     max-width: 1200px;
@@ -285,6 +382,15 @@
     display: flex;
     justify-content: center;
     flex-basis: 100%;
+}
+
+/*
+ * Layout preview wrapper: transparent to the flex layout, so the card
+ * stays the flex item and keeps its width. Not applied when hidden,
+ * otherwise it would override the [hidden] display: none.
+ */
+.bluesky-layout-preview:not([hidden]) {
+    display: contents;
 }
 
 .bluesky-social-integration-interactive-editor {

@@ -2102,3 +2102,7 @@ msgstr "Göster"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "Gizle"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "Bluesky bloklarınızın renkleri. \"Sistem Tercihi\", her ziyaretçinin cihazındaki açık veya koyu modu izler."

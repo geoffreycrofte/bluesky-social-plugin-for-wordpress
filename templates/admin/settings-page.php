@@ -86,6 +86,23 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
 
             $style_feed_layout = $this->options["styles"]["feed_layout"] ?? "default";
             $style_profile_layout = $this->options["styles"]["profile_layout"] ?? "default";
+
+            /**
+             * Live layout preview: one rendering per layout, only the selected
+             * one is shown. The layout radios switch them (bluesky-social-admin.js).
+             *
+             * @param string $shortcode Shortcode name.
+             * @param array  $layouts   Layout values, as in the radio buttons.
+             * @param string $current   Saved layout.
+             */
+            $render_layout_previews = function ($shortcode, $layouts, $current) {
+                $active = in_array($current, $layouts, true) ? $current : $layouts[0];
+                foreach ($layouts as $layout) {
+                    echo '<div class="bluesky-layout-preview" data-bluesky-layout-preview="' . esc_attr($layout) . '"' . ($layout === $active ? "" : " hidden") . ">";
+                    echo do_shortcode("[" . $shortcode . ' layout="' . $layout . '"]');
+                    echo "</div>";
+                }
+            };
             ?>
 
             <div id="styles" aria-hidden="false" class="bluesky-social-integration-admin-content">
@@ -108,20 +125,12 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
                     "social-integration-for-bluesky",
                 ); ?></h3>
 
-                <table class="form-table" role="presentation">
-                    <tbody>
-                        <tr>
-                            <th scope="row">
-                                <label for="<?php echo esc_attr(BLUESKY_PLUGIN_OPTIONS . '_theme'); ?>">
-                                    <?php echo esc_html__("Theme", "social-integration-for-bluesky"); ?>
-                                </label>
-                            </th>
-                            <td>
-                                <?php $this->render_theme_field(); ?>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p id="bluesky-theme-description"><?php echo esc_html__(
+                    "Colors of your Bluesky blocks. \u{201C}System Preference\u{201D} follows the light or dark mode of each visitor's device.",
+                    "social-integration-for-bluesky",
+                ); ?></p>
+
+                <?php $this->render_theme_field(); ?>
 
                 <?php submit_button(
                     null,
@@ -198,10 +207,8 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
 
                 <div class="bluesky-social-integration-large-content">
                     <section class="bluesky-social-integration-interactive" aria-label="[bluesky_profile]">
-                        <div class="bluesky-social-integration-interactive-visual">
-                            <?php echo do_shortcode(
-                                "[bluesky_profile]",
-                            ); ?>
+                        <div class="bluesky-social-integration-interactive-visual" data-bluesky-layout-previews="bluesky_settings[styles][profile_layout]">
+                            <?php $render_layout_previews("bluesky_profile", ["default", "compact"], $style_profile_layout); ?>
                         </div>
                         <div class="bluesky-social-integration-interactive-editor">
                             <?php
@@ -459,10 +466,8 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
 
                 <div class="bluesky-social-integration-large-content">
                     <section class="bluesky-social-integration-interactive" aria-label="[bluesky_last_posts]">
-                        <div class="bluesky-social-integration-interactive-visual">
-                            <?php echo do_shortcode(
-                                "[bluesky_last_posts]",
-                            ); ?>
+                        <div class="bluesky-social-integration-interactive-visual" data-bluesky-layout-previews="bluesky_settings[styles][feed_layout]">
+                            <?php $render_layout_previews("bluesky_last_posts", ["default", "layout_2"], $style_feed_layout); ?>
                         </div>
                         <div class="bluesky-social-integration-interactive-editor">
                             <?php
