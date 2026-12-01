@@ -698,9 +698,13 @@ body.block-editor-page .wp-block-bluesky-social-posts a {
     border-radius: 999px !important;
     background: transparent !important;
     color: var(--bluesky-card-txt-alt) !important;
-    font: inherit;
+    font-family: inherit;
+    /* Same size as the post text: themes often enlarge buttons */
+    font-size: var(--bluesky-posts-custom-post-content-fs, 15px) !important;
     font-weight: 600;
     line-height: 1.4;
+    text-transform: none !important;
+    letter-spacing: normal !important;
     cursor: pointer;
 }
 
@@ -717,7 +721,11 @@ body.block-editor-page .wp-block-bluesky-social-posts a {
     cursor: progress;
 }
 
-/* Kept in the page (live region), only collapsed while empty */
+/*
+ * Kept in the page (live region), only collapsed while empty.
+ * "More posts loaded." is visible on screen already: announced only
+ * (see .screen-reader-text above); end and error messages stay visible.
+ */
 .bluesky-social-integration-load-more-status {
     margin: 8px 0 0 !important;
     color: var(--bluesky-card-txt-alt) !important;

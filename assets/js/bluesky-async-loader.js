@@ -236,15 +236,13 @@
                 if (finished) {
                     // Nothing left: the button goes, the focus must not.
                     button.parentNode.removeChild(button);
+                    // Visible: explains why the button disappeared.
                     focusPost(firstNew || list.lastElementChild);
-                    setStatus(
-                        status,
-                        (data.data.count ? blueskyAsync.i18n.loadMoreDone + " " : "") +
-                            blueskyAsync.i18n.loadMoreEnd
-                    );
+                    setStatus(status, blueskyAsync.i18n.loadMoreEnd);
                 } else {
+                    // The new posts are visible: announced only.
                     focusPost(firstNew);
-                    setStatus(status, blueskyAsync.i18n.loadMoreDone);
+                    setStatus(status, blueskyAsync.i18n.loadMoreDone, true);
                 }
             })
             .catch(function () {
@@ -264,8 +262,13 @@
         }
     }
 
-    function setStatus(status, message) {
+    /**
+     * Write a message in the live region. announceOnly keeps it for
+     * screen readers (visually hidden) when the screen already shows it.
+     */
+    function setStatus(status, message, announceOnly) {
         if (status) {
+            status.classList.toggle("screen-reader-text", !!announceOnly);
             status.textContent = message;
         }
     }
