@@ -142,6 +142,10 @@ class BlueSky_Assets_Service
                     "connectionCheckFailed" => __("Could not check connection status.", "social-integration-for-bluesky"),
                     "contentLoadFailed" => __("Unable to load Bluesky content.", "social-integration-for-bluesky"),
                     "connectionFallback" => __("Connection failed:", "social-integration-for-bluesky"),
+                    "loadMoreLoading" => __("Loading\u{2026}", "social-integration-for-bluesky"),
+                    "loadMoreDone" => __("More posts loaded.", "social-integration-for-bluesky"),
+                    "loadMoreEnd" => __("All recent posts are displayed.", "social-integration-for-bluesky"),
+                    "loadMoreFailed" => __("Could not load more posts. Please try again.", "social-integration-for-bluesky"),
                 ],
             ]);
 

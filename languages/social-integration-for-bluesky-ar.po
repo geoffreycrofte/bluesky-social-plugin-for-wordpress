@@ -2146,3 +2146,47 @@ msgstr "تم ربط المنشور بنجاح."
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "موسّع"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "تحميل المزيد من المنشورات"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "تم تحميل المزيد من المنشورات."
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "تم عرض جميع المنشورات الحديثة."
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "تعذّر تحميل المزيد من المنشورات. يرجى المحاولة مرة أخرى."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "عرض زر «تحميل المزيد»"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "عند التفعيل، يتيح زر أسفل الموجز للزوار تحميل المزيد من منشوراتك الحديثة دون مغادرة موقعك."
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "ما إذا كان سيتم عرض زر «تحميل المزيد» أسفل المنشورات. القيمة الافتراضية هي إعداد الإضافة."
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "زر «تحميل المزيد»"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "إظهار"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "إخفاء"

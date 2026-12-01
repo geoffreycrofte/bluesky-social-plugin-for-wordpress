@@ -139,6 +139,14 @@ class BlueSky_Plugin_Setup
             $this->ajax,
             "ajax_async_posts",
         ]);
+        add_action("wp_ajax_bluesky_load_more_posts", [
+            $this->ajax,
+            "ajax_load_more_posts",
+        ]);
+        add_action("wp_ajax_nopriv_bluesky_load_more_posts", [
+            $this->ajax,
+            "ajax_load_more_posts",
+        ]);
         add_action("wp_ajax_bluesky_async_profile", [
             $this->ajax,
             "ajax_async_profile",

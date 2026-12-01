@@ -2036,3 +2036,47 @@ msgstr "เชื่อมโยงโพสต์สำเร็จ"
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "แบบขยาย"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "โหลดโพสต์เพิ่มเติม"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "กำลังโหลด…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "โหลดโพสต์เพิ่มเติมแล้ว"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "แสดงโพสต์ล่าสุดทั้งหมดแล้ว"
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "ไม่สามารถโหลดโพสต์เพิ่มเติมได้ กรุณาลองใหม่อีกครั้ง"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "แสดงปุ่ม \"โหลดเพิ่มเติม\""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "เมื่อเลือก ปุ่มใต้ฟีดจะให้ผู้เยี่ยมชมโหลดโพสต์ล่าสุดของคุณเพิ่มเติมได้โดยไม่ต้องออกจากเว็บไซต์"
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "จะแสดงปุ่ม \"โหลดเพิ่มเติม\" ใต้โพสต์หรือไม่ ค่าเริ่มต้นคือการตั้งค่าของปลั๊กอิน"
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "ปุ่ม \"โหลดเพิ่มเติม\""
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "แสดง"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "ซ่อน"

@@ -2035,3 +2035,47 @@ msgstr "帖子关联成功。"
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "展开"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "加载更多帖子"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "正在加载…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "已加载更多帖子。"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "已显示所有近期帖子。"
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "无法加载更多帖子，请重试。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "显示“加载更多”按钮"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "勾选后，动态下方会显示一个按钮，访客无需离开您的网站即可加载更多近期帖子。"
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "是否在帖子下方显示“加载更多”按钮。默认使用插件设置。"
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "“加载更多”按钮"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "显示"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "隐藏"

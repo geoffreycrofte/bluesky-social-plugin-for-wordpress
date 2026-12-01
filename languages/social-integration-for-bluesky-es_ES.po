@@ -2058,3 +2058,47 @@ msgstr "Publicación vinculada correctamente."
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "Ampliado"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "Cargar más publicaciones"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "Se han cargado más publicaciones."
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "Se muestran todas las publicaciones recientes."
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "No se han podido cargar más publicaciones. Por favor, inténtalo de nuevo."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "Mostrar un botón «Cargar más»"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "Si se marca, un botón bajo tu feed permite a los visitantes cargar más publicaciones recientes sin salir de tu sitio."
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "Si se muestra un botón «Cargar más» bajo las publicaciones. Por defecto, el ajuste del plugin."
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "Botón «Cargar más»"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "Mostrar"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "Ocultar"

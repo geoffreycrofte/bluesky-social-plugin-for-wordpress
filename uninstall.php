@@ -51,7 +51,8 @@ $wpdb->query(
      OR option_name LIKE '_transient_bluesky_logout_%'
      OR option_name LIKE '_transient_timeout_bluesky_logout_%'
      OR option_name LIKE '_transient_bluesky_refreshing_%'
-     OR option_name LIKE '_transient_timeout_bluesky_refreshing_%'"
+     OR option_name LIKE '_transient_timeout_bluesky_refreshing_%'
+     OR option_name LIKE 'bluesky\\_auth\\_lock%'"
 );
 
 // =============================================================================

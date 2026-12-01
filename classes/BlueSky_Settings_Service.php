@@ -188,6 +188,7 @@ class BlueSky_Settings_Service
         $sanitized["no_embeds"] = isset($input["no_embeds"]) ? 1 : 0;
         $sanitized["no_reposts"] = isset($input["no_reposts"]) ? 1 : 0;
         $sanitized["no_counters"] = isset($input["no_counters"]) ? 1 : 0;
+        $sanitized["load_more"] = isset($input["load_more"]) ? 1 : 0;
         $sanitized["theme"] = isset($input["theme"])
             ? sanitize_text_field($input["theme"])
             : "system";
@@ -513,6 +514,14 @@ class BlueSky_Settings_Service
                 "callback" => "render_no_counters_field",
                 "section" => "bluesky_customization_settings",
             ],
+            "bluesky_load_more" => [
+                "label" => __(
+                    "Display a \"Load more\" button",
+                    "social-integration-for-bluesky",
+                ),
+                "callback" => "render_load_more_field",
+                "section" => "bluesky_customization_settings",
+            ],
             "bluesky_cache_duration" => [
                 "label" => __(
                     "Cache Duration",
@@ -653,7 +662,7 @@ class BlueSky_Settings_Service
             esc_attr(BLUESKY_PLUGIN_OPTIONS . "_handle") .
             '" name="bluesky_settings[handle]" value="' .
             esc_attr($handle) .
-            '" aria-describedby="bluesky-handle-description" />';
+            '" placeholder="user.bsky.social" autocomplete="username" aria-describedby="bluesky-handle-description" />';
         echo '<p class="description" id="bluesky-handle-description">' .
             esc_html(
                 __(
@@ -1101,6 +1110,28 @@ class BlueSky_Settings_Service
             esc_html(
                 __(
                     "If checked, like, repost, reply, and quote counters won't be displayed in your feed.",
+                    "social-integration-for-bluesky",
+                ),
+            ) .
+            "</span>";
+    }
+
+    /**
+     * Render "Load more" field
+     */
+    public function render_load_more_field()
+    {
+        $load_more = $this->options["load_more"] ?? 0;
+
+        echo '<input id="' .
+            esc_attr(BLUESKY_PLUGIN_OPTIONS . "_load_more") .
+            '" type="checkbox" name="bluesky_settings[load_more]" value="1" ' .
+            checked(1, $load_more, false) .
+            ' aria-describedby="bluesky-load_more-desc" />';
+        echo '<span class="description bluesky-description" id="bluesky-load_more-desc">' .
+            esc_html(
+                __(
+                    "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site.",
                     "social-integration-for-bluesky",
                 ),
             ) .

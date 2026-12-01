@@ -2055,3 +2055,47 @@ msgstr ""
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr ""
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr ""
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr ""
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr ""
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr ""
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr ""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr ""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr ""
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr ""
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr ""
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr ""
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr ""

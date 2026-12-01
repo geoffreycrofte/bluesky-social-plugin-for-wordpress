@@ -2036,3 +2036,47 @@ msgstr "貼文連結成功。"
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "展開"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "載入更多貼文"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "正在載入…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "已載入更多貼文。"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "已顯示所有近期貼文。"
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "無法載入更多貼文，請再試一次。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "顯示「載入更多」按鈕"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "勾選後，動態下方會顯示一個按鈕，訪客不必離開您的網站即可載入更多近期貼文。"
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "是否在貼文下方顯示「載入更多」按鈕。預設為外掛設定。"
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "「載入更多」按鈕"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "顯示"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "隱藏"

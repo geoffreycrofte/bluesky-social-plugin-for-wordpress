@@ -76,6 +76,28 @@ class BlueSky_Helpers {
     }
 
     /**
+     * Key of the transient remembering a failed sign-in (see BlueSky_API_Handler::authenticate()).
+     *
+     * @param string|null $account_id Account UUID, or null for single-account mode
+     * @return string
+     */
+    public function get_auth_failure_transient_key($account_id = null) {
+        $base = BLUESKY_PLUGIN_TRANSIENT . '-auth-failure';
+        return $account_id ? $base . '-' . $account_id : $base;
+    }
+
+    /**
+     * Name of the option used as a "sign-in in progress" lock.
+     *
+     * @param string|null $account_id Account UUID, or null for single-account mode
+     * @return string
+     */
+    public function get_auth_lock_option_name($account_id = null) {
+        $base = 'bluesky_auth_lock';
+        return $account_id ? $base . '_' . $account_id : $base;
+    }
+
+    /**
      * Check if encryption is available
      * 
      * @return bool True if encryption is available
@@ -311,7 +333,8 @@ class BlueSky_Helpers {
      * @return string Normalized handle
      */
     public static function normalize_handle( $handle ) {
-        $handle = trim( $handle );
+        // People often paste their handle as displayed in the app: "@user.bsky.social".
+        $handle = ltrim( trim( $handle ), '@' );
         if ( empty( $handle ) ) {
             return '';
         }

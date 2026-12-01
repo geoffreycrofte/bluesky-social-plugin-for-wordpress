@@ -108,6 +108,28 @@
             },
           }),
           el(SelectControl, {
+            key: "loadmore-select",
+            label: __("“Load more” button", "social-integration-for-bluesky"),
+            value: attributes.loadmore,
+            options: [
+              {
+                label: __("Plugin setting", "social-integration-for-bluesky"),
+                value: "",
+              },
+              {
+                label: __("Show", "social-integration-for-bluesky"),
+                value: "true",
+              },
+              {
+                label: __("Hide", "social-integration-for-bluesky"),
+                value: "false",
+              },
+            ],
+            onChange: function (value) {
+              setAttributes({ loadmore: value });
+            },
+          }),
+          el(SelectControl, {
             key: "theme-select",
             label: __("Theme", "social-integration-for-bluesky"),
             value: attributes.theme,
@@ -205,6 +227,10 @@
         default: false,
       },
       theme: {
+        type: "string",
+        default: "", // Empty = follow the plugin setting.
+      },
+      loadmore: {
         type: "string",
         default: "", // Empty = follow the plugin setting.
       },

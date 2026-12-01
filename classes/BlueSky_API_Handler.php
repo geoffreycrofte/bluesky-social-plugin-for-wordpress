@@ -213,73 +213,291 @@ class BlueSky_API_Handler
             return $this->authenticate($force);
         }
 
-        // No valid tokens,
-        // or forced authentication,
-        // then proceed with full authentication
-        $password = $this->options["app_password"];
-        $password = $helpers->bluesky_decrypt($password);
-
-        $response = wp_remote_post(
-            $this->bluesky_api_url . "com.atproto.server.createSession",
-            [
-                "timeout" => 15,
-                "body" => wp_json_encode([
-                    "identifier" => $this->options["handle"],
-                    "password" => $password,
-                ]),
-                "headers" => [
-                    "Content-Type" => "application/json",
-                ],
-            ],
+        // No valid tokens, or forced authentication: full sign-in.
+        //
+        // A failed sign-in is costly for the user: with an account password,
+        // Bluesky e-mails a 2FA code on every attempt, and createSession has a
+        // strict rate limit (per 5 minutes and per day). So known-bad
+        // credentials are not retried for a while, and only one request signs
+        // in at a time (a page load fires several AJAX calls in parallel).
+        $identifier = BlueSky_Helpers::normalize_handle(
+            (string) $this->options["handle"],
         );
+        $credentials_hash = hash(
+            "sha256",
+            $identifier . "|" . $this->options["app_password"],
+        );
+        $failure_key = $helpers->get_auth_failure_transient_key($this->account_id);
+        $lock = $helpers->get_auth_lock_option_name($this->account_id);
 
-        if (is_wp_error($response)) {
-            $this->last_auth_error = [
-                "code" => "NetworkError",
-                "message" => $response->get_error_message(),
-                "status" => 0,
-            ];
+        if (!$force && $this->load_auth_failure($failure_key, $credentials_hash)) {
             return false;
         }
 
-        $http_status = wp_remote_retrieve_response_code($response);
-        $body = json_decode(wp_remote_retrieve_body($response), true);
+        if (!$this->acquire_auth_lock($lock)) {
+            return $this->wait_for_parallel_auth(
+                $lock,
+                $access_tkey,
+                $did_tkey,
+                $failure_key,
+                $credentials_hash,
+            );
+        }
 
+        try {
+            $password = $helpers->bluesky_decrypt($this->options["app_password"]);
+
+            $response = wp_remote_post(
+                $this->bluesky_api_url . "com.atproto.server.createSession",
+                [
+                    "timeout" => 15,
+                    "body" => wp_json_encode([
+                        "identifier" => $identifier,
+                        "password" => $password,
+                    ]),
+                    "headers" => [
+                        "Content-Type" => "application/json",
+                    ],
+                ],
+            );
+
+            if (is_wp_error($response)) {
+                $this->last_auth_error = [
+                    "code" => "NetworkError",
+                    "message" => $response->get_error_message(),
+                    "status" => 0,
+                ];
+                $this->store_auth_failure($failure_key, $credentials_hash);
+                return false;
+            }
+
+            $http_status = wp_remote_retrieve_response_code($response);
+            $body = json_decode(wp_remote_retrieve_body($response), true);
+
+            if (
+                isset($body["did"]) &&
+                isset($body["accessJwt"]) &&
+                isset($body["refreshJwt"])
+            ) {
+                // Save tokens in transients
+                set_transient($access_tkey, $body["accessJwt"], HOUR_IN_SECONDS);
+                set_transient($refresh_tkey, $body["refreshJwt"], WEEK_IN_SECONDS);
+                set_transient($did_tkey, $body["did"]);
+                delete_transient($failure_key);
+
+                $this->did = $body["did"];
+                $this->access_token = $body["accessJwt"];
+                return true;
+            }
+
+            // Capture error details from the API response
+            $this->last_auth_error = [
+                "code" => $body["error"] ?? "UnknownError",
+                "message" => $body["message"] ?? "",
+                "status" => $http_status,
+            ];
+
+            // Add rate limit info if available. Only keep a reset time that
+            // is still ahead: a past one would tell the user to retry now.
+            $ratelimit_remaining = wp_remote_retrieve_header(
+                $response,
+                "ratelimit-remaining",
+            );
+            if ($ratelimit_remaining !== "") {
+                $this->last_auth_error["ratelimit_remaining"] =
+                    $ratelimit_remaining;
+                $reset = (int) wp_remote_retrieve_header($response, "ratelimit-reset");
+                if ($reset > time()) {
+                    $this->last_auth_error["ratelimit_reset"] = $reset;
+                }
+            }
+
+            $this->store_auth_failure($failure_key, $credentials_hash);
+            return false;
+        } finally {
+            $this->release_auth_lock($lock);
+        }
+    }
+
+    /**
+     * Restore a remembered sign-in failure for these credentials.
+     *
+     * @param string $failure_key Failure transient key
+     * @param string $credentials_hash Hash of the current identifier and stored password
+     * @return bool True when a failure is remembered (last_auth_error is set)
+     */
+    private function load_auth_failure($failure_key, $credentials_hash)
+    {
+        $failure = $this->read_fresh_transient($failure_key);
         if (
-            isset($body["did"]) &&
-            isset($body["accessJwt"]) &&
-            isset($body["refreshJwt"])
+            !is_array($failure) ||
+            !isset($failure["hash"], $failure["error"]) ||
+            !hash_equals($failure["hash"], $credentials_hash)
         ) {
-            // Save tokens in transients
-            set_transient($access_tkey, $body["accessJwt"], HOUR_IN_SECONDS);
-            set_transient($refresh_tkey, $body["refreshJwt"], WEEK_IN_SECONDS);
-            set_transient($did_tkey, $body["did"]);
+            return false;
+        }
+        $this->last_auth_error = $failure["error"];
+        return true;
+    }
 
-            $this->did = $body["did"];
-            $this->access_token = $body["accessJwt"];
+    /**
+     * Remember the current sign-in failure so it is not retried right away.
+     *
+     * Saving new credentials changes the hash, so a corrected password is
+     * tried immediately.
+     *
+     * @param string $failure_key Failure transient key
+     * @param string $credentials_hash Hash of the identifier and stored password
+     */
+    private function store_auth_failure($failure_key, $credentials_hash)
+    {
+        $error = $this->last_auth_error;
+        $status = (int) ($error["status"] ?? 0);
+
+        if ($status === 429 || ($error["code"] ?? "") === "RateLimitExceeded") {
+            $reset = (int) ($error["ratelimit_reset"] ?? 0);
+            $ttl = $reset > time()
+                ? min($reset - time() + 5, DAY_IN_SECONDS)
+                : 15 * MINUTE_IN_SECONDS;
+        } elseif ($status === 0 || $status >= 500) {
+            // Network or server trouble: likely transient, retry soon.
+            $ttl = MINUTE_IN_SECONDS;
+        } else {
+            // Wrong credentials, 2FA required, suspended account...
+            $ttl = 15 * MINUTE_IN_SECONDS;
+        }
+
+        set_transient(
+            $failure_key,
+            ["hash" => $credentials_hash, "error" => $error],
+            $ttl,
+        );
+    }
+
+    /**
+     * Take the "sign-in in progress" lock. INSERT IGNORE is atomic on the
+     * options table's unique key (add_option() is not: it upserts).
+     *
+     * @param string $lock Option name
+     * @return bool True when this request holds the lock
+     */
+    private function acquire_auth_lock($lock)
+    {
+        global $wpdb;
+
+        if ($this->insert_auth_lock($lock)) {
             return true;
         }
 
-        // Capture error details from the API response
-        $this->last_auth_error = [
-            "code" => $body["error"] ?? "UnknownError",
-            "message" => $body["message"] ?? "",
-            "status" => $http_status,
-        ];
-
-        // Add rate limit info if available
-        $ratelimit_remaining = wp_remote_retrieve_header(
-            $response,
-            "ratelimit-remaining",
+        // A lock older than the request timeout belongs to a dead request.
+        $started = (int) $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+                $lock,
+            ),
         );
-        if ($ratelimit_remaining !== "") {
-            $this->last_auth_error["ratelimit_remaining"] =
-                $ratelimit_remaining;
-            $this->last_auth_error["ratelimit_reset"] =
-                wp_remote_retrieve_header($response, "ratelimit-reset");
+        if ($started && time() - $started < 30) {
+            return false;
+        }
+        $this->release_auth_lock($lock);
+        return $this->insert_auth_lock($lock);
+    }
+
+    /**
+     * Insert the lock row if absent.
+     *
+     * @param string $lock Option name
+     * @return bool True when the row was inserted by this request
+     */
+    private function insert_auth_lock($lock)
+    {
+        global $wpdb;
+
+        return (bool) $wpdb->query(
+            $wpdb->prepare(
+                "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')",
+                $lock,
+                (string) time(),
+            ),
+        );
+    }
+
+    /**
+     * Release the "sign-in in progress" lock.
+     *
+     * @param string $lock Option name
+     */
+    private function release_auth_lock($lock)
+    {
+        global $wpdb;
+
+        $wpdb->delete($wpdb->options, ["option_name" => $lock]);
+    }
+
+    /**
+     * Another request is signing in: wait for its outcome instead of sending
+     * a second sign-in (and a second 2FA e-mail).
+     *
+     * @return bool True when the other request obtained a session
+     */
+    private function wait_for_parallel_auth(
+        $lock,
+        $access_tkey,
+        $did_tkey,
+        $failure_key,
+        $credentials_hash
+    ) {
+        global $wpdb;
+
+        $deadline = microtime(true) + 10;
+        while (microtime(true) < $deadline) {
+            usleep(250000);
+
+            $access_token = $this->read_fresh_transient($access_tkey);
+            if ($access_token) {
+                $this->access_token = $access_token;
+                $this->did = $this->read_fresh_transient($did_tkey);
+                return true;
+            }
+            if ($this->load_auth_failure($failure_key, $credentials_hash)) {
+                return false;
+            }
+            $held = $wpdb->get_var(
+                $wpdb->prepare(
+                    "SELECT 1 FROM {$wpdb->options} WHERE option_name = %s",
+                    $lock,
+                ),
+            );
+            if (!$held) {
+                break;
+            }
         }
 
+        $this->last_auth_error = [
+            "code" => "AuthInProgress",
+            "message" => "Another request is signing in to Bluesky. Please try again in a moment.",
+            "status" => 0,
+        ];
         return false;
+    }
+
+    /**
+     * Read a transient bypassing this request's in-memory option cache, so a
+     * value written meanwhile by another request is seen.
+     *
+     * @param string $key Transient key
+     * @return mixed
+     */
+    private function read_fresh_transient($key)
+    {
+        if (wp_using_ext_object_cache()) {
+            return wp_cache_get($key, "transient", true);
+        }
+        wp_cache_delete("_transient_" . $key, "options");
+        wp_cache_delete("_transient_timeout_" . $key, "options");
+        wp_cache_delete("notoptions", "options");
+        wp_cache_delete("alloptions", "options");
+        return get_transient($key);
     }
 
     /**
@@ -327,6 +545,7 @@ class BlueSky_API_Handler
         delete_transient($helpers->get_access_token_transient_key());
         delete_transient($helpers->get_refresh_token_transient_key());
         delete_transient($helpers->get_did_transient_key());
+        delete_transient($helpers->get_auth_failure_transient_key($this->account_id));
 
         $this->access_token = null;
         $this->did = null;
@@ -371,6 +590,12 @@ class BlueSky_API_Handler
     }
 
     /**
+     * Number of feed entries fetched when the posts need filtering, or for
+     * the "Load more" pool (100 is the API maximum).
+     */
+    const FEED_POOL_SIZE = 100;
+
+    /**
      * Fetch posts from BlueSky feed
      * @param int $limit Number of posts to fetch (default 10)
      * @return array|false Processed posts or false on failure
@@ -383,29 +608,143 @@ class BlueSky_API_Handler
         $helpers = new BlueSky_Helpers();
         $no_replies = $no_replies ?? ($this->options["no_replies"] ?? true);
         $no_reposts = $no_reposts ?? ($this->options["no_reposts"] ?? true);
+        $max_posts = max(1, min(10, intval($limit)));
 
+        return $this->get_author_feed(
+            $helpers->get_posts_transient_key(
+                $this->account_id,
+                $limit,
+                $no_replies,
+                $no_reposts,
+            ),
+            [
+                'account_id' => $this->account_id,
+                'limit' => $limit,
+                'no_replies' => $no_replies,
+                'no_reposts' => $no_reposts,
+            ],
+            // Fetch more entries when filtering, so $limit posts remain.
+            $no_replies || $no_reposts ? self::FEED_POOL_SIZE : $max_posts,
+            $no_replies,
+            $no_reposts,
+            function ($posts) use ($max_posts) {
+                return $this->sort_posts_by_date(
+                    array_slice($posts, 0, $max_posts),
+                );
+            },
+        );
+    }
+
+    /**
+     * Fetch the posts that follow the ones already displayed ("Load more").
+     *
+     * The feed is kept in Bluesky's order and resumed right after the
+     * furthest displayed post, so a new post published meanwhile, or a
+     * repost of an old post, neither duplicates nor skips entries.
+     *
+     * @param string[] $shown_urls URLs of the posts already displayed
+     * @param int $limit Number of posts to return (1-10)
+     * @param bool $no_replies Hide replies
+     * @param bool $no_reposts Hide reposts
+     * @return array{posts: array, has_more: bool}|false
+     */
+    public function fetch_bluesky_posts_after(
+        $shown_urls,
+        $limit,
+        $no_replies,
+        $no_reposts,
+    ) {
+        $helpers = new BlueSky_Helpers();
+        $pool = $this->get_author_feed(
+            $helpers->get_posts_transient_key(
+                $this->account_id,
+                "pool",
+                $no_replies,
+                $no_reposts,
+            ),
+            [
+                'account_id' => $this->account_id,
+                'limit' => 'pool',
+                'no_replies' => $no_replies,
+                'no_reposts' => $no_reposts,
+            ],
+            self::FEED_POOL_SIZE,
+            $no_replies,
+            $no_reposts,
+            null,
+        );
+        if ($pool === false) {
+            return false;
+        }
+
+        $shown = array_flip(array_filter((array) $shown_urls, "is_string"));
+        $start = 0;
+        foreach ($pool as $index => $post) {
+            if (isset($post["url"], $shown[$post["url"]])) {
+                $start = $index + 1;
+            }
+        }
+        // None of the displayed posts is in the feed any more: resume after
+        // as many posts as are displayed.
+        if ($start === 0 && $shown) {
+            $start = min(count($shown), count($pool));
+        }
+
+        $limit = max(1, min(10, intval($limit)));
+        return [
+            "posts" => $this->sort_posts_by_date(
+                array_slice($pool, $start, $limit),
+            ),
+            "has_more" => $start + $limit < count($pool),
+        ];
+    }
+
+    /**
+     * Sort processed posts, most recent first.
+     * @param array $posts Processed posts
+     * @return array
+     */
+    private function sort_posts_by_date($posts)
+    {
+        usort($posts, function ($a, $b) {
+            return strtotime($b["created_at"]) - strtotime($a["created_at"]);
+        });
+        return $posts;
+    }
+
+    /**
+     * Fetch, filter and process the author feed, with request cache,
+     * transient cache (stale-while-revalidate), circuit breaker and rate
+     * limiter.
+     *
+     * @param string $cache_key Transient key
+     * @param array $request_cache_params Request-cache key parts
+     * @param int $api_limit Number of feed entries to request
+     * @param bool $no_replies Hide replies
+     * @param bool $no_reposts Hide reposts
+     * @param callable|null $shape Turns the processed feed (Bluesky order) into
+     *                             the cached value; null keeps it as is
+     * @return array|false
+     */
+    private function get_author_feed(
+        $cache_key,
+        $request_cache_params,
+        $api_limit,
+        $no_replies,
+        $no_reposts,
+        $shape,
+    ) {
         // Get cache duration from options (default 10 minutes / 600 seconds)
         $cache_duration = $this->options["cache_duration"]["total_seconds"] ?? 600;
 
         // 1. REQUEST CACHE CHECK (first layer - zero DB queries)
-        $request_cache_key = BlueSky_Request_Cache::build_key('posts', [
-            'account_id' => $this->account_id,
-            'limit' => $limit,
-            'no_replies' => $no_replies,
-            'no_reposts' => $no_reposts,
-        ]);
+        $request_cache_key = BlueSky_Request_Cache::build_key('posts', $request_cache_params);
 
         if (BlueSky_Request_Cache::has($request_cache_key)) {
             return BlueSky_Request_Cache::get($request_cache_key);
         }
 
         // 2. TRANSIENT CACHE CHECK (second layer - database)
-        $cache_key = $helpers->get_posts_transient_key(
-            $this->account_id,
-            $limit,
-            $no_replies,
-            $no_reposts,
-        );
         $freshness_key = $cache_key . '_fresh';
 
         // Skip cache if duration is 0
@@ -447,9 +786,6 @@ class BlueSky_API_Handler
             return false;
         }
 
-        // Sanitize limit
-        $limit = max(1, min(10, intval($limit)));
-
         // 5. MAKE API CALL
         $response = wp_remote_get(
             $this->bluesky_api_url . "app.bsky.feed.getAuthorFeed",
@@ -460,7 +796,7 @@ class BlueSky_API_Handler
                 ],
                 "body" => [
                     "actor" => $this->did,
-                    "limit" => $no_replies || $no_reposts ? 100 : $limit, // Fetch more to account for replies
+                    "limit" => max(1, min(self::FEED_POOL_SIZE, intval($api_limit))),
                 ],
             ],
         );
@@ -499,7 +835,6 @@ class BlueSky_API_Handler
         $filteredFeed = array_filter($raw_posts["feed"], function ($entry) use (
             $no_replies,
             $no_reposts,
-            $helpers,
         ) {
             if (!isset($entry["post"])) {
                 return false;
@@ -525,21 +860,11 @@ class BlueSky_API_Handler
             return true; // Keep original posts
         });
 
-        // Reset array keys
-        $posts = array_values($filteredFeed);
-
-        if ($no_replies) {
-            // Limit to the requested number of posts
-            $posts = array_slice($posts, 0, $limit);
+        // Process and normalize posts, in Bluesky's feed order
+        $processed_posts = $this->process_posts(array_values($filteredFeed));
+        if ($shape !== null) {
+            $processed_posts = $shape($processed_posts);
         }
-
-        // Process and normalize posts
-        $processed_posts = $this->process_posts($posts ?? []);
-
-        // Sort by most recent first
-        usort($processed_posts, function ($a, $b) {
-            return strtotime($b["created_at"]) - strtotime($a["created_at"]);
-        });
 
         // 7. CIRCUIT BREAKER ON SUCCESS
         if ($circuit_breaker) {

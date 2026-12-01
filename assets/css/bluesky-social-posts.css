@@ -670,3 +670,59 @@ body.block-editor-page .wp-block-bluesky-social-posts a {
 }
 
 /* Dark mode empty state inherits theme colors from parent — no overrides needed */
+
+/**
+ * Focus: the post link covers the whole card, keep its outline inside it.
+ */
+.bluesky-social-integration-last-post-link:focus-visible {
+    outline: 3px solid var(--bluesky-primary-color) !important;
+    outline-offset: -3px !important;
+}
+
+/**
+ * "Load more" button
+ */
+.bluesky-social-integration-load-more {
+    padding: var(--bluesky-card-spacing);
+    border-top: var(--bluesky-card-border) !important;
+    text-align: center;
+}
+
+.bluesky-social-integration-load-more-button {
+    appearance: none;
+    display: inline-block;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 20px !important;
+    border: 2px solid currentColor !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--bluesky-card-txt-alt) !important;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.bluesky-social-integration-load-more-button:hover {
+    color: var(--bluesky-card-txt) !important;
+}
+
+.bluesky-social-integration-load-more-button:focus-visible {
+    outline: 3px solid var(--bluesky-primary-color) !important;
+    outline-offset: 2px !important;
+}
+
+.bluesky-social-integration-load-more-button[data-loading="true"] {
+    cursor: progress;
+}
+
+/* Kept in the page (live region), only collapsed while empty */
+.bluesky-social-integration-load-more-status {
+    margin: 8px 0 0 !important;
+    color: var(--bluesky-card-txt-alt) !important;
+}
+
+.bluesky-social-integration-load-more-status:empty {
+    margin: 0 !important;
+}

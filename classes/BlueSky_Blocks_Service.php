@@ -145,6 +145,10 @@ class BlueSky_Blocks_Service
                     "type" => "string",
                     "default" => "", // Empty = follow the plugin setting.
                 ],
+                "loadmore" => [
+                    "type" => "string",
+                    "default" => "", // Empty = follow the plugin setting.
+                ],
                 "numberofposts" => [
                     "type" => "integer",
                     "default" =>

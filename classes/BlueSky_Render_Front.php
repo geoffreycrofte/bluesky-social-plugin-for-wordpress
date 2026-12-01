@@ -122,6 +122,7 @@ class BlueSky_Render_Front
             "noreposts" => $this->options["no_reposts"] ?? true,
             "numberofposts" => $this->options["posts_limit"] ?? 5,
             "nocounters" => $this->options["no_counters"] ?? false,
+            "loadmore" => $this->options["load_more"] ?? false,
             "account_id" => "",
             "layout" => "",
         ]);
@@ -143,6 +144,10 @@ class BlueSky_Render_Front
             $attributes["nocounters"],
             FILTER_VALIDATE_BOOLEAN,
         );
+        $attributes["loadmore"] = filter_var(
+            $attributes["loadmore"],
+            FILTER_VALIDATE_BOOLEAN,
+        );
         return $this->render_bluesky_posts_list($attributes);
     }
 
@@ -161,6 +166,7 @@ class BlueSky_Render_Front
             "noreposts" => $this->options["no_reposts"] ?? true,
             "numberofposts" => $this->options["posts_limit"] ?? 5,
             "nocounters" => $this->options["no_counters"] ?? false,
+            "loadmore" => $this->options["load_more"] ?? false,
             "account_id" => "",
             "layout" => "",
         ];
@@ -175,6 +181,10 @@ class BlueSky_Render_Front
         $theme = $this->resolve_theme($attributes["theme"]);
         $number_of_posts = $attributes["numberofposts"];
         $no_counters = $attributes["nocounters"];
+        // "" (block left on "Plugin setting") follows the global option.
+        $load_more = $attributes["loadmore"] === "" || $attributes["loadmore"] === null
+            ? (bool) ($this->options["load_more"] ?? false)
+            : filter_var($attributes["loadmore"], FILTER_VALIDATE_BOOLEAN);
         $account_id = $attributes["account_id"];
         $layout = !empty($attributes["layout"]) ? $attributes["layout"] : ($this->options["styles"]["feed_layout"] ?? "default");
 
@@ -223,7 +233,9 @@ class BlueSky_Render_Front
                 "noreposts" => $no_reposts,
                 "nocounters" => $no_counters,
                 "displayembeds" => $display_embeds,
+                "loadmore" => $load_more,
                 "account_id" => $account_id,
+                "layout" => $layout,
             ]);
             return $this->render_posts_skeleton($theme, $layout, $params);
         } else {
@@ -233,6 +245,20 @@ class BlueSky_Render_Front
                 (bool) $no_replies,
                 $no_reposts,
             );
+        }
+
+        // "Load more" button: only when the first page is full, so there
+        // may be more posts. It carries what the next pages need.
+        $load_more_params = "";
+        if ($load_more && is_array($posts) && count($posts) >= intval($number_of_posts)) {
+            $load_more_params = wp_json_encode([
+                "numberofposts" => intval($number_of_posts),
+                "noreplies" => (bool) $no_replies,
+                "noreposts" => (bool) $no_reposts,
+                "nocounters" => (bool) $no_counters,
+                "displayembeds" => (bool) $display_embeds,
+                "account_id" => $account_id,
+            ]);
         }
 
         // Apply theme class
@@ -272,6 +298,23 @@ class BlueSky_Render_Front
         }
 
         do_action("bluesky_after_post_list_markup", $posts);
+        return ob_get_clean();
+    }
+
+    /**
+     * Render list items for posts appended by the "Load more" button.
+     *
+     * @param array $posts Processed posts
+     * @param bool $display_embeds Display embeds
+     * @param bool $no_counters Hide counters
+     * @return string HTML (<li> elements)
+     */
+    public function render_post_items($posts, $display_embeds, $no_counters)
+    {
+        ob_start();
+        foreach ($posts as $post) {
+            include plugin_dir_path(BLUESKY_PLUGIN_FILE) . "templates/frontend/post-item.php";
+        }
         return ob_get_clean();
     }
 

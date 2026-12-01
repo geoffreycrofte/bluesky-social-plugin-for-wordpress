@@ -2036,3 +2036,47 @@ msgstr "投稿をリンクしました。"
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "拡張"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "さらに投稿を読み込む"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "読み込んでいます…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "さらに投稿を読み込みました。"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "最近の投稿をすべて表示しています。"
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "投稿を読み込めませんでした。もう一度お試しください。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "「さらに読み込む」ボタンを表示"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "チェックすると、フィードの下のボタンから、訪問者がサイトを離れずに最近の投稿をさらに読み込めます。"
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "投稿の下に「さらに読み込む」ボタンを表示するかどうか。デフォルトはプラグインの設定です。"
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "「さらに読み込む」ボタン"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "表示"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "非表示"

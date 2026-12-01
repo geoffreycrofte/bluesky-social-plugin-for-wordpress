@@ -2058,3 +2058,47 @@ msgstr "Gönderi başarıyla bağlandı."
 #: blocks/bluesky-posts-feed.js
 msgid "Expanded"
 msgstr "Genişletilmiş"
+
+#: templates/frontend/posts-list.php
+msgid "Load more posts"
+msgstr "Daha fazla gönderi yükle"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: classes/BlueSky_Assets_Service.php
+msgid "More posts loaded."
+msgstr "Daha fazla gönderi yüklendi."
+
+#: classes/BlueSky_Assets_Service.php
+msgid "All recent posts are displayed."
+msgstr "Tüm son gönderiler görüntüleniyor."
+
+#: classes/BlueSky_Assets_Service.php classes/BlueSky_AJAX_Service.php
+msgid "Could not load more posts. Please try again."
+msgstr "Daha fazla gönderi yüklenemedi. Lütfen tekrar deneyin."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Display a \"Load more\" button"
+msgstr "\"Daha fazla yükle\" düğmesi göster"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "If checked, a button below your feed lets visitors load more of your recent posts, without leaving your site."
+msgstr "İşaretlenirse, akışınızın altındaki bir düğme ziyaretçilerin sitenizden ayrılmadan son gönderilerinizden daha fazlasını yüklemesini sağlar."
+
+#: templates/admin/settings-page.php
+msgid "Whether to display a \"Load more\" button below the posts. Default is the plugin setting."
+msgstr "Gönderilerin altında \"Daha fazla yükle\" düğmesinin gösterilip gösterilmeyeceği. Varsayılan, eklenti ayarıdır."
+
+#: blocks/bluesky-posts-feed.js
+msgid "“Load more” button"
+msgstr "\"Daha fazla yükle\" düğmesi"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Show"
+msgstr "Göster"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Hide"
+msgstr "Gizle"
