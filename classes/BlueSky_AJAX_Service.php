@@ -97,7 +97,9 @@ class BlueSky_AJAX_Service
             "noreposts" => filter_var($params["noreposts"] ?? true, FILTER_VALIDATE_BOOLEAN),
             "nocounters" => filter_var($params["nocounters"] ?? false, FILTER_VALIDATE_BOOLEAN),
             "displayembeds" => filter_var($params["displayembeds"] ?? true, FILTER_VALIDATE_BOOLEAN),
+            "loadmore" => filter_var($params["loadmore"] ?? false, FILTER_VALIDATE_BOOLEAN),
             "account_id" => sanitize_text_field($params["account_id"] ?? ""),
+            "layout" => sanitize_key($params["layout"] ?? ""),
         ];
 
         // Create per-account API handler
@@ -107,6 +109,52 @@ class BlueSky_AJAX_Service
         $html = $render->render_bluesky_posts_list($attributes);
 
         wp_send_json_success(["html" => $html]);
+    }
+
+    /**
+     * AJAX handler for the Post Feed "Load more" button.
+     *
+     * Expects the button's JSON params and "shown[]", the URLs of the posts
+     * already displayed. Returns the next posts as <li> markup.
+     */
+    public function ajax_load_more_posts()
+    {
+        check_ajax_referer("bluesky_async_nonce", "nonce");
+
+        $params = isset($_POST["params"]) ? json_decode(
+            sanitize_text_field(wp_unslash($_POST["params"])),
+            true,
+        ) : [];
+        if (!is_array($params)) {
+            $params = [];
+        }
+
+        $shown = isset($_POST["shown"]) && is_array($_POST["shown"])
+            ? array_slice(array_map("esc_url_raw", wp_unslash($_POST["shown"])), 0, BlueSky_API_Handler::FEED_POOL_SIZE)
+            : [];
+
+        $limit = max(1, min(10, intval($params["numberofposts"] ?? ($this->options["posts_limit"] ?? 5))));
+        $display_embeds = filter_var($params["displayembeds"] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $no_counters = filter_var($params["nocounters"] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        $api_handler = $this->resolve_api_handler(sanitize_text_field($params["account_id"] ?? ""));
+        $result = $api_handler->fetch_bluesky_posts_after(
+            $shown,
+            $limit,
+            filter_var($params["noreplies"] ?? true, FILTER_VALIDATE_BOOLEAN),
+            filter_var($params["noreposts"] ?? true, FILTER_VALIDATE_BOOLEAN),
+        );
+
+        if ($result === false) {
+            wp_send_json_error(["message" => __("Could not load more posts. Please try again.", "social-integration-for-bluesky")]);
+        }
+
+        $render = new BlueSky_Render_Front($api_handler);
+        wp_send_json_success([
+            "html" => $render->render_post_items($result["posts"], $display_embeds, $no_counters),
+            "count" => count($result["posts"]),
+            "has_more" => $result["has_more"],
+        ]);
     }
 
     /**

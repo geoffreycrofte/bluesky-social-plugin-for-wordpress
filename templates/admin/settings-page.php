@@ -966,6 +966,10 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
                             "Whether to hide like, repost, reply, and quote counters. Default is false.",
                             "social-integration-for-bluesky",
                         ); ?></li>
+                        <li><code>loadmore</code> - <?php echo esc_html__(
+                            "Whether to display a \"Load more\" button below the posts. Default is the plugin setting.",
+                            "social-integration-for-bluesky",
+                        ); ?></li>
                         <li><code>theme</code> - <?php echo esc_html__(
                             'The theme to use for displaying the posts. Options are "light", "dark", and "system". Default is "system".',
                             "social-integration-for-bluesky",

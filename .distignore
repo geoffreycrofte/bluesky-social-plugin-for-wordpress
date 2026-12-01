@@ -35,3 +35,6 @@ languages/*.pot
 
 # Developer tools (i18n JSON generator)
 tools/
+
+# Backup files
+*.bak

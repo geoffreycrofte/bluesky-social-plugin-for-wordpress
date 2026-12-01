@@ -5,7 +5,7 @@ Tags: BlueSky, Syndicate, Profile, Feed
 Requires at least: 5.0
 Tested up to: 6.9.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,14 @@ In the shortcodes below, the complete list of attributes is displayed. You can o
 - `layout`: override the default feed layout (values: `default`, `layout_2` or `compact`). Leave empty to use the global setting
 - `account_id`: the UUID of a specific account to display. Leave empty to use the active account (multi-account feature)
 
+=== AI Used ===
+
+This plugin is developed with the assistance of Claude, Anthropic's AI model, through Claude Code. Claude helps with writing code, investigating bugs, security reviews and translations.
+
+All of this happens under human control: the maintainer, Geoffrey Crofte, decides what is built, reviews and tests the changes, and is responsible for every release.
+
+Some translations are AI-assisted. If you spot a mistake in your language, please open an issue on GitHub.
+
 == Installation ==
 
 1. Install the plugin through the WordPress plugins screen directly.
@@ -155,6 +163,21 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. The syndication options to associate categories and auto-syndication by account.
 
 == Changelog ==
+
+= 2.4.0 =
+* **New Feature**
+ * A "Load more" button can be displayed below the Post Feed (plugin setting, block option or `loadmore` shortcode attribute). Focus moves to the first new post and the result is announced to screen readers. (#36)
+* **Security**
+ * The post language attribute is now escaped in the Post Feed markup.
+* **Bug fix**
+ * A failed sign-in (wrong password, email 2FA code required, rate limit) is no longer retried on every page load, and parallel requests share a single sign-in attempt. This stops the flood of Bluesky 2FA emails. (#43)
+ * A handle entered with a leading "@" (@name.bsky.social) now works. (#35)
+ * The video attached to a quote post is now displayed in the Post Feed.
+ * The number of posts setting was ignored when only reposts were hidden.
+ * Post Feeds loaded asynchronously ignored the selected layout.
+ * The rate limit reset time is no longer displayed when it is already past.
+* **Improvements**
+ * Turkish translation: restored the missing diacritics.
 
 = 2.3.0 =
 * **Security**
@@ -333,6 +356,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+This update stops repeated sign-in attempts (and the Bluesky 2FA e-mails they trigger) after a failed connection, and adds an optional "Load more" button to the Post Feed. Updating is recommended.
 
 = 2.3.0 =
 This update fixes two security issues and a fatal error on the edit screen of syndicated posts. Updating is recommended.
