@@ -1129,6 +1129,16 @@ class BlueSky_API_Handler
                 ];
             }
 
+            // Video attached to a quote post (recordWithMedia): the quoted
+            // post goes to embedded_media, the video is kept alongside.
+            $attached_video = null;
+            if (
+                isset($post["embed"]["media"]) &&
+                $this->is_video_view($post["embed"]["media"])
+            ) {
+                $attached_video = $this->format_video_view($post["embed"]["media"]);
+            }
+
             // Check for video embed
             $embedded_media = $this->extract_embedded_media($post);
 
@@ -1153,6 +1163,7 @@ class BlueSky_API_Handler
                 "images" => $images,
                 "external_media" => $external_media,
                 "embedded_media" => $embedded_media,
+                "attached_video" => $attached_video,
                 "counts" => [
                     "reply" => $post["replyCount"] ?? "",
                     "repost" => $post["repostCount"] ?? "",
@@ -1263,15 +1274,7 @@ class BlueSky_API_Handler
             (isset($post["embed"]['$type']) &&
                 strstr($post["embed"]['$type'], "app.bsky.embed.video"))
         ) {
-            $video_embed = $post["embed"];
-            $embedded_media = [
-                "type" => "video",
-                "alt" => $video_embed["alt"] ?? "",
-                "width" => $video_embed["aspectRatio"]["width"] ?? null,
-                "height" => $video_embed["aspectRatio"]["height"] ?? null,
-                "playlist_url" => $video_embed["playlist"] ?? "",
-                "thumbnail_url" => $video_embed["thumbnail"] ?? "",
-            ];
+            $embedded_media = $this->format_video_view($post["embed"]);
         }
 
         // Record (embedded post) embed
@@ -1343,6 +1346,35 @@ class BlueSky_API_Handler
         }
 
         return $embedded_media;
+    }
+
+    /**
+     * Whether an embed view is a video (app.bsky.embed.video#view).
+     * @param array $view Embed view
+     * @return bool
+     */
+    private function is_video_view($view)
+    {
+        return is_array($view) &&
+            isset($view['$type']) &&
+            strpos($view['$type'], "app.bsky.embed.video") === 0;
+    }
+
+    /**
+     * Normalize a video embed view for the templates.
+     * @param array $view Video embed view
+     * @return array Video data
+     */
+    private function format_video_view($view)
+    {
+        return [
+            "type" => "video",
+            "alt" => $view["alt"] ?? "",
+            "width" => $view["aspectRatio"]["width"] ?? null,
+            "height" => $view["aspectRatio"]["height"] ?? null,
+            "playlist_url" => $view["playlist"] ?? "",
+            "thumbnail_url" => $view["thumbnail"] ?? "",
+        ];
     }
 
     /**

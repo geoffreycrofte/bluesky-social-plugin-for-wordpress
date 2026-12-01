@@ -254,6 +254,12 @@ if (!defined("ABSPATH")) {
                 <?php endif; ?>
                 <?php endif;
 
+                // video attached to a quote post, shown before the quoted post
+                if (!empty($post["attached_video"]) && $display_embeds) {
+                    $video = $post["attached_video"];
+                    include __DIR__ . "/embedded-video.php";
+                }
+
                 // displays potential embeds
                 if (
                     !empty($post["embedded_media"]) &&
@@ -262,32 +268,8 @@ if (!defined("ABSPATH")) {
                     if (
                         $post["embedded_media"]["type"] === "video"
                     ):
-                        $video = $post["embedded_media"]; ?>
-                    <div class="blueksy-social-integration-embedded-video">
-                        <?php
-                        // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-                        ?>
-
-                        <video controls playsinline poster="<?php echo esc_url(
-                            $video["thumbnail_url"],
-                        ); ?>">
-                            <?php
-                        // returns a .m3u8 playlist with at least 2 video quality 480p and 720p
-                        ?>
-                            <source src="<?php echo esc_url(
-                                $video["playlist_url"],
-                            ); ?>" type="application/x-mpegURL">
-                            <?php
-                        // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-                        ?>
-                            <img src="<?php echo esc_url(
-                                $video["thumbnail_url"],
-                            ); ?>"  alt="<?php echo esc_attr(
-   isset($video["alt"]) ? $video["alt"] : "",
-); ?>">
-                        </video>
-                    </div>
-                <?php
+                        $video = $post["embedded_media"];
+                        include __DIR__ . "/embedded-video.php";
                     elseif (
                         $post["embedded_media"]["type"] === "record"
                     ):
