@@ -114,6 +114,13 @@
             options: [
               {
                 label: __(
+                  "Plugin setting",
+                  "social-integration-for-bluesky",
+                ),
+                value: "",
+              },
+              {
+                label: __(
                   "System Preference",
                   "social-integration-for-bluesky",
                 ),
@@ -154,16 +161,16 @@
     styles: [
       {
         name: "default",
-        label: __("Rounded"),
+        label: __("Rounded", "social-integration-for-bluesky"),
         isDefault: true,
       },
       {
         name: "outline",
-        label: __("Outline"),
+        label: __("Outline", "social-integration-for-bluesky"),
       },
       {
         name: "squared",
-        label: __("Squared"),
+        label: __("Squared", "social-integration-for-bluesky"),
       },
     ],
     attributes: {
@@ -189,7 +196,7 @@
       },
       theme: {
         type: "string",
-        default: "system",
+        default: "", // Empty = follow the plugin setting.
       },
       accountId: {
         type: "string",

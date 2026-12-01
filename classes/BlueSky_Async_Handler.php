@@ -391,11 +391,7 @@ class BlueSky_Async_Handler {
         update_post_meta($post_id, '_bluesky_syndication_bs_post_info', wp_json_encode($syndication_results));
 
         // Update failed accounts list with handle and error message
-        $failed_accounts_json = get_post_meta($post_id, '_bluesky_syndication_failed_accounts', true);
-        $failed_accounts = !empty($failed_accounts_json) ? json_decode($failed_accounts_json, true) : [];
-        if (!is_array($failed_accounts)) {
-            $failed_accounts = [];
-        }
+        $failed_accounts = BlueSky_Helpers::get_post_meta_array($post_id, '_bluesky_syndication_failed_accounts');
 
         $handle = $account['handle'] ?? 'unknown';
         $failed_accounts[$handle] = [
@@ -436,11 +432,7 @@ class BlueSky_Async_Handler {
         update_post_meta($post_id, '_bluesky_syndication_bs_post_info', wp_json_encode($syndication_results));
 
         // Track completed accounts (store handles for display)
-        $completed_json = get_post_meta($post_id, '_bluesky_syndication_accounts_completed', true);
-        $completed = !empty($completed_json) ? json_decode($completed_json, true) : [];
-        if (!is_array($completed)) {
-            $completed = [];
-        }
+        $completed = BlueSky_Helpers::get_post_meta_array($post_id, '_bluesky_syndication_accounts_completed');
 
         $handle = $account['handle'] ?? 'unknown';
         if (!in_array($handle, $completed)) {

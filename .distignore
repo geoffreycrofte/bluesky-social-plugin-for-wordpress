@@ -32,3 +32,6 @@ package.json
 
 # Translation template (not needed at runtime)
 languages/*.pot
+
+# Developer tools (i18n JSON generator)
+tools/

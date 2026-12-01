@@ -1130,7 +1130,7 @@ msgstr "添加账户"
 
 #: classes/BlueSky_Settings_Service.php:900
 msgid "Click \"Save Changes\" to save the new account."
-msgstr "点击"保存更改"以保存新账户。"
+msgstr "点击“保存更改”以保存新账户。"
 
 #: classes/BlueSky_Settings_Service.php:921
 msgid "Automatically syndicate new posts to BlueSky. You can change this behaviour post by post while editing it."
@@ -1141,6 +1141,11 @@ msgid "Pause all syndication to Bluesky. When enabled, no posts will be syndicat
 msgstr "暂停所有到 Bluesky 的同步。启用后，将不会向任何账户同步文章。可用于维护或故障排除。"
 
 #: classes/BlueSky_Settings_Service.php:975
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "插件设置"
+
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
@@ -1486,7 +1491,7 @@ msgstr "动态布局"
 
 #: templates/admin/settings-page.php:419
 msgid "Pick the layout that suits you best. Be careful, some of them could come later, and with specific pre-defined options. (e.g. \"no-replies\" by default)"
-msgstr "选择最适合您的布局。请注意，部分布局可能会稍后推出，且附带特定的预设选项（例如默认"不显示回复"）。"
+msgstr "选择最适合您的布局。请注意，部分布局可能会稍后推出，且附带特定的预设选项（例如默认“不显示回复”）。"
 
 #: templates/admin/settings-page.php:428
 msgid "Default layout"
@@ -1966,3 +1971,67 @@ msgstr "预览："
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "（将使用标题和摘要）"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "关联到 Bluesky"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "已经将这篇文章发布到 Bluesky 了吗？粘贴 URL 即可关联。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "已经将这篇文章发布到 Bluesky 了吗？粘贴帖子 URL 即可关联。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "Bluesky 帖子 URL"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "例如：https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "帖子已关联！正在重新加载…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "网络错误，请重试。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "关联帖子失败。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "正在关联…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "无效的 nonce。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "权限不足。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "请提供 Bluesky 帖子的 URL。"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "无效的 Bluesky URL。应为：https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "无法解析 Bluesky 用户名，请检查 URL 后重试。"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "帖子关联成功。"
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "展开"

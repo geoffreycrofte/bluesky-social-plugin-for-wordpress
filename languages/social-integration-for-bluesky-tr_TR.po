@@ -1157,6 +1157,11 @@ msgstr "Bluesky'a tum sendikasyonu duraklatinin. Etkinlestirildiginde, hicbir go
 #: classes/BlueSky_Settings_Service.php:975
 #: blocks/bluesky-posts-feed.js:116
 #: blocks/bluesky-profile-card.js:116
+msgid "Plugin setting"
+msgstr "Eklenti ayarı"
+
+#: blocks/bluesky-posts-feed.js:116
+#: blocks/bluesky-profile-card.js:116
 msgid "System Preference"
 msgstr "Sistem Tercihi"
 
@@ -1989,3 +1994,67 @@ msgstr "Onizleme:"
 #: blocks/bluesky-sidebar-panel.js:355
 msgid "(Title and excerpt will be used)"
 msgstr "(Baslik ve ozet kullanilacaktir)"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Link to Bluesky"
+msgstr "Bluesky'a bağla"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Already published this post on Bluesky? Paste the URL to link it."
+msgstr "Bu yazıyı Bluesky'da zaten yayımladınız mı? Bağlamak için URL'yi yapıştırın."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Already published this post on Bluesky? Paste the post URL to link it."
+msgstr "Bu yazıyı Bluesky'da zaten yayımladınız mı? Bağlamak için gönderi URL'sini yapıştırın."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Bluesky Post URL"
+msgstr "Bluesky gönderi URL'si"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "e.g. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+msgstr "örn. https://bsky.app/profile/yourhandle.bsky.social/post/abc123"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Post linked! Reloading…"
+msgstr "Gönderi bağlandı! Yeniden yükleniyor…"
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Network error. Please try again."
+msgstr "Ağ hatası. Lütfen tekrar deneyin."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Failed to link post."
+msgstr "Gönderi bağlanamadı."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Linking…"
+msgstr "Bağlanıyor…"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Invalid nonce."
+msgstr "Geçersiz nonce."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Insufficient permissions."
+msgstr "Yetersiz izinler."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Please provide a Bluesky post URL."
+msgstr "Lütfen bir Bluesky gönderi URL'si girin."
+
+#: classes/BlueSky_Link_Metabox.php blocks/bluesky-link-panel.js
+msgid "Invalid Bluesky URL. Expected: https://bsky.app/profile/handle/post/postid"
+msgstr "Geçersiz Bluesky URL'si. Beklenen biçim: https://bsky.app/profile/handle/post/postid"
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Could not resolve the Bluesky handle. Please check the URL and try again."
+msgstr "Bluesky kullanıcı adı çözümlenemedi. Lütfen URL'yi kontrol edip tekrar deneyin."
+
+#: classes/BlueSky_Link_Metabox.php
+msgid "Post linked successfully."
+msgstr "Gönderi başarıyla bağlandı."
+
+#: blocks/bluesky-posts-feed.js
+msgid "Expanded"
+msgstr "Genişletilmiş"

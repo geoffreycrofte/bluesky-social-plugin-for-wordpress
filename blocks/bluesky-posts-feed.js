@@ -114,6 +114,13 @@
             options: [
               {
                 label: __(
+                  "Plugin setting",
+                  "social-integration-for-bluesky",
+                ),
+                value: "",
+              },
+              {
+                label: __(
                   "System Preference",
                   "social-integration-for-bluesky",
                 ),
@@ -164,16 +171,16 @@
     styles: [
       {
         name: "default",
-        label: __("Default"),
+        label: __("Default", "social-integration-for-bluesky"),
         isDefault: true,
       },
       {
         name: "compact",
-        label: __("Compact"),
+        label: __("Compact", "social-integration-for-bluesky"),
       },
       {
         name: "expanded",
-        label: __("Expanded"),
+        label: __("Expanded", "social-integration-for-bluesky"),
       },
     ],
     attributes: {
@@ -199,7 +206,7 @@
       },
       theme: {
         type: "string",
-        default: "system",
+        default: "", // Empty = follow the plugin setting.
       },
       numberofposts: {
         type: "integer",

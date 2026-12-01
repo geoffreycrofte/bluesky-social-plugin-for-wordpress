@@ -344,6 +344,30 @@ class BlueSky_Helpers {
     }
 
     /**
+     * Read a post meta that holds a list or map, whatever its storage form.
+     *
+     * Syndication metas are written as JSON strings; older or third-party
+     * writes may have stored a native array, which get_post_meta() already
+     * unserializes. Strings are only ever JSON-decoded, never unserialized
+     * (object injection). Callers always get an array, so count()/foreach
+     * cannot fatal.
+     *
+     * @param int    $post_id Post ID
+     * @param string $key     Meta key
+     * @return array Decoded value, or an empty array
+     */
+    public static function get_post_meta_array($post_id, $key) {
+        $value = get_post_meta($post_id, $key, true);
+
+        if (is_string($value) && $value !== '') {
+            $decoded = json_decode($value, true);
+            $value = is_array($decoded) ? $decoded : [];
+        }
+
+        return is_array($value) ? $value : [];
+    }
+
+    /**
      * Convert Unix timestamp to human-readable "X ago" format
      *
      * @param int $timestamp Unix timestamp

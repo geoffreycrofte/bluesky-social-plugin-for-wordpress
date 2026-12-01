@@ -197,8 +197,8 @@ class BlueSky_Admin_Notices
                 break;
 
             case 'completed':
-                $account_count = get_post_meta($post->ID, '_bluesky_syndication_accounts_completed', true);
-                $account_count = $account_count ? count($account_count) : 1;
+                $completed_accounts = BlueSky_Helpers::get_post_meta_array($post->ID, '_bluesky_syndication_accounts_completed');
+                $account_count = max(1, count($completed_accounts));
                 echo '<div class="notice notice-success is-dismissible">';
                 echo '<p>';
                 /* translators: %d: number of accounts */
@@ -212,7 +212,7 @@ class BlueSky_Admin_Notices
                 break;
 
             case 'failed':
-                $failed_accounts = get_post_meta($post->ID, '_bluesky_syndication_failed_accounts', true);
+                $failed_accounts = BlueSky_Helpers::get_post_meta_array($post->ID, '_bluesky_syndication_failed_accounts');
                 $retry_count = (int) get_post_meta($post->ID, '_bluesky_syndication_retry_count', true);
 
                 echo '<div class="notice notice-error bluesky-syndication-notice" data-post-id="' . esc_attr($post->ID) . '">';
@@ -251,8 +251,8 @@ class BlueSky_Admin_Notices
                 break;
 
             case 'partial':
-                $completed = get_post_meta($post->ID, '_bluesky_syndication_accounts_completed', true);
-                $failed = get_post_meta($post->ID, '_bluesky_syndication_failed_accounts', true);
+                $completed = BlueSky_Helpers::get_post_meta_array($post->ID, '_bluesky_syndication_accounts_completed');
+                $failed = BlueSky_Helpers::get_post_meta_array($post->ID, '_bluesky_syndication_failed_accounts');
                 $retry_count = (int) get_post_meta($post->ID, '_bluesky_syndication_retry_count', true);
 
                 echo '<div class="notice notice-warning bluesky-syndication-notice" data-post-id="' . esc_attr($post->ID) . '">';
@@ -332,10 +332,10 @@ class BlueSky_Admin_Notices
 
         // Add extra data based on status
         if ($status === 'completed') {
-            $completed_accounts = get_post_meta($post_id, '_bluesky_syndication_accounts_completed', true);
-            $response['bluesky_syndication']['account_count'] = is_array($completed_accounts) ? count($completed_accounts) : 1;
+            $completed_accounts = BlueSky_Helpers::get_post_meta_array($post_id, '_bluesky_syndication_accounts_completed');
+            $response['bluesky_syndication']['account_count'] = max(1, count($completed_accounts));
         } elseif ($status === 'failed' || $status === 'partial') {
-            $failed_accounts = get_post_meta($post_id, '_bluesky_syndication_failed_accounts', true);
+            $failed_accounts = BlueSky_Helpers::get_post_meta_array($post_id, '_bluesky_syndication_failed_accounts');
             if (is_array($failed_accounts)) {
                 $response['bluesky_syndication']['failed_accounts'] = array_keys($failed_accounts);
             }
@@ -359,12 +359,13 @@ class BlueSky_Admin_Notices
         }
 
         // Get account IDs to retry
-        $failed_accounts_meta = get_post_meta($post_id, '_bluesky_syndication_failed_accounts', true);
+        $failed_accounts_meta = BlueSky_Helpers::get_post_meta_array($post_id, '_bluesky_syndication_failed_accounts');
 
         // If we have failed accounts, retry only those; otherwise retry all configured accounts
-        if (is_array($failed_accounts_meta) && !empty($failed_accounts_meta)) {
-            $account_ids = array_keys($failed_accounts_meta);
-        } else {
+        // Failed accounts are keyed by handle; the account ID is stored inside.
+        $account_ids = array_values(array_filter(array_column($failed_accounts_meta, 'account_id')));
+
+        if (empty($account_ids)) {
             // Get all configured accounts as fallback
             $account_manager = new BlueSky_Account_Manager();
             $accounts = $account_manager->get_all_accounts();
