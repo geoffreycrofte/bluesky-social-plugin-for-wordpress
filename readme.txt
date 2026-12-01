@@ -5,7 +5,7 @@ Tags: BlueSky, Syndicate, Profile, Feed
 Requires at least: 5.0
 Tested up to: 6.9.1
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,23 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. The syndication options to associate categories and auto-syndication by account.
 
 == Changelog ==
+
+= 2.3.0 =
+* **Security**
+ * Bluesky post text is now fully escaped when it contains links, hashtags or mentions (stored XSS).
+ * Syndication image upload no longer reads local files or private network addresses, and only accepts real images.
+ * The colour theme value is whitelisted before being used in the profile card markup.
+* **Bug fix**
+ * Editing a post already syndicated to Bluesky caused a fatal error (blank edit screen) on PHP 8. (#62, #63)
+ * Per-account syndication errors are now displayed, and "Retry now" only retries the failed accounts.
+ * Quote posts with an attached image now display the image in the Post Feed. (#60)
+ * The global Theme setting was ignored by the Posts Feed and Profile Card blocks. (#61)
+ * Mentions in posts now link to the mentioned profile.
+ * The "Link to Bluesky" panel showed a literal "\u2026" instead of an ellipsis.
+* **Improvements**
+ * Blocks get a new "Plugin setting" theme option, used by default, that follows the global Theme setting.
+ * The block editor UI (blocks and sidebar panels) is now translated in all 12 languages.
+ * The "Link to Bluesky" panel is now translatable.
 
 = 2.2.1 =
 * **Bug fix**
@@ -316,6 +333,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+This update fixes two security issues and a fatal error on the edit screen of syndicated posts. Updating is recommended.
 
 = 2.0.0 =
 This is a major update with a completely different technical way of handling multiple account.
