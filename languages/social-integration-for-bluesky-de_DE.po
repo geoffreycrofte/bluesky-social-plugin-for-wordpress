@@ -2106,3 +2106,15 @@ msgstr "Ausblenden"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "Farben Ihrer Bluesky-Blöcke. „Systemeinstellung“ folgt dem hellen oder dunklen Modus des Geräts jedes Besuchers."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "Eigene Schriftgrößen"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "Standardgrößen wiederherstellen"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "Standardgrößen wiederhergestellt. Speichern Sie Ihre Änderungen, um sie zu übernehmen."

@@ -277,7 +277,9 @@ class BlueSky_Helpers {
             $data['default'] = intval($data['default']);
             $data['min'] = intval($data['min']);
             $data['value'] = empty( $data['value'] ) ? 0 : intval( $data['value'] );
-            $data['value'] = $data['value'] >= $data['min'] ? $data['value'] : $data['default'];
+            // Empty or below the minimum: no custom size (0), so the layout's
+            // own default applies (they differ, e.g. the compact profile card).
+            $data['value'] = $data['value'] >= $data['min'] ? $data['value'] : 0;
 
             return array_map( [ $this, 'sanitize_int_recursive' ], $data );
         }

@@ -137,6 +137,63 @@
       });
 
     /**
+     * Style editor tools (#19, #20)
+     * - Switch: compare the preview with the default styles. Turning the
+     *   custom style elements off with media="not all" survives their
+     *   content updates by the live editor above. Preview only, not saved.
+     * - Reset: empties the fields (no custom size: each layout uses its
+     *   own defaults, as in the switch's default view) and refreshes the
+     *   preview; the form still has to be saved.
+     */
+    document.querySelectorAll("[data-bluesky-style-tools]").forEach((tools) => {
+      const type = tools.dataset.blueskyStyleTools;
+      const section = tools.closest(".bluesky-social-integration-interactive");
+      const toggle = tools.querySelector(".bluesky-style-switch");
+      const reset = tools.querySelector(".bluesky-style-reset");
+      const status = tools.querySelector(".bluesky-style-tools-status");
+      const fields = section
+        ? section.querySelectorAll(".bluesky-custom-unit")
+        : [];
+
+      const setCustom = (on) => {
+        toggle.setAttribute("aria-checked", on ? "true" : "false");
+        styles
+          .querySelectorAll('style[id^="bluesky--bluesky-' + type + '-custom-"]')
+          .forEach((style) => {
+            if (on) {
+              style.removeAttribute("media");
+            } else {
+              style.setAttribute("media", "not all");
+            }
+          });
+      };
+
+      toggle.addEventListener("click", () => {
+        setCustom(toggle.getAttribute("aria-checked") !== "true");
+      });
+
+      // Editing a size means looking at it: back to the custom styles.
+      // Registered after the live editor listener, so its style exists.
+      fields.forEach((field) => {
+        field.addEventListener("change", () => {
+          status.textContent = "";
+          if (toggle.getAttribute("aria-checked") !== "true") {
+            setCustom(true);
+          }
+        });
+      });
+
+      reset.addEventListener("click", () => {
+        fields.forEach((field) => {
+          field.value = "";
+          field.dispatchEvent(new Event("change"));
+        });
+        setCustom(true);
+        status.textContent = tools.dataset.resetMessage;
+      });
+    });
+
+    /**
      * Live theme preview
      * Swaps the theme-* class of the preview cards. Cards loaded later
      * (async placeholders) arrive with the saved theme: the observer

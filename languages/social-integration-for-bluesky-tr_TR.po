@@ -2106,3 +2106,15 @@ msgstr "Gizle"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "Bluesky bloklarınızın renkleri. \"Sistem Tercihi\", her ziyaretçinin cihazındaki açık veya koyu modu izler."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "Özel yazı tipi boyutları"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "Varsayılan boyutlara sıfırla"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "Varsayılan boyutlar geri yüklendi. Korumak için değişikliklerinizi kaydedin."

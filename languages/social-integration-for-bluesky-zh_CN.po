@@ -2083,3 +2083,15 @@ msgstr "隐藏"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "您的 Bluesky 区块的配色。“跟随系统”会跟随每位访客设备的浅色或深色模式。"
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "自定义字号"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "恢复默认字号"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "已恢复默认字号。请保存更改以保留设置。"

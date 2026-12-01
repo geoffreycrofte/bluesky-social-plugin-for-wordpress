@@ -2194,3 +2194,15 @@ msgstr "إخفاء"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "ألوان كتل Bluesky الخاصة بك. يتبع «تفضيل النظام» الوضع الفاتح أو الداكن لجهاز كل زائر."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "أحجام خط مخصصة"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "إعادة تعيين الأحجام الافتراضية"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "تمت استعادة الأحجام الافتراضية. احفظ التغييرات للإبقاء عليها."

@@ -212,6 +212,9 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
                         </div>
                         <div class="bluesky-social-integration-interactive-editor">
                             <?php
+                            $style_tools_type = "profile";
+                            include __DIR__ . "/style-editor-tools.php";
+
                             $profile_data =
                                 $this->options["customisation"][
                                     "profile"
@@ -471,6 +474,9 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
                         </div>
                         <div class="bluesky-social-integration-interactive-editor">
                             <?php
+                            $style_tools_type = "posts";
+                            include __DIR__ . "/style-editor-tools.php";
+
                             $posts_data =
                                 $this->options["customisation"][
                                     "posts"

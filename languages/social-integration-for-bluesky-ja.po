@@ -2084,3 +2084,15 @@ msgstr "非表示"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "Bluesky ブロックの配色です。「システム設定」は、各訪問者のデバイスのライトモードまたはダークモードに従います。"
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "カスタムフォントサイズ"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "デフォルトのサイズに戻す"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "デフォルトのサイズに戻しました。保持するには変更を保存してください。"

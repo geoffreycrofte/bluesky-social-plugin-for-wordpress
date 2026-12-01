@@ -2106,3 +2106,15 @@ msgstr "Masquer"
 #: templates/admin/settings-page.php
 msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
 msgstr "Couleurs de vos blocs Bluesky. « Préférence système » suit le mode clair ou sombre de l'appareil de chaque visiteur."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "Tailles de police personnalisées"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "Rétablir les tailles par défaut"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "Tailles par défaut rétablies. Enregistrez les modifications pour les conserver."
