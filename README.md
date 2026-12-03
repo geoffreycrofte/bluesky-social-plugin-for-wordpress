@@ -5,7 +5,7 @@
 - Requires at least: 5.0
 - Tested up to: 6.9.1
 - Requires PHP: 7.4
-- Stable tag: 2.4.0
+- Stable tag: 2.5.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 - Official WordPress link: https://wordpress.org/plugins/social-integration-for-bluesky/
@@ -361,6 +361,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 ## Upgrade Notice
+
+### 2.5.0
+Choose which content types (pages, custom post types) are syndicated to Bluesky and show their discussion, with category rules per content type. The Styles settings preview layouts and themes live.
 
 ### 2.4.0
 This update stops repeated sign-in attempts (and the Bluesky 2FA e-mails they trigger) after a failed connection, and adds an optional "Load more" button to the Post Feed. Updating is recommended.
