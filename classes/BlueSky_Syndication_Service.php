@@ -80,7 +80,7 @@ class BlueSky_Syndication_Service
         if (
             "publish" === $new_status &&
             "publish" !== $old_status &&
-            "post" === $post->post_type
+            BlueSky_Helpers::supports_syndication($post->post_type)
         ) {
             $post_id = $post->ID;
 
@@ -444,7 +444,7 @@ class BlueSky_Syndication_Service
      * @param bool            $creating True if creating, false if updating
      */
     public function syndicate_post_rest_after_insert($post, $_request, $_creating) {
-        if ('post' !== $post->post_type || 'publish' !== $post->post_status) {
+        if (!BlueSky_Helpers::supports_syndication($post->post_type) || 'publish' !== $post->post_status) {
             return;
         }
 

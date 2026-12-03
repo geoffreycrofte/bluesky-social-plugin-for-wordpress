@@ -267,7 +267,7 @@ class BlueSky_Health_Dashboard
 
         // 5. Pending Retries
         $args = [
-            'post_type' => 'post',
+            'post_type' => BlueSky_Helpers::get_syndication_post_types(),
             'post_status' => 'publish',
             'posts_per_page' => -1,
             'fields' => 'ids',

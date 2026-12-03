@@ -2115,3 +2115,35 @@ msgstr ""
 #: templates/admin/style-editor-tools.php
 msgid "Default sizes restored. Save your changes to keep them."
 msgstr ""
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr ""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr ""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr ""
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr ""
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr ""
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr ""
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr ""
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr ""

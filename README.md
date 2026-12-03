@@ -167,7 +167,8 @@ No it is not. But I'm always happy when core team developers suggest new feature
 
 ### 2.5.0
 * **New Feature**
-  * Pages can show their Bluesky discussion too: link a page to a Bluesky post with the "Link to Bluesky" panel. Developers can add custom post types with the `bluesky_discussion_post_types` filter. (#65)
+  * Pages and custom content types can show their Bluesky discussion too: choose them in the Discussions settings, then link a page to a Bluesky post with the "Link to Bluesky" panel. (#65)
+  * Custom content types (recipes, events, products...) can be syndicated to Bluesky: choose them in the Syndication settings. Category rules have a section per content type, with its own categories (job types...); types without categories are always sent.
 * **Bug fix**
   * An empty font size field now keeps the layout's own default size. Saving the settings used to force the generic size, enlarging the text of the compact profile card.
 * **Improvements**

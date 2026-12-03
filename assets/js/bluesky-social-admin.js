@@ -1,6 +1,38 @@
 (function ($) {
   if (document.querySelector(".bluesky-social-integration-admin")) {
     /**
+     * Content type icons: show the icon of the type's admin menu item, as
+     * rendered. Some plugins replace it in CSS (an icon font on ::before,
+     * an SVG background), which PHP cannot know. Without a menu item for the
+     * type, the icon declared by the type (or the default one) stays.
+     */
+    document.querySelectorAll("[data-bluesky-menu-icon]").forEach((icon) => {
+      const menuImage = document.querySelector(
+        "#" + CSS.escape(icon.dataset.blueskyMenuIcon) + " .wp-menu-image",
+      );
+      if (!menuImage) {
+        return;
+      }
+      const img = menuImage.querySelector("img");
+      const style = getComputedStyle(menuImage);
+      const glyph = getComputedStyle(menuImage, "::before");
+
+      if (img && img.src) {
+        icon.className = "bluesky-content-type-icon";
+        icon.style.backgroundImage = 'url("' + img.src + '")';
+      } else if (style.backgroundImage && style.backgroundImage !== "none") {
+        // SVG icon (data URI), already colored for the admin color scheme
+        icon.className = "bluesky-content-type-icon";
+        icon.style.backgroundImage = style.backgroundImage;
+      } else if (glyph.content && !["none", "normal", '""'].includes(glyph.content)) {
+        // Icon font glyph (Dashicons or the plugin's own font)
+        icon.classList.add("bluesky-menu-glyph");
+        icon.style.setProperty("--bluesky-menu-glyph", glyph.content);
+        icon.style.setProperty("--bluesky-menu-glyph-font", glyph.fontFamily);
+      }
+    });
+
+    /**
      * Navigation menu
      */
     const navItems = document.querySelectorAll("#bluesky-main-nav-tabs a");
@@ -631,6 +663,22 @@
             }
           }
         });
+
+        // Content types group
+        const typesGroup = document.querySelector(
+          '[data-bluesky-content-types="discussions-post-types"]',
+        );
+        if (typesGroup) {
+          typesGroup
+            .querySelectorAll('input[type="checkbox"]')
+            .forEach((box) => {
+              box.disabled = !isEnabled;
+            });
+          const row = typesGroup.closest("tr");
+          if (row) {
+            row.style.opacity = isEnabled ? "1" : "0.5";
+          }
+        }
 
         // Handle nested collapsed dependency on show nested
         if (showNestedCheckbox && isEnabled) {

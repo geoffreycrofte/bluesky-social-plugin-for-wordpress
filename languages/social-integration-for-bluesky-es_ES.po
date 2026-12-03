@@ -2118,3 +2118,35 @@ msgstr "Restablecer los tamaños predeterminados"
 #: templates/admin/style-editor-tools.php
 msgid "Default sizes restored. Save your changes to keep them."
 msgstr "Tamaños predeterminados restablecidos. Guarda los cambios para conservarlos."
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "Tipos de contenido"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "Tipos de contenido enviados a Bluesky al publicarlos. Las reglas de categorías solo se aplican a los tipos que usan categorías."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "Mostrar la conversación de Bluesky debajo de estos tipos de contenido, una vez sindicados o vinculados a una publicación de Bluesky con «Vincular con Bluesky»."
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "Ninguno de los tipos de contenido sindicados usa categorías."
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "Estos tipos de contenido no tienen categorías, así que siempre se envían: %s."
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "Todavía no hay nada en «%s»."
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "Solo sindicar el contenido con al menos uno de estos términos (lógica O)."
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "Nunca sindicar el contenido con alguno de estos términos (prioridad sobre la inclusión)."

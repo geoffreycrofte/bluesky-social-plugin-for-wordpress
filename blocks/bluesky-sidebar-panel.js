@@ -366,7 +366,11 @@
             var meta = editor.getEditedPostAttribute('meta') || {};
             var title = editor.getEditedPostAttribute('title') || '';
             var excerpt = editor.getEditedPostAttribute('excerpt') || '';
-            var postCategories = editor.getEditedPostAttribute('categories') || [];
+            // Terms of every taxonomy the category rules check for this content type
+            var ruleTaxonomies = (window.blueskyPrePublishData && window.blueskyPrePublishData.ruleTaxonomies) || ['categories'];
+            var postCategories = ruleTaxonomies.reduce(function(ids, restBase) {
+                return ids.concat(editor.getEditedPostAttribute(restBase) || []);
+            }, []);
 
             return {
                 meta: meta,

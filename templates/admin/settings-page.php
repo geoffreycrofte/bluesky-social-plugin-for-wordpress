@@ -729,6 +729,14 @@ $auth = true; // Render all tabs immediately — auth check happens via AJAX
                                 <?php $this->render_global_pause_field(); ?>
                             </td>
                         </tr>
+                        <tr>
+                            <th scope="row">
+                                <?php esc_html_e('Content types', 'social-integration-for-bluesky'); ?>
+                            </th>
+                            <td>
+                                <?php $this->render_syndication_post_types_field(); ?>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
 

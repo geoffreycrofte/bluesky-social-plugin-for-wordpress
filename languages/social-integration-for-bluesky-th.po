@@ -2096,3 +2096,35 @@ msgstr "รีเซ็ตเป็นขนาดเริ่มต้น"
 #: templates/admin/style-editor-tools.php
 msgid "Default sizes restored. Save your changes to keep them."
 msgstr "คืนค่าขนาดเริ่มต้นแล้ว บันทึกการเปลี่ยนแปลงเพื่อเก็บไว้"
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "ประเภทเนื้อหา"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "ประเภทเนื้อหาที่ส่งไปยัง Bluesky เมื่อคุณเผยแพร่ กฎหมวดหมู่ใช้กับประเภทที่ใช้หมวดหมู่เท่านั้น"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "แสดงการสนทนาจาก Bluesky ใต้ประเภทเนื้อหาเหล่านี้ เมื่อถูกซินดิเคตหรือเชื่อมโยงกับโพสต์ Bluesky ด้วย \"เชื่อมโยงกับ Bluesky\" แล้ว"
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "ไม่มีประเภทเนื้อหาที่ซินดิเคตใดใช้หมวดหมู่"
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "ประเภทเนื้อหาเหล่านี้ไม่มีหมวดหมู่ จึงถูกส่งเสมอ: %s"
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "ยังไม่มีรายการใน \"%s\""
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "ซินดิเคตเฉพาะเนื้อหาที่มีคำเหล่านี้อย่างน้อยหนึ่งคำ (ตรรกะ OR)"
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "ไม่ซินดิเคตเนื้อหาที่มีคำใดคำหนึ่งเหล่านี้ (ลำดับความสำคัญสูงกว่าการรวม)"

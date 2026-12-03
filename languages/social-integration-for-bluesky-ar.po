@@ -2206,3 +2206,35 @@ msgstr "إعادة تعيين الأحجام الافتراضية"
 #: templates/admin/style-editor-tools.php
 msgid "Default sizes restored. Save your changes to keep them."
 msgstr "تمت استعادة الأحجام الافتراضية. احفظ التغييرات للإبقاء عليها."
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "أنواع المحتوى"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "أنواع المحتوى التي تُرسل إلى Bluesky عند نشرها. لا تنطبق قواعد التصنيفات إلا على الأنواع التي تستخدم التصنيفات."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "عرض نقاش Bluesky أسفل أنواع المحتوى هذه، بعد مزامنتها أو ربطها بمنشور على Bluesky عبر «الربط مع Bluesky»."
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "لا يستخدم أي من أنواع المحتوى المُزامنة التصنيفات."
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "لا تحتوي أنواع المحتوى هذه على تصنيفات، لذا تُرسل دائمًا: %s."
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "لا شيء في «%s» بعد."
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "مزامنة المحتوى الذي يحتوي على واحد على الأقل من هذه المصطلحات فقط (منطق OR)."
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "عدم مزامنة المحتوى الذي يحتوي على أي من هذه المصطلحات أبدًا (أولوية أعلى من التضمين)."
