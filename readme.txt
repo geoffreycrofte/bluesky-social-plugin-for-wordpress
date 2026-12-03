@@ -182,6 +182,9 @@ No it is not. But I'm always happy when core team developers suggest new feature
  * Requests to Bluesky and to the account's server refuse local and private network addresses.
 * **Improvements**
  * The Profile Card and Posts Feed blocks use the block API version 3: they work in the iframed block editor, with their styles, and the editor no longer logs deprecation warnings about the plugin's blocks and panels.
+ * The account form says "Account handle" instead of "Bluesky Handle", with examples of handles from other providers, and explains where to create an app password in any AT Protocol app.
+* **Accessibility**
+ * Each account added in the account form gets its own help texts for screen readers (they all pointed to the first account's), and the app password link says it opens in a new tab.
 
 = 2.5.0 =
 * **New Feature**

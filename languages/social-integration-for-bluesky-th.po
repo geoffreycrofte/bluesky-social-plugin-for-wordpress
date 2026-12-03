@@ -2136,3 +2136,19 @@ msgstr "รองรับบัญชีที่โฮสต์นอก Blues
 #: classes/BlueSky_Health_Monitor.php
 msgid "(accounts hosted elsewhere use their own server)"
 msgstr "(บัญชีที่โฮสต์ที่อื่นจะใช้เซิร์ฟเวอร์ของตนเอง)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "แฮนเดิลของบัญชี"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "แฮนเดิลของคุณ (เช่น name.bsky.social, name.eurosky.social หรือโดเมนของคุณเอง) อีเมลใช้ได้เฉพาะบัญชีที่โฮสต์โดย Bluesky"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "(เปิดในแท็บใหม่)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "ใช้รหัสผ่านแอปแทนรหัสผ่านบัญชี: สร้างได้ในการตั้งค่าของแอปที่คุณใช้ ในหัวข้อ \"รหัสผ่านแอป\" (บน Bluesky: %s) ไม่จำเป็นต้องเข้าถึงข้อความส่วนตัวของคุณ"

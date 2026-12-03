@@ -2136,3 +2136,19 @@ msgstr "支援託管於 Bluesky 以外的帳號（eurosky.social、W Social、�
 #: classes/BlueSky_Health_Monitor.php
 msgid "(accounts hosted elsewhere use their own server)"
 msgstr "（託管於其他地方的帳號使用其自己的伺服器）"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "帳號名稱"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "你的帳號名稱（例如 name.bsky.social、name.eurosky.social 或你自己的網域）。電子郵件地址僅適用於由 Bluesky 託管的帳號。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "（在新分頁中開啟）"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "請使用應用程式密碼而非帳號密碼：在你使用的應用程式設定中，於「應用程式密碼」下建立一組（Bluesky：%s）。它不需要存取你的私訊。"

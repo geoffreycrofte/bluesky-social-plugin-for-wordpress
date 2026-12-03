@@ -2158,3 +2158,19 @@ msgstr "Sono supportati gli account ospitati fuori da Bluesky (eurosky.social, W
 #: classes/BlueSky_Health_Monitor.php
 msgid "(accounts hosted elsewhere use their own server)"
 msgstr "(gli account ospitati altrove usano il proprio server)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "Handle dell'account"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "Il tuo handle (es. nome.bsky.social, nome.eurosky.social o il tuo dominio). Un indirizzo e-mail funziona solo per gli account ospitati da Bluesky."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "(si apre in una nuova scheda)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "Usa una password per app invece della password del tuo account: creane una nelle impostazioni dell'app che usi, in «Password per app» (su Bluesky: %s). Non ha bisogno di accedere ai tuoi messaggi diretti."
