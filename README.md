@@ -5,13 +5,13 @@
 - Requires at least: 5.0
 - Tested up to: 6.9.1
 - Requires PHP: 7.4
-- Stable tag: 2.5.0
+- Stable tag: 2.6.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 - Official WordPress link: https://wordpress.org/plugins/social-integration-for-bluesky/
 
 
-> Provides auto syndication, a profile banner, and a list of your latest posts on BlueSky as Gutenberg blocks. It also adds the ability to link syndicated WordPress posts in the comment section, "importing" your BlueSky discussions.
+> Auto-post to Bluesky and AT Protocol networks, show your profile and latest posts in blocks, and display Bluesky replies under your posts.
 
 ## Description
 
@@ -187,6 +187,7 @@ No it is not. But I'm always happy when core team developers suggest new feature
   * Add New Account: a "Save this account" button next to "Cancel". It checks the handle and app password are filled in, then saves the settings.
 * **Accessibility**
   * Each account added in the account form gets its own help texts for screen readers (they all pointed to the first account's), and the app password link says it opens in a new tab.
+  * Primary buttons of the settings page use a darker blue, for a 5.6:1 contrast with their text (AA).
 
 ### 2.5.0
 * **New Feature**
@@ -384,6 +385,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 ## Upgrade Notice
+
+### 2.6.0
+Connect accounts hosted outside Bluesky, on other AT Protocol networks (Eurosky, W Social, Blacksky, self-hosted servers). The blocks now work in the iframed block editor.
 
 ### 2.5.0
 Choose which content types (pages, custom post types) are syndicated to Bluesky and show their discussion, with category rules per content type. The Styles settings preview layouts and themes live.
