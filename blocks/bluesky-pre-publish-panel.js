@@ -5,7 +5,8 @@
 
 (function (wp) {
     const { registerPlugin } = wp.plugins;
-    const { PluginPrePublishPanel } = wp.editPost;
+    // wp.editor since WordPress 6.6, wp.editPost before (deprecated since)
+    const PluginPrePublishPanel = (wp.editor && wp.editor.PluginPrePublishPanel) || wp.editPost.PluginPrePublishPanel;
     const { Component, Fragment } = wp.element;
     const { withSelect, withDispatch } = wp.data;
     const { Spinner, CheckboxControl } = wp.components;
@@ -400,7 +401,8 @@
     const BlueSkyPrePublishPanelWithData = compose([
         withSelect((select) => {
             const editor = select('core/editor');
-            const editPost = select('core/edit-post');
+            // core/editor since WordPress 6.6, core/edit-post before
+            const publishSidebarStore = typeof editor.isPublishSidebarOpened === 'function' ? editor : select('core/edit-post');
             const postId = editor.getCurrentPostId();
             const title = editor.getEditedPostAttribute('title');
             const content = editor.getEditedPostAttribute('content');
@@ -409,7 +411,7 @@
             // Terms of every taxonomy the category rules check for this content type
             const ruleTaxonomies = (window.blueskyPrePublishData && window.blueskyPrePublishData.ruleTaxonomies) || ['categories'];
             const postCategories = ruleTaxonomies.reduce((ids, restBase) => ids.concat(editor.getEditedPostAttribute(restBase) || []), []);
-            const isPublishSidebarOpened = editPost ? editPost.isPublishSidebarOpened() : false;
+            const isPublishSidebarOpened = publishSidebarStore ? publishSidebarStore.isPublishSidebarOpened() : false;
 
             return {
                 postId,

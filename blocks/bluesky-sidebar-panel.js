@@ -10,7 +10,8 @@
     'use strict';
 
     const { registerPlugin } = wp.plugins;
-    const { PluginDocumentSettingPanel } = wp.editPost;
+    // wp.editor since WordPress 6.6, wp.editPost before (deprecated since)
+    const PluginDocumentSettingPanel = (wp.editor && wp.editor.PluginDocumentSettingPanel) || wp.editPost.PluginDocumentSettingPanel;
     const { Component } = wp.element;
     const { withSelect, withDispatch } = wp.data;
     const { compose } = wp.compose;

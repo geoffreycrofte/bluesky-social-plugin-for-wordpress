@@ -40,21 +40,17 @@ class BlueSky_Assets_Service
             [],
             BLUESKY_PLUGIN_VERSION,
         );
-        wp_enqueue_style(
-            "bluesky-social-profile",
-            BLUESKY_PLUGIN_FOLDER . "assets/css/bluesky-social-profile.css",
-            [],
-            BLUESKY_PLUGIN_VERSION,
-        );
+        // Block styles (registered with the blocks), for the previews of the
+        // settings page and widgets. The block editor loads them in its
+        // iframe through the blocks' "editor_style" instead.
+        $screen = function_exists("get_current_screen") ? get_current_screen() : null;
+        if (!$screen || !$screen->is_block_editor()) {
+            wp_enqueue_style("bluesky-social-profile");
+            wp_enqueue_style("bluesky-social-posts");
+        }
         wp_enqueue_style(
             "bluesky-social-primsjs-css",
             BLUESKY_PLUGIN_FOLDER . "assets/css/prism.min.css",
-            [],
-            BLUESKY_PLUGIN_VERSION,
-        );
-        wp_enqueue_style(
-            "bluesky-social-posts",
-            BLUESKY_PLUGIN_FOLDER . "assets/css/bluesky-social-posts.css",
             [],
             BLUESKY_PLUGIN_VERSION,
         );

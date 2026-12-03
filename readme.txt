@@ -180,6 +180,8 @@ No it is not. But I'm always happy when core team developers suggest new feature
  * Accounts hosted outside Bluesky, on other AT Protocol providers (Eurosky, W Social, Blacksky, a self-hosted server...), can be connected: the plugin finds the server hosting the account from its handle, and signs in, posts and reads there.
 * **Security**
  * Requests to Bluesky and to the account's server refuse local and private network addresses.
+* **Improvements**
+ * The Profile Card and Posts Feed blocks use the block API version 3: they work in the iframed block editor, with their styles, and the editor no longer logs deprecation warnings about the plugin's blocks and panels.
 
 = 2.5.0 =
 * **New Feature**
