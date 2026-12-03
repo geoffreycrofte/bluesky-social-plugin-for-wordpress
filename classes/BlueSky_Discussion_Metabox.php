@@ -121,7 +121,7 @@ class BlueSky_Discussion_Metabox
         // Only add if post is syndicated
         global $post;
 
-        if (!$post) {
+        if (!$post || !BlueSky_Helpers::supports_discussion($post->post_type)) {
             return;
         }
 
@@ -132,7 +132,7 @@ class BlueSky_Discussion_Metabox
                 "bluesky_discussion_metabox",
                 __("Bluesky Discussion", "social-integration-for-bluesky"),
                 [$this, "render_discussion_metabox"],
-                "post",
+                $post->post_type,
                 "normal", // Display below editor
                 "default",
             );

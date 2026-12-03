@@ -108,8 +108,8 @@ class BlueSky_Discussion_Frontend
      */
     public function add_discussion_to_content($content)
     {
-        // Only on single posts
-        if (!is_singular("post") || !in_the_loop() || !is_main_query()) {
+        // Only on single posts, pages and other supported types (#65)
+        if (!is_singular(BlueSky_Helpers::get_discussion_post_types()) || !in_the_loop() || !is_main_query()) {
             return $content;
         }
 
@@ -625,7 +625,7 @@ class BlueSky_Discussion_Frontend
      */
     public function enqueue_frontend_scripts()
     {
-        if (!is_singular("post")) {
+        if (!is_singular(BlueSky_Helpers::get_discussion_post_types())) {
             return;
         }
 

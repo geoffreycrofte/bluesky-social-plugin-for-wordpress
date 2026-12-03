@@ -2080,3 +2080,51 @@ msgstr "표시"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "숨기기"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "Bluesky 블록의 색상입니다. '시스템 설정'은 각 방문자 기기의 라이트 모드 또는 다크 모드를 따릅니다."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "사용자 지정 글꼴 크기"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "기본 크기로 재설정"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "기본 크기로 되돌렸습니다. 유지하려면 변경 사항을 저장하십시오."
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "콘텐츠 유형"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "게시할 때 Bluesky로 보내는 콘텐츠 유형입니다. 카테고리 규칙은 카테고리를 사용하는 유형에만 적용됩니다."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "신디케이션되었거나 'Bluesky에 연결'로 Bluesky 게시물에 연결된 이 콘텐츠 유형 아래에 Bluesky 토론을 표시합니다."
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "신디케이션되는 콘텐츠 유형 중 카테고리를 사용하는 유형이 없습니다."
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "이 콘텐츠 유형에는 카테고리가 없으므로 항상 전송됩니다: %s."
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "'%s'에 아직 항목이 없습니다."
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "이 용어 중 하나 이상이 있는 콘텐츠만 신디케이션합니다(OR 논리)."
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "이 용어 중 하나라도 있는 콘텐츠는 신디케이션하지 않습니다(포함보다 우선)."

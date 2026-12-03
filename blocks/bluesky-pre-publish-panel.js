@@ -406,7 +406,9 @@
             const content = editor.getEditedPostAttribute('content');
             const excerpt = editor.getEditedPostAttribute('excerpt');
             const meta = editor.getEditedPostAttribute('meta') || {};
-            const postCategories = editor.getEditedPostAttribute('categories') || [];
+            // Terms of every taxonomy the category rules check for this content type
+            const ruleTaxonomies = (window.blueskyPrePublishData && window.blueskyPrePublishData.ruleTaxonomies) || ['categories'];
+            const postCategories = ruleTaxonomies.reduce((ids, restBase) => ids.concat(editor.getEditedPostAttribute(restBase) || []), []);
             const isPublishSidebarOpened = editPost ? editPost.isPublishSidebarOpened() : false;
 
             return {

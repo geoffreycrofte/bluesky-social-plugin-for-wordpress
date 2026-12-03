@@ -249,7 +249,7 @@ class BlueSky_Assets_Service
         }
 
         global $post;
-        if (!$post || $post->post_type !== 'post') {
+        if (!$post || !BlueSky_Helpers::supports_syndication($post->post_type)) {
             return;
         }
 

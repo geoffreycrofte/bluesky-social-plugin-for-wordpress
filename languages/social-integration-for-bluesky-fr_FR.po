@@ -2102,3 +2102,51 @@ msgstr "Afficher"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "Masquer"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "Couleurs de vos blocs Bluesky. « Préférence système » suit le mode clair ou sombre de l'appareil de chaque visiteur."
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "Tailles de police personnalisées"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "Rétablir les tailles par défaut"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "Tailles par défaut rétablies. Enregistrez les modifications pour les conserver."
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "Types de contenu"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "Types de contenu envoyés sur Bluesky lorsque vous les publiez. Les règles de catégories ne s'appliquent qu'aux types qui utilisent les catégories."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "Afficher la discussion Bluesky sous ces types de contenu, une fois syndiqués ou liés à une publication Bluesky avec « Lier à Bluesky »."
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "Aucun des types de contenu syndiqués n'utilise de catégories."
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "Ces types de contenu n'ont pas de catégories, ils sont donc toujours envoyés : %s."
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "Rien dans « %s » pour l'instant."
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "Ne syndiquer que les contenus ayant au moins un de ces termes (logique OU)."
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "Ne jamais syndiquer les contenus ayant l'un de ces termes (priorité plus élevée que l'inclusion)."

@@ -176,13 +176,18 @@ class BlueSky_Plugin_Setup
             3,
         );
 
-        // REST API (Gutenberg) syndication — fires after handle_terms() so categories are correct
-        add_action(
-            "rest_after_insert_post",
-            [$this->syndication, "syndicate_post_rest_after_insert"],
-            10,
-            3,
-        );
+        // REST API (Gutenberg) syndication — fires after handle_terms() so categories are correct.
+        // One hook per syndicated content type, once they are all registered (init, late).
+        add_action("init", function () {
+            foreach (BlueSky_Helpers::get_syndication_post_types() as $post_type) {
+                add_action(
+                    "rest_after_insert_" . $post_type,
+                    [$this->syndication, "syndicate_post_rest_after_insert"],
+                    10,
+                    3,
+                );
+            }
+        }, 100);
 
         // Messaging & Noticing
         add_action("admin_notices", [$this->settings, "display_bluesky_logout_message"]);

@@ -655,6 +655,23 @@ class BlueSky_Render_Front
     }
 
     /**
+     * Whether a saved customisation holds a real custom size.
+     * 0, empty or below the minimum means "use the layout default"
+     * (older settings may still hold the field default, kept as custom).
+     *
+     * @param mixed $prop Saved ["value", "default", "min"] array.
+     * @return bool
+     */
+    private function is_custom_size($prop)
+    {
+        if (!is_array($prop) || !isset($prop["value"])) {
+            return false;
+        }
+        $min = max(1, intval($prop["min"] ?? 1));
+        return intval($prop["value"]) >= $min;
+    }
+
+    /**
      * Generate the inline style for each custom one saved in the plugin options.
      * The output will vary depending if you are in the admin or the front-end of the website.
      * - One <style> + selector + custom prop CSS per customisation in the admin (for JS use)
@@ -694,6 +711,10 @@ class BlueSky_Render_Front
             foreach ($custom["profile"] as $element => $props) {
                 if (is_array($props)) {
                     foreach ($props as $k => $prop) {
+                        // No custom size: keep the layout's own default.
+                        if (!$this->is_custom_size($prop)) {
+                            continue;
+                        }
                         $custom_prop =
                             "--bluesky-profile-custom-" . $element . "-" . $k;
                         $output .= is_admin()
@@ -739,6 +760,10 @@ class BlueSky_Render_Front
             foreach ($custom["posts"] as $element => $props) {
                 if (is_array($props)) {
                     foreach ($props as $k => $prop) {
+                        // No custom size: keep the layout's own default.
+                        if (!$this->is_custom_size($prop)) {
+                            continue;
+                        }
                         $custom_prop =
                             "--bluesky-posts-custom-" . $element . "-" . $k;
                         $output .= is_admin()

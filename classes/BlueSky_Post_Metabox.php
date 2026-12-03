@@ -17,7 +17,8 @@ class BlueSky_Post_Metabox
         add_action("add_meta_boxes", [$this, "add_bluesky_meta_box"]);
         add_action("save_post", [$this, "save_bluesky_meta_box"]);
         add_action("admin_enqueue_scripts", [$this, "enqueue_metabox_scripts"]);
-        add_action("init", [$this, "register_post_meta"]);
+        // Late, so custom post types registered on init exist.
+        add_action("init", [$this, "register_post_meta"], 100);
         $this->options = get_option(BLUESKY_PLUGIN_OPTIONS);
         $this->account_manager = new BlueSky_Account_Manager();
         // Register the AJAX handler
@@ -29,7 +30,24 @@ class BlueSky_Post_Metabox
      */
     public function register_post_meta()
     {
-        register_post_meta("post", "_bluesky_dont_syndicate", [
+        foreach (BlueSky_Helpers::get_syndication_post_types() as $post_type) {
+            // The block editor only exposes meta (REST) for types supporting
+            // custom fields: needed for the Bluesky sidebar panel.
+            if (!post_type_supports($post_type, "custom-fields")) {
+                add_post_type_support($post_type, "custom-fields");
+            }
+            $this->register_post_meta_for($post_type);
+        }
+    }
+
+    /**
+     * Register the syndication meta of one content type.
+     *
+     * @param string $post_type
+     */
+    private function register_post_meta_for($post_type)
+    {
+        register_post_meta($post_type, "_bluesky_dont_syndicate", [
             "show_in_rest" => true,
             "single" => true,
             "type" => "string",
@@ -39,7 +57,7 @@ class BlueSky_Post_Metabox
             },
         ]);
 
-        register_post_meta("post", "_bluesky_syndication_accounts", [
+        register_post_meta($post_type, "_bluesky_syndication_accounts", [
             "show_in_rest" => true,
             "single" => true,
             "type" => "string", // JSON-encoded array of account UUIDs
@@ -49,7 +67,7 @@ class BlueSky_Post_Metabox
             },
         ]);
 
-        register_post_meta("post", "_bluesky_syndication_text", [
+        register_post_meta($post_type, "_bluesky_syndication_text", [
             "show_in_rest" => true,
             "single" => true,
             "type" => "string",
@@ -72,7 +90,7 @@ class BlueSky_Post_Metabox
         }
 
         global $post;
-        if (!$post || $post->post_type !== "post") {
+        if (!$post || !BlueSky_Helpers::supports_syndication($post->post_type)) {
             return;
         }
 
@@ -122,6 +140,10 @@ class BlueSky_Post_Metabox
                 "postId" => $post->ID,
                 "globalPaused" => !empty($options['global_pause']),
                 "settingsUrl" => admin_url('options-general.php?page=bluesky-social-settings#syndication'),
+                // REST fields holding the terms category rules check, for this content type
+                "ruleTaxonomies" => array_values(array_filter(array_map(function ($taxonomy) {
+                    return $taxonomy->show_in_rest ? ($taxonomy->rest_base ?: $taxonomy->name) : '';
+                }, BlueSky_Helpers::get_rule_taxonomies($post->post_type)))),
             ];
 
             // Add account data if multi-account is enabled
@@ -136,7 +158,7 @@ class BlueSky_Post_Metabox
                         'name' => $account['name'] ?? '',
                         'handle' => $account['handle'] ?? '',
                         'auto_syndicate' => !empty($account['auto_syndicate']),
-                        'category_rules' => $account['category_rules'] ?? ['include' => [], 'exclude' => []],
+                        'category_rules' => BlueSky_Helpers::get_category_rules_for_type($account['category_rules'] ?? [], $post->post_type),
                     ];
                 }
                 $localize_data["accounts"] = $safe_accounts;
@@ -161,6 +183,10 @@ class BlueSky_Post_Metabox
     {
         global $post;
 
+        if (!$post || !BlueSky_Helpers::supports_syndication($post->post_type)) {
+            return;
+        }
+
         // Skip meta box in Gutenberg — sidebar panel handles it
         if (
             $post &&
@@ -174,7 +200,7 @@ class BlueSky_Post_Metabox
             "bluesky_syndication_meta_box",
             esc_html__("Bluesky Syndication", "social-integration-for-bluesky"),
             [$this, "render_bluesky_meta_box"],
-            "post",
+            $post->post_type,
             "side",
             "default",
         );

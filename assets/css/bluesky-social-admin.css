@@ -269,6 +269,188 @@
     outline-offset: 2px;
 }
 
+/* Content type checkboxes (Syndication and Discussions tabs): one choice card per line */
+.bluesky-content-types {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Two classes, to win over WordPress' ".form-table td fieldset label" */
+.bluesky-content-types .bluesky-content-type-card {
+    display: flex;
+    margin: 0 !important;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 14px;
+    box-sizing: border-box;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.bluesky-content-type-card input[type="checkbox"] {
+    margin: 0;
+}
+
+.bluesky-content-type-card .dashicons,
+.bluesky-category-rules-type h5 .dashicons,
+.bluesky-content-type-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: #646970;
+}
+
+.bluesky-content-type-icon {
+    background: no-repeat center / 20px 20px;
+}
+
+/* Glyph copied from the admin menu by the admin script */
+.bluesky-menu-glyph::before {
+    content: var(--bluesky-menu-glyph) !important;
+    font-family: var(--bluesky-menu-glyph-font) !important;
+}
+
+.bluesky-content-type-card:hover {
+    border-color: #8c8f94;
+}
+
+/* Selected: colored and thicker border, bold name and the tick, not color alone */
+.bluesky-content-type-card:has(input:checked) {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.bluesky-content-type-card:has(input:checked) .dashicons {
+    color: var(--primary);
+}
+
+.bluesky-content-type-card:has(input:checked) .bluesky-content-type-name {
+    font-weight: 600;
+}
+
+.bluesky-content-type-card:has(input:disabled) {
+    cursor: default;
+    border-color: #ddd;
+    box-shadow: none;
+}
+
+.bluesky-content-types + .description {
+    margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bluesky-content-type-card {
+        transition: none;
+    }
+}
+
+/* Theme choice: radio cards, same pattern as the layout options */
+.bluesky-social-integration-theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+}
+
+.bluesky-social-integration-theme-options label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.bluesky-social-integration-theme-options label input {
+    position: absolute;
+    opacity: 0.01;
+}
+
+.bluesky-theme-swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 150px;
+    height: 96px;
+    padding: 0 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    opacity: 0.8;
+    transition: border-color .3s, box-shadow .3s, opacity .3s;
+}
+
+.bluesky-theme-swatch span {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: #8b98a5;
+}
+
+.bluesky-theme-swatch span:first-child {
+    width: 45%;
+    background: var(--primary);
+}
+
+.bluesky-theme-swatch span:last-child {
+    width: 70%;
+}
+
+.bluesky-theme-swatch-light {
+    background: #fff;
+}
+
+.bluesky-theme-swatch-light span:not(:first-child) {
+    background: #cfd9de;
+}
+
+.bluesky-theme-swatch-dark {
+    background: #161e27;
+}
+
+.bluesky-theme-swatch-dark span:not(:first-child) {
+    background: #4b5a69;
+}
+
+.bluesky-theme-swatch-system {
+    background: linear-gradient(135deg, #fff 50%, #161e27 50%);
+}
+
+/* Selected: thicker border and bold name, not color alone */
+.bluesky-social-integration-theme-options input:checked ~ .bluesky-theme-swatch {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+    opacity: 1;
+}
+
+.bluesky-social-integration-theme-options input:checked ~ .bluesky-theme-name {
+    font-weight: 600;
+}
+
+.bluesky-social-integration-theme-options input:focus-visible ~ .bluesky-theme-swatch {
+    outline: 2px dotted var(--primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bluesky-theme-swatch {
+        transition: none;
+    }
+}
+
 /* Interactive Editor */
 .bluesky-social-integration-admin-content .bluesky-social-integration-large-content {
     max-width: 1200px;
@@ -287,8 +469,105 @@
     flex-basis: 100%;
 }
 
+/*
+ * Layout preview wrapper: transparent to the flex layout, so the card
+ * stays the flex item and keeps its width. Not applied when hidden,
+ * otherwise it would override the [hidden] display: none.
+ */
+.bluesky-layout-preview:not([hidden]) {
+    display: contents;
+}
+
 .bluesky-social-integration-interactive-editor {
     flex-basis: 50%;
+}
+
+/* Style editor tools: compare switch + reset (#19, #20) */
+/* A toolbar card above the sizes card, same look */
+.bluesky-style-tools {
+    margin-bottom: 16px;
+    padding: 12px 24px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 16px -8px rgba(0, 0, 0, 0.15), 0 0 24px -16px rgba(0, 0, 0, 0.09), 0 0 32px -8px rgba(0, 0, 0, 0.07);
+}
+
+.bluesky-style-tools-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bluesky-style-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bluesky-style-switch-track {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 22px;
+    border: 2px solid #646970;
+    border-radius: 999px;
+    background: #fff;
+    box-sizing: border-box;
+    transition: background-color .2s, border-color .2s;
+}
+
+.bluesky-style-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #646970;
+    transition: transform .2s, background-color .2s;
+}
+
+.bluesky-style-switch[aria-checked="true"] .bluesky-style-switch-track {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.bluesky-style-switch[aria-checked="true"] .bluesky-style-switch-track::after {
+    background: #fff;
+    transform: translateX(18px);
+}
+
+.bluesky-style-switch:focus-visible {
+    outline: 2px dotted var(--primary);
+    outline-offset: 2px;
+}
+
+.bluesky-style-tools-status {
+    margin: 8px 0 0;
+    font-style: italic;
+}
+
+.bluesky-style-tools-status:empty {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bluesky-style-switch-track,
+    .bluesky-style-switch-track::after {
+        transition: none;
+    }
 }
 
 .bluesky-social-integration-interactive .form-table {
@@ -733,6 +1012,30 @@ input.bluesky-custom-unit.bluesky-custom-unit {
     font-size: 0.9em;
     font-weight: normal;
     color: #666;
+}
+
+.bluesky-category-rules-type + .bluesky-category-rules-type {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.bluesky-category-rules-type h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0.5em 0 0.75em;
+    font-size: 0.95rem;
+}
+
+
+.bluesky-category-rules-account .bluesky-category-taxonomy {
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.bluesky-category-rules-account .bluesky-category-taxonomy:not(:first-child) {
+    margin-top: 10px;
 }
 
 .bluesky-category-fieldset {

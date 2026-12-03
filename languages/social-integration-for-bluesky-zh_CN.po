@@ -2079,3 +2079,51 @@ msgstr "显示"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "隐藏"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "您的 Bluesky 区块的配色。“跟随系统”会跟随每位访客设备的浅色或深色模式。"
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "自定义字号"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "恢复默认字号"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "已恢复默认字号。请保存更改以保留设置。"
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "内容类型"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "发布时发送到 Bluesky 的内容类型。分类规则仅适用于使用分类的类型。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "在这些内容类型下方显示 Bluesky 讨论，前提是它们已同步，或已通过“关联到 Bluesky”关联到某条 Bluesky 帖子。"
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "已同步的内容类型都不使用分类。"
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "这些内容类型没有分类，因此总是会被发送：%s。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "“%s”中还没有内容。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "仅同步至少包含其中一个术语的内容（或逻辑）。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "绝不同步包含其中任一术语的内容（优先级高于包含）。"

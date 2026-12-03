@@ -245,6 +245,17 @@ class BlueSky_Settings_Service
             ? 1
             : 0;
 
+        // Content types (a hidden empty value is always sent, so "none checked"
+        // is distinguished from "field not in this request"). Disabled fields
+        // are not submitted: while discussions are off, keep the saved choice.
+        $sanitized["discussions"]["post_types"] =
+            isset($input["discussions"]["post_types"]) && $sanitized["discussions"]["enable"]
+                ? BlueSky_Helpers::sanitize_content_types($input["discussions"]["post_types"])
+                : ($current_options["discussions"]["post_types"] ?? ["post", "page"]);
+        $sanitized["syndication_post_types"] = isset($input["syndication_post_types"])
+            ? BlueSky_Helpers::sanitize_content_types($input["syndication_post_types"])
+            : ($current_options["syndication_post_types"] ?? ["post"]);
+
         // Check if discussion settings changed - clear cache if they did
         $discussion_settings_changed = false;
         if (isset($current_options["discussions"])) {
@@ -389,41 +400,28 @@ class BlueSky_Settings_Service
 
             // Get all auto-syndicate accounts to handle clearing rules for unchecked accounts
             $all_accounts = $this->account_manager->get_accounts();
+            // Types shown in the form (read before this save, like the form was)
+            $rule_types = BlueSky_Helpers::get_rule_post_types();
 
             foreach ($all_accounts as $acct_id => $account) {
                 if (empty($account['auto_syndicate'])) {
                     continue; // Only process auto-syndicate accounts (same as the category rules form)
                 }
 
-                if (isset($posted_rules[$acct_id])) {
-                    $rules = $posted_rules[$acct_id];
-                    $include_categories = isset($rules['include']) && is_array($rules['include'])
-                        ? array_map('intval', $rules['include'])
-                        : [];
-                    $exclude_categories = isset($rules['exclude']) && is_array($rules['exclude'])
-                        ? array_map('intval', $rules['exclude'])
-                        : [];
-                } else {
-                    // Account not in POST = all checkboxes unchecked → clear rules
-                    $include_categories = [];
-                    $exclude_categories = [];
-                }
+                // Account or type not in POST = all checkboxes unchecked → clear its rules
+                $rules = BlueSky_Helpers::category_rules_from_form(
+                    $posted_rules[$acct_id] ?? [],
+                    $account['category_rules'] ?? [],
+                    $rule_types
+                );
 
                 // For single-account mode, store category_rules in $sanitized so the
                 // Settings API persists them when it calls update_option(BLUESKY_PLUGIN_OPTIONS).
                 // For multi-account, update_account() writes to the bluesky_accounts option directly.
                 if ($acct_id === 'default' && !$this->account_manager->is_multi_account_enabled()) {
-                    $sanitized['category_rules'] = [
-                        'include' => $include_categories,
-                        'exclude' => $exclude_categories
-                    ];
+                    $sanitized['category_rules'] = $rules;
                 } else {
-                    $this->account_manager->update_account($acct_id, [
-                        'category_rules' => [
-                            'include' => $include_categories,
-                            'exclude' => $exclude_categories
-                        ]
-                    ]);
+                    $this->account_manager->update_account($acct_id, ['category_rules' => $rules]);
                 }
             }
         }
@@ -538,6 +536,15 @@ class BlueSky_Settings_Service
                 "callback" => "render_enable_discussions_field",
                 "section" => "bluesky_discussions_settings",
             ],
+            "bluesky_discussions_post_types" => [
+                "label" => __(
+                    "Content types",
+                    "social-integration-for-bluesky",
+                ),
+                "callback" => "render_discussions_post_types_field",
+                "section" => "bluesky_discussions_settings",
+                "group" => true, // fieldset: the title is not a <label>
+            ],
             "bluesky_discussion_account" => [
                 "label" => __(
                     "Discussion Thread Source",
@@ -591,7 +598,9 @@ class BlueSky_Settings_Service
         foreach ($fields as $id => $field) {
             add_settings_field(
                 $id,
-                '<label for="' .
+                !empty($field["group"])
+                    ? esc_html($field["label"])
+                    : '<label for="' .
                     esc_attr(
                         BLUESKY_PLUGIN_OPTIONS .
                             "_" .
@@ -950,6 +959,62 @@ class BlueSky_Settings_Service
      * Retro-compat: reads from global_pause first, falls back to inverted auto_syndicate
      * (auto_syndicate=0 means pause=1, auto_syndicate=1 means pause=0)
      */
+    /**
+     * Checkbox group of the site's content types (Syndication and Discussions tabs).
+     * A hidden empty value is always sent, so unchecking everything is saved.
+     *
+     * @param string   $name        Input name, without the trailing [].
+     * @param string[] $selected    Checked types.
+     * @param string   $key         Unique key, for ids.
+     * @param string   $description Visible help text.
+     * @param bool     $disabled    Disabled state (enabled/disabled by JS too).
+     */
+    private function render_content_types_field($name, $selected, $key, $description, $disabled = false)
+    {
+        $desc_id = "bluesky-" . $key . "-desc";
+        echo '<fieldset class="bluesky-content-types" data-bluesky-content-types="' . esc_attr($key) . '" aria-describedby="' . esc_attr($desc_id) . '">';
+        echo '<legend class="screen-reader-text">' . esc_html__("Content types", "social-integration-for-bluesky") . "</legend>";
+        echo '<input type="hidden" name="' . esc_attr($name) . '[]" value="">';
+        foreach (BlueSky_Helpers::get_content_type_choices() as $type => $label) {
+            echo '<label class="bluesky-content-type-card">';
+            echo '<input type="checkbox" name="' . esc_attr($name) . '[]" value="' . esc_attr($type) . '"' .
+                checked(in_array($type, $selected, true), true, false) .
+                disabled($disabled, true, false) . ">";
+            echo BlueSky_Helpers::get_content_type_icon_html($type); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper
+            echo '<span class="bluesky-content-type-name">' . esc_html($label) . "</span>";
+            echo "</label>";
+        }
+        echo "</fieldset>";
+        echo '<p class="description bluesky-description" id="' . esc_attr($desc_id) . '">' . esc_html($description) . "</p>";
+    }
+
+    /**
+     * Content types syndicated to Bluesky (Syndication tab)
+     */
+    public function render_syndication_post_types_field()
+    {
+        $this->render_content_types_field(
+            "bluesky_settings[syndication_post_types]",
+            BlueSky_Helpers::get_syndication_post_types(),
+            "syndication-post-types",
+            __("Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories.", "social-integration-for-bluesky"),
+        );
+    }
+
+    /**
+     * Content types showing their Bluesky discussion (Discussions tab)
+     */
+    public function render_discussions_post_types_field()
+    {
+        $this->render_content_types_field(
+            "bluesky_settings[discussions][post_types]",
+            BlueSky_Helpers::get_discussion_post_types(),
+            "discussions-post-types",
+            __("Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with \u{201C}Link to Bluesky\u{201D}.", "social-integration-for-bluesky"),
+            !($this->options["discussions"]["enable"] ?? 0),
+        );
+    }
+
     public function render_global_pause_field()
     {
         // Retro-compat: if global_pause is not explicitly set, derive from auto_syndicate
@@ -984,27 +1049,33 @@ class BlueSky_Settings_Service
     public function render_theme_field()
     {
         $theme = $this->options["theme"] ?? "system";
-        echo '<select name="bluesky_settings[theme]" id="' .
-            esc_attr(BLUESKY_PLUGIN_OPTIONS . "_theme") .
-            '">';
-        echo '<option value="system" ' .
-            selected("system", $theme, false) .
-            ">" .
-            esc_html(
-                __("System Preference", "social-integration-for-bluesky"),
-            ) .
-            "</option>";
-        echo '<option value="light" ' .
-            selected("light", $theme, false) .
-            ">" .
-            esc_html(__("Light", "social-integration-for-bluesky")) .
-            "</option>";
-        echo '<option value="dark" ' .
-            selected("dark", $theme, false) .
-            ">" .
-            esc_html(__("Dark", "social-integration-for-bluesky")) .
-            "</option>";
-        echo "</select>";
+        $choices = [
+            "system" => __("System Preference", "social-integration-for-bluesky"),
+            "light" => __("Light", "social-integration-for-bluesky"),
+            "dark" => __("Dark", "social-integration-for-bluesky"),
+        ];
+        if (!isset($choices[$theme])) {
+            $theme = "system";
+        }
+
+        // Radio cards, like the layout choices. The swatch is decorative:
+        // the visible name carries the choice.
+        echo '<fieldset class="bluesky-social-integration-theme-options" aria-describedby="bluesky-theme-description">';
+        echo '<legend class="screen-reader-text">' .
+            esc_html__("Theme", "social-integration-for-bluesky") .
+            "</legend>";
+        foreach ($choices as $value => $label) {
+            $id = BLUESKY_PLUGIN_OPTIONS . "_theme_" . $value;
+            echo '<label for="' . esc_attr($id) . '">';
+            echo '<input type="radio" id="' . esc_attr($id) .
+                '" name="bluesky_settings[theme]" value="' . esc_attr($value) . '"' .
+                checked($value, $theme, false) . ">";
+            echo '<span class="bluesky-theme-swatch bluesky-theme-swatch-' . esc_attr($value) .
+                '" aria-hidden="true"><span></span><span></span><span></span></span>';
+            echo '<span class="bluesky-theme-name">' . esc_html($label) . "</span>";
+            echo "</label>";
+        }
+        echo "</fieldset>";
     }
 
     /**
@@ -1968,22 +2039,17 @@ class BlueSky_Settings_Service
             : [];
 
         $accounts_updated = 0;
+        $rule_types = BlueSky_Helpers::get_rule_post_types();
 
         foreach ($category_rules_data as $account_id => $rules) {
             $account_id = sanitize_text_field($account_id);
+            $account = $this->account_manager->get_account($account_id);
 
-            $include_categories = isset($rules['include']) && is_array($rules['include'])
-                ? array_map('intval', $rules['include'])
-                : [];
-
-            $exclude_categories = isset($rules['exclude']) && is_array($rules['exclude'])
-                ? array_map('intval', $rules['exclude'])
-                : [];
-
-            $category_rules = [
-                'include' => $include_categories,
-                'exclude' => $exclude_categories
-            ];
+            $category_rules = BlueSky_Helpers::category_rules_from_form(
+                $rules,
+                $account['category_rules'] ?? [],
+                $rule_types
+            );
 
             $result = $this->account_manager->update_account($account_id, ['category_rules' => $category_rules]);
 

@@ -32,7 +32,7 @@ class BlueSky_Link_Metabox
     public function add_link_meta_box()
     {
         global $post;
-        if (!$post) {
+        if (!$post || !BlueSky_Helpers::supports_discussion($post->post_type)) {
             return;
         }
 
@@ -58,7 +58,7 @@ class BlueSky_Link_Metabox
             "bluesky_link_meta_box",
             esc_html__("Link to Bluesky", "social-integration-for-bluesky"),
             [$this, "render_link_meta_box"],
-            "post",
+            $post->post_type,
             "side",
             "default",
         );
@@ -195,7 +195,7 @@ class BlueSky_Link_Metabox
         }
 
         global $post;
-        if (!$post || $post->post_type !== "post") {
+        if (!$post || !BlueSky_Helpers::supports_discussion($post->post_type)) {
             return;
         }
 
@@ -325,6 +325,13 @@ class BlueSky_Link_Metabox
         if (!$post_id || !current_user_can("edit_post", $post_id)) {
             wp_send_json_error(
                 __("Insufficient permissions.", "social-integration-for-bluesky"),
+            );
+        }
+
+        // Only content types that can display the discussion.
+        if (!BlueSky_Helpers::supports_discussion(get_post_type($post_id))) {
+            wp_send_json_error(
+                __("Failed to link post.", "social-integration-for-bluesky"),
             );
         }
 

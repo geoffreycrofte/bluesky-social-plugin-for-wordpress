@@ -2080,3 +2080,51 @@ msgstr "表示"
 #: blocks/bluesky-posts-feed.js
 msgid "Hide"
 msgstr "非表示"
+
+#: templates/admin/settings-page.php
+msgid "Colors of your Bluesky blocks. “System Preference” follows the light or dark mode of each visitor's device."
+msgstr "Bluesky ブロックの配色です。「システム設定」は、各訪問者のデバイスのライトモードまたはダークモードに従います。"
+
+#: templates/admin/style-editor-tools.php
+msgid "Custom font sizes"
+msgstr "カスタムフォントサイズ"
+
+#: templates/admin/style-editor-tools.php
+msgid "Reset to default sizes"
+msgstr "デフォルトのサイズに戻す"
+
+#: templates/admin/style-editor-tools.php
+msgid "Default sizes restored. Save your changes to keep them."
+msgstr "デフォルトのサイズに戻しました。保持するには変更を保存してください。"
+
+#: classes/BlueSky_Settings_Service.php templates/admin/settings-page.php
+msgid "Content types"
+msgstr "コンテンツタイプ"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Content types sent to Bluesky when you publish them. Category rules only apply to the types that use categories."
+msgstr "公開時に Bluesky へ送信するコンテンツタイプです。カテゴリールールは、カテゴリーを使用するタイプにのみ適用されます。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Show the Bluesky discussion below these content types, once they are syndicated or linked to a Bluesky post with “Link to Bluesky”."
+msgstr "シンジケートされるか、「Bluesky にリンク」で Bluesky の投稿にリンクされたこれらのコンテンツタイプの下に、Bluesky のディスカッションを表示します。"
+
+#: templates/admin/settings-category-rules.php
+msgid "None of the syndicated content types uses categories."
+msgstr "シンジケートされるコンテンツタイプはいずれもカテゴリーを使用していません。"
+
+#: templates/admin/settings-category-rules.php
+msgid "These content types have no categories, so they are always sent: %s."
+msgstr "これらのコンテンツタイプにはカテゴリーがないため、常に送信されます: %s。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Nothing in “%s” yet."
+msgstr "「%s」にはまだ何もありません。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Only syndicate the content with at least one of these terms (OR logic)."
+msgstr "これらのタームのいずれかを含むコンテンツのみをシンジケートします（OR ロジック）。"
+
+#: templates/admin/settings-category-rules.php
+msgid "Never syndicate the content with any of these terms (higher priority than include)."
+msgstr "これらのタームのいずれかを含むコンテンツは決してシンジケートしません（包含より優先）。"

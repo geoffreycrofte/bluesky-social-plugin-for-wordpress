@@ -1,6 +1,38 @@
 (function ($) {
   if (document.querySelector(".bluesky-social-integration-admin")) {
     /**
+     * Content type icons: show the icon of the type's admin menu item, as
+     * rendered. Some plugins replace it in CSS (an icon font on ::before,
+     * an SVG background), which PHP cannot know. Without a menu item for the
+     * type, the icon declared by the type (or the default one) stays.
+     */
+    document.querySelectorAll("[data-bluesky-menu-icon]").forEach((icon) => {
+      const menuImage = document.querySelector(
+        "#" + CSS.escape(icon.dataset.blueskyMenuIcon) + " .wp-menu-image",
+      );
+      if (!menuImage) {
+        return;
+      }
+      const img = menuImage.querySelector("img");
+      const style = getComputedStyle(menuImage);
+      const glyph = getComputedStyle(menuImage, "::before");
+
+      if (img && img.src) {
+        icon.className = "bluesky-content-type-icon";
+        icon.style.backgroundImage = 'url("' + img.src + '")';
+      } else if (style.backgroundImage && style.backgroundImage !== "none") {
+        // SVG icon (data URI), already colored for the admin color scheme
+        icon.className = "bluesky-content-type-icon";
+        icon.style.backgroundImage = style.backgroundImage;
+      } else if (glyph.content && !["none", "normal", '""'].includes(glyph.content)) {
+        // Icon font glyph (Dashicons or the plugin's own font)
+        icon.classList.add("bluesky-menu-glyph");
+        icon.style.setProperty("--bluesky-menu-glyph", glyph.content);
+        icon.style.setProperty("--bluesky-menu-glyph-font", glyph.fontFamily);
+      }
+    });
+
+    /**
      * Navigation menu
      */
     const navItems = document.querySelectorAll("#bluesky-main-nav-tabs a");
@@ -99,6 +131,144 @@
         }
       });
     });
+
+    /**
+     * Live layout preview
+     * Each preview holds one rendering per layout; the layout radios
+     * show the matching one (hidden keeps the others out of the
+     * accessibility tree too).
+     */
+    document
+      .querySelectorAll("[data-bluesky-layout-previews]")
+      .forEach((group) => {
+        const radios = document.querySelectorAll(
+          'input[type="radio"][name="' +
+            group.dataset.blueskyLayoutPreviews +
+            '"]',
+        );
+        const previews = group.querySelectorAll(
+          "[data-bluesky-layout-preview]",
+        );
+        const show = (layout) => {
+          previews.forEach((preview) => {
+            preview.hidden = preview.dataset.blueskyLayoutPreview !== layout;
+          });
+        };
+
+        radios.forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) {
+              show(radio.value);
+            }
+          });
+          // The browser may restore an unsaved choice on reload.
+          if (radio.checked) {
+            show(radio.value);
+          }
+        });
+      });
+
+    /**
+     * Style editor tools (#19, #20)
+     * - Switch: compare the preview with the default styles. Turning the
+     *   custom style elements off with media="not all" survives their
+     *   content updates by the live editor above. Preview only, not saved.
+     * - Reset: empties the fields (no custom size: each layout uses its
+     *   own defaults, as in the switch's default view) and refreshes the
+     *   preview; the form still has to be saved.
+     */
+    document.querySelectorAll("[data-bluesky-style-tools]").forEach((tools) => {
+      const type = tools.dataset.blueskyStyleTools;
+      const section = tools.closest(".bluesky-social-integration-interactive");
+      const toggle = tools.querySelector(".bluesky-style-switch");
+      const reset = tools.querySelector(".bluesky-style-reset");
+      const status = tools.querySelector(".bluesky-style-tools-status");
+      const fields = section
+        ? section.querySelectorAll(".bluesky-custom-unit")
+        : [];
+
+      const setCustom = (on) => {
+        toggle.setAttribute("aria-checked", on ? "true" : "false");
+        styles
+          .querySelectorAll('style[id^="bluesky--bluesky-' + type + '-custom-"]')
+          .forEach((style) => {
+            if (on) {
+              style.removeAttribute("media");
+            } else {
+              style.setAttribute("media", "not all");
+            }
+          });
+      };
+
+      toggle.addEventListener("click", () => {
+        setCustom(toggle.getAttribute("aria-checked") !== "true");
+      });
+
+      // Editing a size means looking at it: back to the custom styles.
+      // Registered after the live editor listener, so its style exists.
+      fields.forEach((field) => {
+        field.addEventListener("change", () => {
+          status.textContent = "";
+          if (toggle.getAttribute("aria-checked") !== "true") {
+            setCustom(true);
+          }
+        });
+      });
+
+      reset.addEventListener("click", () => {
+        fields.forEach((field) => {
+          field.value = "";
+          field.dispatchEvent(new Event("change"));
+        });
+        setCustom(true);
+        status.textContent = tools.dataset.resetMessage;
+      });
+    });
+
+    /**
+     * Live theme preview
+     * Swaps the theme-* class of the preview cards. Cards loaded later
+     * (async placeholders) arrive with the saved theme: the observer
+     * applies the current choice to them too.
+     */
+    const themeRadios = document.querySelectorAll(
+      'input[type="radio"][name="bluesky_settings[theme]"]',
+    );
+    const stylesTab = document.getElementById("styles");
+
+    if (themeRadios.length && stylesTab) {
+      let currentTheme = "";
+      const applyTheme = () => {
+        if (!currentTheme) {
+          return;
+        }
+        stylesTab
+          .querySelectorAll(
+            ".bluesky-social-integration-last-post, .bluesky-social-integration-profile-card",
+          )
+          .forEach((card) => {
+            if (!card.classList.contains("theme-" + currentTheme)) {
+              card.classList.remove("theme-system", "theme-light", "theme-dark");
+              card.classList.add("theme-" + currentTheme);
+            }
+          });
+      };
+
+      themeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            currentTheme = radio.value;
+            applyTheme();
+          }
+        });
+      });
+
+      // Only child list changes: the class swap above does not retrigger it.
+      new MutationObserver(applyTheme).observe(stylesTab, {
+        childList: true,
+        subtree: true,
+      });
+    }
 
     /**
      * Debug bar menu
@@ -493,6 +663,22 @@
             }
           }
         });
+
+        // Content types group
+        const typesGroup = document.querySelector(
+          '[data-bluesky-content-types="discussions-post-types"]',
+        );
+        if (typesGroup) {
+          typesGroup
+            .querySelectorAll('input[type="checkbox"]')
+            .forEach((box) => {
+              box.disabled = !isEnabled;
+            });
+          const row = typesGroup.closest("tr");
+          if (row) {
+            row.style.opacity = isEnabled ? "1" : "0.5";
+          }
+        }
 
         // Handle nested collapsed dependency on show nested
         if (showNestedCheckbox && isEnabled) {

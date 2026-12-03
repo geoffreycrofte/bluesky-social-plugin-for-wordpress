@@ -404,10 +404,7 @@ class BlueSky_Account_Manager {
         if ($account_id === 'default' && !$this->is_multi_account_enabled()) {
             $settings = get_option(BLUESKY_PLUGIN_OPTIONS, []);
             if (isset($data['category_rules'])) {
-                $settings['category_rules'] = [
-                    'include' => array_map('intval', $data['category_rules']['include'] ?? []),
-                    'exclude' => array_map('intval', $data['category_rules']['exclude'] ?? [])
-                ];
+                $settings['category_rules'] = BlueSky_Helpers::sanitize_category_rules($data['category_rules']);
             }
             if (isset($data['auto_syndicate'])) {
                 $settings['auto_syndicate'] = (bool) $data['auto_syndicate'];
@@ -445,10 +442,7 @@ class BlueSky_Account_Manager {
             $accounts[$account_id]['app_password'] = $encrypted_password;
         }
         if (isset($data['category_rules'])) {
-            $accounts[$account_id]['category_rules'] = [
-                'include' => array_map('intval', $data['category_rules']['include'] ?? []),
-                'exclude' => array_map('intval', $data['category_rules']['exclude'] ?? [])
-            ];
+            $accounts[$account_id]['category_rules'] = BlueSky_Helpers::sanitize_category_rules($data['category_rules']);
         }
 
         update_option('bluesky_accounts', $accounts);
@@ -469,22 +463,26 @@ class BlueSky_Account_Manager {
             return false;
         }
 
-        // Get category rules for this account
-        $category_rules = $account['category_rules'] ?? ['include' => [], 'exclude' => []];
-        $include_rules = $category_rules['include'] ?? [];
-        $exclude_rules = $category_rules['exclude'] ?? [];
+        // Rules of this account for the content type of the post
+        $post_type = get_post_type($post_id);
+        $category_rules = BlueSky_Helpers::get_category_rules_for_type($account['category_rules'] ?? [], $post_type);
+        $include_rules = $category_rules['include'];
+        $exclude_rules = $category_rules['exclude'];
 
         // If no rules are set (both empty), syndicate everything
         if (empty($include_rules) && empty($exclude_rules)) {
             return true;
         }
 
-        // Get post categories
-        $post_categories = get_the_category($post_id);
-        $post_category_ids = [];
-        foreach ($post_categories as $category) {
-            $post_category_ids[] = $category->term_id;
+        // A type without categories (any more) can neither match nor break rules
+        $taxonomies = array_keys(BlueSky_Helpers::get_rule_taxonomies($post_type));
+        if (empty($taxonomies)) {
+            return true;
         }
+
+        // Terms of the post in its category-like taxonomies (term ids are unique site-wide)
+        $post_category_ids = wp_get_object_terms($post_id, $taxonomies, ['fields' => 'ids']);
+        $post_category_ids = is_wp_error($post_category_ids) ? [] : array_map('intval', $post_category_ids);
 
         // If rules are set but post has no categories, don't syndicate
         if (empty($post_category_ids)) {

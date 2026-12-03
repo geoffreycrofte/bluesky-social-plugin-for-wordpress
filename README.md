@@ -5,7 +5,7 @@
 - Requires at least: 5.0
 - Tested up to: 6.9.1
 - Requires PHP: 7.4
-- Stable tag: 2.4.0
+- Stable tag: 2.5.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 - Official WordPress link: https://wordpress.org/plugins/social-integration-for-bluesky/
@@ -164,6 +164,18 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. [The syndication options to associate categories and auto-syndication by account.](https://github.com/geoffreycrofte/bluesky-social-plugin-for-wordpress/blob/main/screenshot-16.jpg)
 
 ## Changelog
+
+### 2.5.0
+* **New Feature**
+  * Pages and custom content types can show their Bluesky discussion too: choose them in the Discussions settings, then link a page to a Bluesky post with the "Link to Bluesky" panel. (#65)
+  * Custom content types (recipes, events, products...) can be syndicated to Bluesky: choose them in the Syndication settings. Category rules have a section per content type, with its own categories (job types...); types without categories are always sent.
+* **Bug fix**
+  * An empty font size field now keeps the layout's own default size. Saving the settings used to force the generic size, enlarging the text of the compact profile card.
+* **Improvements**
+  * The Styles settings preview the profile and feed layouts, and the theme, live, before saving.
+  * The theme is now chosen with visual cards instead of a drop-down list.
+  * Style editor: a "Custom font sizes" switch compares the preview with the default sizes. (#20)
+  * Style editor: a "Reset to default sizes" button empties the font size fields. (#19)
 
 ### 2.4.0
 * **New Feature**
@@ -349,6 +361,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 ## Upgrade Notice
+
+### 2.5.0
+Choose which content types (pages, custom post types) are syndicated to Bluesky and show their discussion, with category rules per content type. The Styles settings preview layouts and themes live.
 
 ### 2.4.0
 This update stops repeated sign-in attempts (and the Bluesky 2FA e-mails they trigger) after a failed connection, and adds an optional "Load more" button to the Post Feed. Updating is recommended.

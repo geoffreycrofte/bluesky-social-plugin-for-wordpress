@@ -277,7 +277,9 @@ class BlueSky_Helpers {
             $data['default'] = intval($data['default']);
             $data['min'] = intval($data['min']);
             $data['value'] = empty( $data['value'] ) ? 0 : intval( $data['value'] );
-            $data['value'] = $data['value'] >= $data['min'] ? $data['value'] : $data['default'];
+            // Empty or below the minimum: no custom size (0), so the layout's
+            // own default applies (they differ, e.g. the compact profile card).
+            $data['value'] = $data['value'] >= $data['min'] ? $data['value'] : 0;
 
             return array_map( [ $this, 'sanitize_int_recursive' ], $data );
         }
@@ -321,6 +323,243 @@ class BlueSky_Helpers {
 
         // Format as UUID string
         return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+    }
+
+    /**
+     * Content types offered in the settings: public types with an admin UI,
+     * media excluded.
+     *
+     * @return array<string,string> post type name => label
+     */
+    public static function get_content_type_choices() {
+        $choices = [];
+        foreach ( get_post_types( [ 'public' => true, 'show_ui' => true ], 'objects' ) as $name => $type ) {
+            if ( 'attachment' === $name ) {
+                continue;
+            }
+            $choices[ $name ] = $type->labels->name;
+        }
+        return $choices;
+    }
+
+    /**
+     * Keep only valid content type names from a submitted or saved list.
+     *
+     * @param mixed $types
+     * @return string[]
+     */
+    public static function sanitize_content_types( $types ) {
+        if ( ! is_array( $types ) ) {
+            return [];
+        }
+        $valid = array_keys( self::get_content_type_choices() );
+        return array_values( array_intersect( array_unique( array_map( 'sanitize_key', $types ) ), $valid ) );
+    }
+
+    /**
+     * Read a content type list from the settings, or its default, then the filter.
+     *
+     * @param string[]|null $saved   Saved list, null when never saved.
+     * @param string[]      $default Default list.
+     * @param string        $filter  Filter name, for developers.
+     * @return string[]
+     */
+    private static function resolve_content_types( $saved, $default, $filter ) {
+        $types = is_array( $saved ) ? $saved : $default;
+        $types = apply_filters( $filter, $types );
+        if ( ! is_array( $types ) ) {
+            return $default;
+        }
+        return array_values( array_unique( array_filter( array_map( 'sanitize_key', $types ) ) ) );
+    }
+
+    /**
+     * Content types that can be linked to a Bluesky post and show its discussion
+     * ("Link to Bluesky" panel, Discussion metabox, discussion below the content).
+     * Setting: Discussions tab. Default: posts and pages.
+     * Developers: filter "bluesky_discussion_post_types".
+     *
+     * @return string[]
+     */
+    public static function get_discussion_post_types() {
+        $options = get_option( BLUESKY_PLUGIN_OPTIONS, [] );
+        return self::resolve_content_types(
+            $options['discussions']['post_types'] ?? null,
+            [ 'post', 'page' ],
+            'bluesky_discussion_post_types'
+        );
+    }
+
+    /**
+     * Whether a post type supports the Bluesky link and discussion.
+     *
+     * @param string $post_type
+     * @return bool
+     */
+    public static function supports_discussion( $post_type ) {
+        return in_array( $post_type, self::get_discussion_post_types(), true );
+    }
+
+    /**
+     * Content types syndicated to Bluesky when published.
+     * Setting: Syndication tab. Default: posts only.
+     * Developers: filter "bluesky_syndication_post_types".
+     *
+     * @return string[]
+     */
+    public static function get_syndication_post_types() {
+        $options = get_option( BLUESKY_PLUGIN_OPTIONS, [] );
+        return self::resolve_content_types(
+            $options['syndication_post_types'] ?? null,
+            [ 'post' ],
+            'bluesky_syndication_post_types'
+        );
+    }
+
+    /**
+     * Whether a post type is syndicated to Bluesky.
+     *
+     * @param string $post_type
+     * @return bool
+     */
+    public static function supports_syndication( $post_type ) {
+        return in_array( $post_type, self::get_syndication_post_types(), true );
+    }
+
+    /**
+     * Decorative icon of a content type, as shown in the admin menu:
+     * a Dashicon, or an image (URL or SVG data URI). Hidden from screen readers,
+     * the type name is always written next to it.
+     *
+     * @param string $post_type
+     * @return string HTML
+     */
+    public static function get_content_type_icon_html( $post_type ) {
+        $object = get_post_type_object( $post_type );
+        $icon   = $object && is_string( $object->menu_icon ) ? $object->menu_icon : '';
+        // Admin menu item of the type: the admin script copies the icon it really
+        // shows, as some plugins replace it with their own CSS (icon font, SVG).
+        $menu_id = 'post' === $post_type ? 'menu-posts' : ( 'page' === $post_type ? 'menu-pages' : 'menu-posts-' . $post_type );
+        $menu    = ' data-bluesky-menu-icon="' . esc_attr( $menu_id ) . '"';
+
+        if ( 0 === strpos( $icon, 'dashicons-' ) ) {
+            return '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"' . $menu . '></span>';
+        }
+        if ( 0 === strpos( $icon, 'data:image/svg+xml;base64,' ) || 0 === strpos( $icon, 'http' ) ) {
+            $url = esc_url( $icon, [ 'http', 'https', 'data' ] );
+            if ( $url ) {
+                return '<span class="bluesky-content-type-icon" aria-hidden="true" style="background-image:url(\'' . esc_attr( $url ) . '\')"' . $menu . '></span>';
+            }
+        }
+        $fallback = 'page' === $post_type ? 'dashicons-admin-page' : 'dashicons-admin-post';
+        return '<span class="dashicons ' . $fallback . '" aria-hidden="true"' . $menu . '></span>';
+    }
+
+    /**
+     * Category-like taxonomies of a content type, the ones category rules can use:
+     * hierarchical and shown in the admin ("Categories" for posts, "Job types"...).
+     *
+     * @param string $post_type
+     * @return WP_Taxonomy[] Keyed by taxonomy name.
+     */
+    public static function get_rule_taxonomies( $post_type ) {
+        return array_filter(
+            get_object_taxonomies( $post_type, 'objects' ),
+            function ( $taxonomy ) {
+                return $taxonomy->hierarchical && $taxonomy->show_ui;
+            }
+        );
+    }
+
+    /**
+     * Clean category rules, as stored on each account:
+     * include/exclude term ids for posts (historic shape), and the same
+     * per other content type under "types".
+     *
+     * @param mixed $rules
+     * @return array{include:int[],exclude:int[],types?:array}
+     */
+    public static function sanitize_category_rules( $rules ) {
+        $rules = is_array( $rules ) ? $rules : [];
+        $ids   = function ( $list ) {
+            return array_values( array_unique( array_filter( array_map( 'absint', (array) $list ) ) ) );
+        };
+
+        $clean = [
+            'include' => $ids( $rules['include'] ?? [] ),
+            'exclude' => $ids( $rules['exclude'] ?? [] ),
+        ];
+        foreach ( (array) ( $rules['types'] ?? [] ) as $type => $type_rules ) {
+            $type = sanitize_key( $type );
+            if ( '' === $type || 'post' === $type || ! is_array( $type_rules ) ) {
+                continue;
+            }
+            $type_clean = [
+                'include' => $ids( $type_rules['include'] ?? [] ),
+                'exclude' => $ids( $type_rules['exclude'] ?? [] ),
+            ];
+            if ( $type_clean['include'] || $type_clean['exclude'] ) {
+                $clean['types'][ $type ] = $type_clean;
+            }
+        }
+        return $clean;
+    }
+
+    /**
+     * Category rules that apply to one content type.
+     *
+     * @param array  $rules     Account category rules.
+     * @param string $post_type
+     * @return array{include:int[],exclude:int[]}
+     */
+    public static function get_category_rules_for_type( $rules, $post_type ) {
+        $type_rules = 'post' === $post_type ? ( $rules ?? [] ) : ( $rules['types'][ $post_type ] ?? [] );
+        return [
+            'include' => array_map( 'intval', $type_rules['include'] ?? [] ),
+            'exclude' => array_map( 'intval', $type_rules['exclude'] ?? [] ),
+        ];
+    }
+
+    /**
+     * Build an account's category rules from the settings form.
+     * The form only shows the syndicated types that have categories: rules of
+     * the other types are kept as they were, so unticking a type loses nothing.
+     *
+     * @param mixed    $posted         bluesky_category_rules[account] from the form, keyed by type.
+     * @param array    $existing       Current rules of the account.
+     * @param string[] $rendered_types Types shown in the form.
+     * @return array
+     */
+    public static function category_rules_from_form( $posted, $existing, $rendered_types ) {
+        $posted = is_array( $posted ) ? $posted : [];
+        $rules  = self::sanitize_category_rules( $existing );
+
+        foreach ( $rendered_types as $type ) {
+            $type_rules = isset( $posted[ $type ] ) && is_array( $posted[ $type ] ) ? $posted[ $type ] : [];
+            $type_rules = [
+                'include' => $type_rules['include'] ?? [],
+                'exclude' => $type_rules['exclude'] ?? [],
+            ];
+            if ( 'post' === $type ) {
+                $rules['include'] = $type_rules['include'];
+                $rules['exclude'] = $type_rules['exclude'];
+            } else {
+                $rules['types'][ $type ] = $type_rules;
+            }
+        }
+        return self::sanitize_category_rules( $rules );
+    }
+
+    /**
+     * Syndicated content types that have category-like taxonomies,
+     * i.e. the ones shown in the Category Rules section.
+     *
+     * @return string[]
+     */
+    public static function get_rule_post_types() {
+        return array_values( array_filter( self::get_syndication_post_types(), function ( $type ) {
+            return post_type_exists( $type ) && self::get_rule_taxonomies( $type );
+        } ) );
     }
 
     /**
