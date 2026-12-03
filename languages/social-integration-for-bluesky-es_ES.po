@@ -2174,3 +2174,7 @@ msgstr "(se abre en una pestaña nueva)"
 #: classes/BlueSky_Settings_Service.php
 msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
 msgstr "Usa una contraseña de aplicación en lugar de la contraseña de tu cuenta: crea una en los ajustes de la aplicación que uses, en «Contraseñas de aplicación» (en Bluesky: %s). No necesita acceso a tus mensajes directos."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "Guardar esta cuenta"

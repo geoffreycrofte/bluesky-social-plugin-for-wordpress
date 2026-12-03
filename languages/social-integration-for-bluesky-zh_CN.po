@@ -2151,3 +2151,7 @@ msgstr "（在新标签页中打开）"
 #: classes/BlueSky_Settings_Service.php
 msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
 msgstr "请使用应用密码而不是账户密码：在你所用应用的设置中，于“应用密码”下创建一个（Bluesky：%s）。它不需要访问你的私信。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "保存此账户"

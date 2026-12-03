@@ -925,9 +925,15 @@ class BlueSky_Settings_Service
         echo '</td>';
         echo '</tr>';
         echo '</table>';
-        echo '<button type="button" class="button bluesky-remove-new-account" style="margin-top: 8px;">' .
+        // "Save this account" submits the settings form, like "Save Changes"
+        echo '<div class="bluesky-new-account-actions">';
+        echo '<button type="submit" class="button button-primary bluesky-save-new-account">' .
+             esc_html__('Save this account', 'social-integration-for-bluesky') .
+             '</button>';
+        echo '<button type="button" class="button bluesky-remove-new-account">' .
              esc_html__('Cancel', 'social-integration-for-bluesky') .
              '</button>';
+        echo '</div>';
         echo '</div>';
         echo '</template>';
 

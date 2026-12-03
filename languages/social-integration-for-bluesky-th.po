@@ -2152,3 +2152,7 @@ msgstr "(เปิดในแท็บใหม่)"
 #: classes/BlueSky_Settings_Service.php
 msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
 msgstr "ใช้รหัสผ่านแอปแทนรหัสผ่านบัญชี: สร้างได้ในการตั้งค่าของแอปที่คุณใช้ ในหัวข้อ \"รหัสผ่านแอป\" (บน Bluesky: %s) ไม่จำเป็นต้องเข้าถึงข้อความส่วนตัวของคุณ"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "บันทึกบัญชีนี้"

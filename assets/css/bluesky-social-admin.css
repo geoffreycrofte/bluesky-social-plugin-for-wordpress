@@ -220,7 +220,8 @@
     display: inline-block;
 }
 
-.bluesky-social-integration-admin .button.button-primary.button-large {
+.bluesky-social-integration-admin .button.button-primary.button-large,
+.bluesky-social-integration-admin .button.button-primary.bluesky-save-new-account {
     background-color: var(--primary);
     color: white;
 }
@@ -267,6 +268,14 @@
 .bluesky-social-integration-layout-options label input:focus-visible ~ img {
     outline: 2px dotted var(--primary);
     outline-offset: 2px;
+}
+
+/* Add New Account: "Save this account" and "Cancel" */
+.bluesky-new-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 /* Content type checkboxes (Syndication and Discussions tabs): one choice card per line */
