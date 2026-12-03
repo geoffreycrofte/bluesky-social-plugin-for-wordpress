@@ -287,24 +287,8 @@ class BlueSky_Link_Metabox
             return $identifier;
         }
 
-        $response = wp_remote_get(
-            "https://bsky.social/xrpc/com.atproto.identity.resolveHandle",
-            [
-                "timeout" => 10,
-                "body"    => ["handle" => $identifier],
-            ],
-        );
-
-        if (is_wp_error($response)) {
-            return null;
-        }
-
-        if (wp_remote_retrieve_response_code($response) !== 200) {
-            return null;
-        }
-
-        $body = json_decode(wp_remote_retrieve_body($response), true);
-        return isset($body["did"]) ? $body["did"] : null;
+        // Any AT Protocol handle, whatever server hosts the account
+        return BlueSky_PDS_Resolver::resolve_handle($identifier);
     }
 
     /**

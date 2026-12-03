@@ -2147,3 +2147,11 @@ msgstr ""
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr ""
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr ""
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr ""

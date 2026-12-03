@@ -76,6 +76,16 @@ class BlueSky_Helpers {
     }
 
     /**
+     * Key of the transient holding the server (PDS) of the current session
+     * @param string|null $account_id Optional account ID for multi-account scoping
+     * @return string
+     */
+    public function get_service_transient_key($account_id = null) {
+        $base = BLUESKY_PLUGIN_TRANSIENT . '-service';
+        return $account_id ? $base . '-' . $account_id : $base;
+    }
+
+    /**
      * Key of the transient remembering a failed sign-in (see BlueSky_API_Handler::authenticate()).
      *
      * @param string|null $account_id Account UUID, or null for single-account mode

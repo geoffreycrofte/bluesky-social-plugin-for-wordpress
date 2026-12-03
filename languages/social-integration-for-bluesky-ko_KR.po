@@ -2128,3 +2128,11 @@ msgstr "이 용어 중 하나 이상이 있는 콘텐츠만 신디케이션합�
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "이 용어 중 하나라도 있는 콘텐츠는 신디케이션하지 않습니다(포함보다 우선)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Bluesky 외부에 호스팅된 계정(eurosky.social, W Social, 자체 서버 등)도 지원됩니다. 이메일 주소 대신 핸들로 로그인하세요."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(다른 곳에 호스팅된 계정은 자체 서버를 사용합니다)"

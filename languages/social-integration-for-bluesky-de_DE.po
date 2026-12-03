@@ -2150,3 +2150,11 @@ msgstr "Nur Inhalte mit mindestens einem dieser Begriffe syndizieren (ODER-Logik
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "Inhalte mit einem dieser Begriffe nie syndizieren (höhere Priorität als Einschließen)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Konten, die nicht bei Bluesky gehostet werden (eurosky.social, W Social, dein eigener Server…), werden unterstützt: Melde dich mit deinem Handle statt mit deiner E-Mail-Adresse an."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(anderswo gehostete Konten nutzen ihren eigenen Server)"

@@ -2128,3 +2128,11 @@ msgstr "僅同步至少包含其中一個詞彙的內容（或邏輯）。"
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "絕不同步包含其中任一詞彙的內容（優先於包含）。"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "支援託管於 Bluesky 以外的帳號（eurosky.social、W Social、你自己的伺服器等）：請使用帳號名稱而非電子郵件地址登入。"
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "（託管於其他地方的帳號使用其自己的伺服器）"

@@ -10,7 +10,13 @@ class BlueSky_API_Handler
      * Base URL for BlueSky API
      * @var string
      */
-    private $bluesky_api_url = "https://bsky.social/xrpc/";
+    private $bluesky_api_url = BlueSky_PDS_Resolver::DEFAULT_SERVICE . "/xrpc/";
+
+    /**
+     * Server hosting the account (PDS), found at sign-in; null = default (bsky.social)
+     * @var string|null
+     */
+    private $service = null;
 
     /**
      * Plugin options
@@ -142,6 +148,13 @@ class BlueSky_API_Handler
         $access_tkey = $helpers->get_access_token_transient_key($this->account_id);
         $refresh_tkey = $helpers->get_refresh_token_transient_key($this->account_id);
         $did_tkey = $helpers->get_did_transient_key($this->account_id);
+        $service_tkey = $helpers->get_service_transient_key($this->account_id);
+        $identifier = BlueSky_Helpers::normalize_handle(
+            (string) $this->options["handle"],
+        );
+
+        // Tokens belong to the server that issued them: talk to that one
+        $this->use_service($this->get_session_service($service_tkey, $identifier));
 
         // Retrieve saved tokens from transients
         $access_token = get_transient($access_tkey);
@@ -157,7 +170,7 @@ class BlueSky_API_Handler
 
         // Check if refresh token exists to renew the access token
         if ($refresh_token && !$force) {
-            $response = wp_remote_post(
+            $response = wp_safe_remote_post(
                 $this->bluesky_api_url . "com.atproto.server.refreshSession",
                 [
                     "timeout" => 15,
@@ -220,9 +233,6 @@ class BlueSky_API_Handler
         // strict rate limit (per 5 minutes and per day). So known-bad
         // credentials are not retried for a while, and only one request signs
         // in at a time (a page load fires several AJAX calls in parallel).
-        $identifier = BlueSky_Helpers::normalize_handle(
-            (string) $this->options["handle"],
-        );
         $credentials_hash = hash(
             "sha256",
             $identifier . "|" . $this->options["app_password"],
@@ -241,25 +251,21 @@ class BlueSky_API_Handler
                 $did_tkey,
                 $failure_key,
                 $credentials_hash,
+                $service_tkey,
+                $identifier,
             );
         }
 
         try {
             $password = $helpers->bluesky_decrypt($this->options["app_password"]);
 
-            $response = wp_remote_post(
-                $this->bluesky_api_url . "com.atproto.server.createSession",
-                [
-                    "timeout" => 15,
-                    "body" => wp_json_encode([
-                        "identifier" => $identifier,
-                        "password" => $password,
-                    ]),
-                    "headers" => [
-                        "Content-Type" => "application/json",
-                    ],
-                ],
+            // Sign in on the server hosting the account (Bluesky or another
+            // AT Protocol provider). Unknown for an e-mail address: keep the
+            // last known server, or Bluesky's.
+            $this->use_service(
+                BlueSky_PDS_Resolver::resolve_service($identifier) ?: $this->service,
             );
+            $response = self::request_session($this->service, $identifier, $password);
 
             if (is_wp_error($response)) {
                 $this->last_auth_error = [
@@ -283,6 +289,10 @@ class BlueSky_API_Handler
                 set_transient($access_tkey, $body["accessJwt"], HOUR_IN_SECONDS);
                 set_transient($refresh_tkey, $body["refreshJwt"], WEEK_IN_SECONDS);
                 set_transient($did_tkey, $body["did"]);
+                set_transient($service_tkey, [
+                    "identifier" => $identifier,
+                    "url" => $this->service ?: BlueSky_PDS_Resolver::DEFAULT_SERVICE,
+                ]);
                 delete_transient($failure_key);
 
                 $this->did = $body["did"];
@@ -317,6 +327,59 @@ class BlueSky_API_Handler
         } finally {
             $this->release_auth_lock($lock);
         }
+    }
+
+    /**
+     * Send the next requests to this server (null: Bluesky's).
+     *
+     * @param string|null $service Server URL, already checked
+     * @return void
+     */
+    private function use_service($service)
+    {
+        $this->service = $service ?: null;
+        $this->bluesky_api_url = BlueSky_PDS_Resolver::xrpc_url($this->service);
+    }
+
+    /**
+     * Server of the current session, when it was opened with this identifier.
+     *
+     * @param string $service_tkey Session server transient key
+     * @param string $identifier Normalized handle or e-mail
+     * @return string|null
+     */
+    private function get_session_service($service_tkey, $identifier)
+    {
+        $service = get_transient($service_tkey);
+        if (!is_array($service) || ($service["identifier"] ?? "") !== $identifier) {
+            return null;
+        }
+        return BlueSky_PDS_Resolver::sanitize_service_url($service["url"] ?? null);
+    }
+
+    /**
+     * Open a session (com.atproto.server.createSession) on a server.
+     *
+     * @param string|null $service Server URL (null: Bluesky's)
+     * @param string $identifier Handle or e-mail
+     * @param string $password App password
+     * @return array|WP_Error HTTP response
+     */
+    public static function request_session($service, $identifier, $password)
+    {
+        return wp_safe_remote_post(
+            BlueSky_PDS_Resolver::xrpc_url($service) . "com.atproto.server.createSession",
+            [
+                "timeout" => 15,
+                "body" => wp_json_encode([
+                    "identifier" => $identifier,
+                    "password" => $password,
+                ]),
+                "headers" => [
+                    "Content-Type" => "application/json",
+                ],
+            ],
+        );
     }
 
     /**
@@ -445,7 +508,9 @@ class BlueSky_API_Handler
         $access_tkey,
         $did_tkey,
         $failure_key,
-        $credentials_hash
+        $credentials_hash,
+        $service_tkey,
+        $identifier
     ) {
         global $wpdb;
 
@@ -457,6 +522,12 @@ class BlueSky_API_Handler
             if ($access_token) {
                 $this->access_token = $access_token;
                 $this->did = $this->read_fresh_transient($did_tkey);
+                $service = $this->read_fresh_transient($service_tkey);
+                $this->use_service(
+                    is_array($service) && ($service["identifier"] ?? "") === $identifier
+                        ? ($service["url"] ?? null)
+                        : null,
+                );
                 return true;
             }
             if ($this->load_auth_failure($failure_key, $credentials_hash)) {
@@ -545,6 +616,7 @@ class BlueSky_API_Handler
         delete_transient($helpers->get_access_token_transient_key());
         delete_transient($helpers->get_refresh_token_transient_key());
         delete_transient($helpers->get_did_transient_key());
+        delete_transient($helpers->get_service_transient_key($this->account_id));
         delete_transient($helpers->get_auth_failure_transient_key($this->account_id));
 
         $this->access_token = null;
@@ -787,7 +859,7 @@ class BlueSky_API_Handler
         }
 
         // 5. MAKE API CALL
-        $response = wp_remote_get(
+        $response = wp_safe_remote_get(
             $this->bluesky_api_url . "app.bsky.feed.getAuthorFeed",
             [
                 "timeout" => 15,
@@ -948,7 +1020,7 @@ class BlueSky_API_Handler
         }
 
         // 5. MAKE API CALL
-        $response = wp_remote_get(
+        $response = wp_safe_remote_get(
             $this->bluesky_api_url . "app.bsky.actor.getProfile",
             [
                 "timeout" => 15,
@@ -1045,7 +1117,7 @@ class BlueSky_API_Handler
         $mime_type = $image["mime"];
 
         // Upload blob to Bluesky
-        $response = wp_remote_post(
+        $response = wp_safe_remote_post(
             $this->bluesky_api_url . "com.atproto.repo.uploadBlob",
             [
                 "timeout" => 30,
@@ -1311,7 +1383,7 @@ class BlueSky_API_Handler
             ];
         }
 
-        $response = wp_remote_post(
+        $response = wp_safe_remote_post(
             $this->bluesky_api_url . "com.atproto.repo.createRecord",
             [
                 "timeout" => 15,
@@ -1511,7 +1583,7 @@ class BlueSky_API_Handler
             return false;
         }
 
-        $response = wp_remote_get(
+        $response = wp_safe_remote_get(
             $this->bluesky_api_url . "app.bsky.feed.getPostThread",
             [
                 "timeout" => 15,
@@ -1554,7 +1626,7 @@ class BlueSky_API_Handler
             return false;
         }
 
-        $response = wp_remote_get(
+        $response = wp_safe_remote_get(
             $this->bluesky_api_url . "app.bsky.feed.getPosts",
             [
                 "timeout" => 15,

@@ -2238,3 +2238,11 @@ msgstr "مزامنة المحتوى الذي يحتوي على واحد على �
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "عدم مزامنة المحتوى الذي يحتوي على أي من هذه المصطلحات أبدًا (أولوية أعلى من التضمين)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "الحسابات المستضافة خارج Bluesky (eurosky.social وW Social وخادمك الخاص…) مدعومة: سجّل الدخول باسم المستخدم بدلًا من بريدك الإلكتروني."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(الحسابات المستضافة في مكان آخر تستخدم خادمها الخاص)"

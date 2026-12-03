@@ -2128,3 +2128,11 @@ msgstr "ซินดิเคตเฉพาะเนื้อหาที่ม
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "ไม่ซินดิเคตเนื้อหาที่มีคำใดคำหนึ่งเหล่านี้ (ลำดับความสำคัญสูงกว่าการรวม)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "รองรับบัญชีที่โฮสต์นอก Bluesky (eurosky.social, W Social, เซิร์ฟเวอร์ของคุณเอง…) โปรดลงชื่อเข้าใช้ด้วยแฮนเดิลแทนอีเมล"
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(บัญชีที่โฮสต์ที่อื่นจะใช้เซิร์ฟเวอร์ของตนเอง)"

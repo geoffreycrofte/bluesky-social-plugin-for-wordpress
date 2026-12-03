@@ -2150,3 +2150,11 @@ msgstr "Yalnızca bu terimlerden en az birine sahip içeriği eşitle (VEYA mant
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "Bu terimlerden herhangi birine sahip içeriği asla eşitleme (dahil etmeden daha yüksek öncelik)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Bluesky dışında barındırılan hesaplar (eurosky.social, W Social, kendi sunucunuz…) desteklenir: e-posta adresiniz yerine kullanıcı adınızla giriş yapın."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(başka yerde barındırılan hesaplar kendi sunucularını kullanır)"

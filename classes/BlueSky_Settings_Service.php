@@ -347,19 +347,12 @@ class BlueSky_Settings_Service
                     continue;
                 }
 
-                // Test authentication with a direct API call (avoid transient interference)
-                $auth_response = wp_remote_post(
-                    'https://bsky.social/xrpc/com.atproto.server.createSession',
-                    [
-                        'timeout' => 15,
-                        'body' => wp_json_encode([
-                            'identifier' => $handle,
-                            'password' => $app_password,
-                        ]),
-                        'headers' => [
-                            'Content-Type' => 'application/json',
-                        ],
-                    ]
+                // Test authentication with a direct API call (avoid transient interference),
+                // on the server hosting the account (Bluesky or another AT Protocol provider)
+                $auth_response = BlueSky_API_Handler::request_session(
+                    BlueSky_PDS_Resolver::resolve_service($handle),
+                    $handle,
+                    $app_password
                 );
 
                 $auth_body = !is_wp_error($auth_response)
@@ -678,7 +671,8 @@ class BlueSky_Settings_Service
                     "Your e-mail address or Bluesky handle (e.g. user.bsky.social).",
                     "social-integration-for-bluesky",
                 ),
-            ) .
+            ) . " " .
+            esc_html__("Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address.", "social-integration-for-bluesky") .
             "</p>";
     }
 
@@ -898,7 +892,8 @@ class BlueSky_Settings_Service
         echo '<th scope="row"><label for="bluesky_settings_new_accounts-__INDEX__-handle">' . esc_html__('Bluesky Handle', 'social-integration-for-bluesky') . ' *</label></th>';
         echo '<td><input type="text" id="bluesky_settings_new_accounts-__INDEX__-handle" name="bluesky_settings[new_accounts][__INDEX__][handle]" class="regular-text" placeholder="user.bsky.social" aria-describedby="bluesky-new-handle-desc-__INDEX__" />';
         echo '<p class="description" id="bluesky-new-handle-desc-__INDEX__">' .
-             esc_html__('Your e-mail address or Bluesky handle (e.g. user.bsky.social).', 'social-integration-for-bluesky') .
+             esc_html__('Your e-mail address or Bluesky handle (e.g. user.bsky.social).', 'social-integration-for-bluesky') . ' ' .
+             esc_html__('Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address.', 'social-integration-for-bluesky') .
              '</p></td>';
         echo '</tr>';
         echo '<tr>';

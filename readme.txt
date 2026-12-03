@@ -55,6 +55,17 @@ Some other included features:
 * Dark/Light mode (by default system/user choice).
 * Custom font sizing for both blocks/shortcodes.
 
+=== Bluesky and other AT Protocol networks ===
+
+Bluesky is the best-known network built on the AT Protocol, an open protocol. Other providers host accounts on the same protocol, and their accounts work with this plugin too, for example:
+
+* **Eurosky** (eurosky.social), a European provider.
+* **W Social**, a European social network for verified people.
+* **Blacksky** (blacksky.app), a community-run network.
+* Your own server (self-hosted PDS).
+
+Sign in with your handle (e.g. `name.eurosky.social`) and your app password: the plugin finds the server hosting your account and talks to it directly. With an e-mail address, the plugin can only sign in to accounts hosted by Bluesky.
+
 === Available Languages ===
 
 * Arabic
@@ -163,6 +174,12 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. The syndication options to associate categories and auto-syndication by account.
 
 == Changelog ==
+
+= 2.6.0 =
+* **New Feature**
+ * Accounts hosted outside Bluesky, on other AT Protocol providers (Eurosky, W Social, Blacksky, a self-hosted server...), can be connected: the plugin finds the server hosting the account from its handle, and signs in, posts and reads there.
+* **Security**
+ * Requests to Bluesky and to the account's server refuse local and private network addresses.
 
 = 2.5.0 =
 * **New Feature**
