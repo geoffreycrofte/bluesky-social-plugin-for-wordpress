@@ -2150,3 +2150,31 @@ msgstr "Ne syndiquer que les contenus ayant au moins un de ces termes (logique O
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "Ne jamais syndiquer les contenus ayant l'un de ces termes (priorité plus élevée que l'inclusion)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Les comptes hébergés hors de Bluesky (eurosky.social, W Social, votre propre serveur…) sont pris en charge : connectez-vous avec votre identifiant plutôt qu'avec votre adresse e-mail."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(les comptes hébergés ailleurs utilisent leur propre serveur)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "Identifiant du compte"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "Votre identifiant (ex. : nom.bsky.social, nom.eurosky.social ou votre propre domaine). Une adresse e-mail ne fonctionne que pour les comptes hébergés par Bluesky."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "(s'ouvre dans un nouvel onglet)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "Utilisez un mot de passe d'application plutôt que le mot de passe de votre compte : créez-en un dans les réglages de l'app que vous utilisez, rubrique « Mots de passe d'application » (sur Bluesky : %s). Il n'a pas besoin d'accéder à vos messages privés."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "Enregistrer ce compte"

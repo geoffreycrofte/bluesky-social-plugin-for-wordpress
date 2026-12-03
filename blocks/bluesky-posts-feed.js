@@ -182,6 +182,7 @@
   };
 
   blocks.registerBlockType("bluesky-social/posts", {
+    apiVersion: 3,
     title: __("BlueSky Posts Feed", "social-integration-for-bluesky"),
     icon: "rss",
     category: "widgets",

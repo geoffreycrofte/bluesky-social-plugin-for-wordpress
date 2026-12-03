@@ -2150,3 +2150,31 @@ msgstr "Nur Inhalte mit mindestens einem dieser Begriffe syndizieren (ODER-Logik
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "Inhalte mit einem dieser Begriffe nie syndizieren (höhere Priorität als Einschließen)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Konten, die nicht bei Bluesky gehostet werden (eurosky.social, W Social, dein eigener Server…), werden unterstützt: Melde dich mit deinem Handle statt mit deiner E-Mail-Adresse an."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(anderswo gehostete Konten nutzen ihren eigenen Server)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "Konto-Handle"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "Dein Handle (z. B. name.bsky.social, name.eurosky.social oder deine eigene Domain). Eine E-Mail-Adresse funktioniert nur bei Konten, die bei Bluesky gehostet werden."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "(öffnet in einem neuen Tab)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "Verwende ein App-Passwort statt deines Kontopassworts: Erstelle eines in den Einstellungen der App, die du nutzt, unter „App-Passwörter“ (bei Bluesky: %s). Es braucht keinen Zugriff auf deine Direktnachrichten."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "Dieses Konto speichern"

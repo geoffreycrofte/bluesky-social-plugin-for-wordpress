@@ -17,7 +17,8 @@
     }
 
     var registerPlugin        = wp.plugins.registerPlugin;
-    var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
+    // wp.editor since WordPress 6.6, wp.editPost before (deprecated since)
+    var PluginDocumentSettingPanel = (wp.editor && wp.editor.PluginDocumentSettingPanel) || wp.editPost.PluginDocumentSettingPanel;
     var Component             = wp.element.Component;
     var createElement         = wp.element.createElement;
     var withSelect            = wp.data.withSelect;

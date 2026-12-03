@@ -2150,3 +2150,31 @@ msgstr "Yalnızca bu terimlerden en az birine sahip içeriği eşitle (VEYA mant
 #: templates/admin/settings-category-rules.php
 msgid "Never syndicate the content with any of these terms (higher priority than include)."
 msgstr "Bu terimlerden herhangi birine sahip içeriği asla eşitleme (dahil etmeden daha yüksek öncelik)."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Accounts hosted outside Bluesky (eurosky.social, W Social, your own server…) are supported: sign in with your handle rather than your e-mail address."
+msgstr "Bluesky dışında barındırılan hesaplar (eurosky.social, W Social, kendi sunucunuz…) desteklenir: e-posta adresiniz yerine kullanıcı adınızla giriş yapın."
+
+#: classes/BlueSky_Health_Monitor.php
+msgid "(accounts hosted elsewhere use their own server)"
+msgstr "(başka yerde barındırılan hesaplar kendi sunucularını kullanır)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Account handle"
+msgstr "Hesap kullanıcı adı"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky."
+msgstr "Kullanıcı adınız (ör. ad.bsky.social, ad.eurosky.social veya kendi alan adınız). E-posta adresi yalnızca Bluesky'da barındırılan hesaplarda çalışır."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Use an app password rather than your account password: create one in the settings of the app you use, under “App passwords” (on Bluesky: %s). It does not need access to your direct messages."
+msgstr "Hesap şifreniz yerine bir uygulama şifresi kullanın: kullandığınız uygulamanın ayarlarında, \"Uygulama şifreleri\" altında oluşturun (Bluesky'da: %s). Doğrudan mesajlarınıza erişmesi gerekmez."
+
+#: classes/BlueSky_Settings_Service.php
+msgid "Save this account"
+msgstr "Bu hesabı kaydet"

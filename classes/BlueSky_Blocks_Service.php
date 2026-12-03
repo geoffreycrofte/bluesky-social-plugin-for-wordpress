@@ -73,6 +73,22 @@ class BlueSky_Blocks_Service
      */
     public function register_gutenberg_blocks()
     {
+        // Block styles, given to the blocks as "editor_style": WordPress loads
+        // them inside the editor iframe (API version 3). Same handles as the
+        // plugin settings page, which previews the blocks too.
+        wp_register_style(
+            "bluesky-social-profile",
+            BLUESKY_PLUGIN_FOLDER . "assets/css/bluesky-social-profile.css",
+            [],
+            BLUESKY_PLUGIN_VERSION,
+        );
+        wp_register_style(
+            "bluesky-social-posts",
+            BLUESKY_PLUGIN_FOLDER . "assets/css/bluesky-social-posts.css",
+            [],
+            BLUESKY_PLUGIN_VERSION,
+        );
+
         // Prepare account data for blocks
         $account_options = [
             ["value" => "", "label" => __("Active Account (default)", "social-integration-for-bluesky")]
@@ -117,8 +133,9 @@ class BlueSky_Blocks_Service
         );
 
         register_block_type("bluesky-social/posts", [
-            "api_version" => 2,
+            "api_version" => 3,
             "editor_script" => "bluesky-posts-block",
+            "editor_style" => "bluesky-social-posts",
             "render_callback" => [$this, "bluesky_posts_block_render"],
             "attributes" => [
                 "layout" => [
@@ -186,7 +203,8 @@ class BlueSky_Blocks_Service
         );
 
         register_block_type("bluesky-social/profile", [
-            "api_version" => 2,
+            "api_version" => 3,
+            "editor_style" => "bluesky-social-profile",
             "attributes" => [
                 "layout" => [
                     "type" => "string",

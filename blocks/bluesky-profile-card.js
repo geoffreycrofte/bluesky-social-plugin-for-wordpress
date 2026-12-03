@@ -150,6 +150,7 @@
   };
 
   blocks.registerBlockType("bluesky-social/profile", {
+    apiVersion: 3,
     title: __("BlueSky Profile Card", "social-integration-for-bluesky"),
     icon: "admin-users",
     category: "widgets",

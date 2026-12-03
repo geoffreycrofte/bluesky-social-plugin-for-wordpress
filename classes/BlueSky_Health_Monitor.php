@@ -267,7 +267,7 @@ class BlueSky_Health_Monitor
             ],
             'api_endpoint' => [
                 'label' => __('API Endpoint', 'social-integration-for-bluesky'),
-                'value' => 'https://bsky.social/xrpc/',
+                'value' => BlueSky_PDS_Resolver::xrpc_url(null) . ' ' . __('(accounts hosted elsewhere use their own server)', 'social-integration-for-bluesky'),
             ],
             'cache_duration' => [
                 'label' => __('Cache Duration', 'social-integration-for-bluesky'),

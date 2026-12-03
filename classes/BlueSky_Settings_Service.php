@@ -347,19 +347,12 @@ class BlueSky_Settings_Service
                     continue;
                 }
 
-                // Test authentication with a direct API call (avoid transient interference)
-                $auth_response = wp_remote_post(
-                    'https://bsky.social/xrpc/com.atproto.server.createSession',
-                    [
-                        'timeout' => 15,
-                        'body' => wp_json_encode([
-                            'identifier' => $handle,
-                            'password' => $app_password,
-                        ]),
-                        'headers' => [
-                            'Content-Type' => 'application/json',
-                        ],
-                    ]
+                // Test authentication with a direct API call (avoid transient interference),
+                // on the server hosting the account (Bluesky or another AT Protocol provider)
+                $auth_response = BlueSky_API_Handler::request_session(
+                    BlueSky_PDS_Resolver::resolve_service($handle),
+                    $handle,
+                    $app_password
                 );
 
                 $auth_body = !is_wp_error($auth_response)
@@ -450,7 +443,7 @@ class BlueSky_Settings_Service
         $fields = [
             "bluesky_handle" => [
                 "label" => __(
-                    "BlueSky Handle",
+                    "Account handle",
                     "social-integration-for-bluesky",
                 ),
                 "callback" => "render_handle_field",
@@ -673,13 +666,45 @@ class BlueSky_Settings_Service
             esc_attr($handle) .
             '" placeholder="user.bsky.social" autocomplete="username" aria-describedby="bluesky-handle-description" />';
         echo '<p class="description" id="bluesky-handle-description">' .
-            esc_html(
-                __(
-                    "Your e-mail address or Bluesky handle (e.g. user.bsky.social).",
-                    "social-integration-for-bluesky",
-                ),
-            ) .
+            $this->get_handle_help_html() . // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the method
             "</p>";
+    }
+
+    /**
+     * Help text of the handle field (both account forms).
+     * Any AT Protocol account works, not only Bluesky ones.
+     *
+     * @return string Escaped HTML
+     */
+    private function get_handle_help_html()
+    {
+        return esc_html__(
+            "Your handle (e.g. name.bsky.social, name.eurosky.social or your own domain). An e-mail address only works for accounts hosted by Bluesky.",
+            "social-integration-for-bluesky",
+        );
+    }
+
+    /**
+     * Help text of the app password field (both account forms).
+     * App passwords are created in the app the account uses: only Bluesky's
+     * page is linked, other apps (W Social, Blacksky...) have their own.
+     *
+     * @return string Escaped HTML
+     */
+    private function get_app_password_help_html()
+    {
+        $link = '<a href="https://bsky.app/settings/app-passwords" target="_blank" rel="noopener">bsky.app/settings/app-passwords<span class="screen-reader-text"> ' .
+            esc_html__("(opens in a new tab)", "social-integration-for-bluesky") .
+            "</span></a>";
+
+        return sprintf(
+            // translators: %s: link to the app passwords page of Bluesky
+            esc_html__(
+                "Use an app password rather than your account password: create one in the settings of the app you use, under \u{201C}App passwords\u{201D} (on Bluesky: %s). It does not need access to your direct messages.",
+                "social-integration-for-bluesky",
+            ),
+            $link,
+        );
     }
 
     /**
@@ -711,18 +736,7 @@ class BlueSky_Settings_Service
                 "</p>";
         } else {
             echo '<p class="description" id="bluesky-password-description">' .
-                wp_kses_post(
-                    sprintf(
-                        // translators: %1$s opening link tag, %2$s the closing link tag, %3$s new line insertion
-                        __(
-                            'Instead of using your password, you can use an %1$sApp Password%2$s available on BlueSky.%3$sNo need to authorize access to your direct messages, this plugin does not need it.',
-                            "social-integration-for-bluesky",
-                        ),
-                        '<a href="https://bsky.app/settings/app-passwords" target="_blank">',
-                        "</a>",
-                        "<br>",
-                    ),
-                ) .
+                $this->get_app_password_help_html() . // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the method
                 "</p>";
         }
 
@@ -895,29 +909,31 @@ class BlueSky_Settings_Service
              esc_attr__('e.g., Personal Account', 'social-integration-for-bluesky') . '" /></td>';
         echo '</tr>';
         echo '<tr>';
-        echo '<th scope="row"><label for="bluesky_settings_new_accounts-__INDEX__-handle">' . esc_html__('Bluesky Handle', 'social-integration-for-bluesky') . ' *</label></th>';
+        echo '<th scope="row"><label for="bluesky_settings_new_accounts-__INDEX__-handle">' . esc_html__('Account handle', 'social-integration-for-bluesky') . ' *</label></th>';
         echo '<td><input type="text" id="bluesky_settings_new_accounts-__INDEX__-handle" name="bluesky_settings[new_accounts][__INDEX__][handle]" class="regular-text" placeholder="user.bsky.social" aria-describedby="bluesky-new-handle-desc-__INDEX__" />';
         echo '<p class="description" id="bluesky-new-handle-desc-__INDEX__">' .
-             esc_html__('Your e-mail address or Bluesky handle (e.g. user.bsky.social).', 'social-integration-for-bluesky') .
+             $this->get_handle_help_html() . // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the method
              '</p></td>';
         echo '</tr>';
         echo '<tr>';
         echo '<th scope="row"><label for="bluesky_settings_new_accounts-__INDEX__-app_password">' . esc_html__('App Password', 'social-integration-for-bluesky') . ' *</label></th>';
         echo '<td>';
-        echo '<input type="password" id="bluesky_settings_new_accounts-__INDEX__-app_password" name="bluesky_settings[new_accounts][__INDEX__][app_password]" class="regular-text" />';
-        echo '<p class="description">' .
-             wp_kses_post(sprintf(
-                 __('Create an %1$sApp Password%2$s on Bluesky.', 'social-integration-for-bluesky'),
-                 '<a href="https://bsky.app/settings/app-passwords" target="_blank">',
-                 '</a>'
-             )) .
+        echo '<input type="password" id="bluesky_settings_new_accounts-__INDEX__-app_password" name="bluesky_settings[new_accounts][__INDEX__][app_password]" class="regular-text" aria-describedby="bluesky-new-password-desc-__INDEX__" />';
+        echo '<p class="description" id="bluesky-new-password-desc-__INDEX__">' .
+             $this->get_app_password_help_html() . // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the method
              '</p>';
         echo '</td>';
         echo '</tr>';
         echo '</table>';
-        echo '<button type="button" class="button bluesky-remove-new-account" style="margin-top: 8px;">' .
+        // "Save this account" submits the settings form, like "Save Changes"
+        echo '<div class="bluesky-new-account-actions">';
+        echo '<button type="submit" class="button button-primary bluesky-save-new-account">' .
+             esc_html__('Save this account', 'social-integration-for-bluesky') .
+             '</button>';
+        echo '<button type="button" class="button bluesky-remove-new-account">' .
              esc_html__('Cancel', 'social-integration-for-bluesky') .
              '</button>';
+        echo '</div>';
         echo '</div>';
         echo '</template>';
 

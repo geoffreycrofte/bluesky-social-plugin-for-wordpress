@@ -15,6 +15,8 @@
     --primary-light: #4a9ff9;
     --primary: #1185FE;
     --primary-dark: #0765c9;
+    /* Primary button background: 5.6:1 with white text (AA) */
+    --primary-button: #0066cc;
     --bluesky-admin-warning-bg: #fcf0f1;
     --bluesky-admin-warning-border: #d63638;
     --bluesky-admin-warning-text: #d63638;
@@ -220,8 +222,9 @@
     display: inline-block;
 }
 
-.bluesky-social-integration-admin .button.button-primary.button-large {
-    background-color: var(--primary);
+.bluesky-social-integration-admin .button.button-primary.button-large,
+.bluesky-social-integration-admin .button.button-primary.bluesky-save-new-account {
+    background-color: var(--primary-button);
     color: white;
 }
 
@@ -267,6 +270,14 @@
 .bluesky-social-integration-layout-options label input:focus-visible ~ img {
     outline: 2px dotted var(--primary);
     outline-offset: 2px;
+}
+
+/* Add New Account: "Save this account" and "Cancel" */
+.bluesky-new-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 /* Content type checkboxes (Syndication and Discussions tabs): one choice card per line */

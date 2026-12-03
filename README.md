@@ -5,13 +5,13 @@
 - Requires at least: 5.0
 - Tested up to: 6.9.1
 - Requires PHP: 7.4
-- Stable tag: 2.5.0
+- Stable tag: 2.6.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 - Official WordPress link: https://wordpress.org/plugins/social-integration-for-bluesky/
 
 
-> Provides auto syndication, a profile banner, and a list of your latest posts on BlueSky as Gutenberg blocks. It also adds the ability to link syndicated WordPress posts in the comment section, "importing" your BlueSky discussions.
+> Auto-post to Bluesky and AT Protocol networks, show your profile and latest posts in blocks, and display Bluesky replies under your posts.
 
 ## Description
 
@@ -56,6 +56,17 @@ Some other included features:
 * Asynchronous load of data from BlueSky for a better UX.
 * Dark/Light mode (by default system/user choice).
 * Custom font sizing for both blocks/shortcodes.
+
+## Bluesky and other AT Protocol networks
+
+Bluesky is the best-known network built on the AT Protocol, an open protocol. Other providers host accounts on the same protocol, and their accounts work with this plugin too, for example:
+
+* **Eurosky** (eurosky.social), a European provider.
+* **W Social**, a European social network for verified people.
+* **Blacksky** (blacksky.app), a community-run network.
+* Your own server (self-hosted PDS).
+
+Sign in with your handle (e.g. `name.eurosky.social`) and your app password: the plugin finds the server hosting your account and talks to it directly. With an e-mail address, the plugin can only sign in to accounts hosted by Bluesky.
 
 ## Available Languages
 
@@ -164,6 +175,19 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. [The syndication options to associate categories and auto-syndication by account.](https://github.com/geoffreycrofte/bluesky-social-plugin-for-wordpress/blob/main/screenshot-16.jpg)
 
 ## Changelog
+
+### 2.6.0
+* **New Feature**
+  * Accounts hosted outside Bluesky, on other AT Protocol providers (Eurosky, W Social, Blacksky, a self-hosted server...), can be connected: the plugin finds the server hosting the account from its handle, and signs in, posts and reads there.
+* **Security**
+  * Requests to Bluesky and to the account's server refuse local and private network addresses.
+* **Improvements**
+  * The Profile Card and Posts Feed blocks use the block API version 3: they work in the iframed block editor, with their styles, and the editor no longer logs deprecation warnings about the plugin's blocks and panels.
+  * The account form says "Account handle" instead of "Bluesky Handle", with examples of handles from other providers, and explains where to create an app password in any AT Protocol app.
+  * Add New Account: a "Save this account" button next to "Cancel". It checks the handle and app password are filled in, then saves the settings.
+* **Accessibility**
+  * Each account added in the account form gets its own help texts for screen readers (they all pointed to the first account's), and the app password link says it opens in a new tab.
+  * Primary buttons of the settings page use a darker blue, for a 5.6:1 contrast with their text (AA).
 
 ### 2.5.0
 * **New Feature**
@@ -361,6 +385,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 ## Upgrade Notice
+
+### 2.6.0
+Connect accounts hosted outside Bluesky, on other AT Protocol networks (Eurosky, W Social, Blacksky, self-hosted servers). The blocks now work in the iframed block editor.
 
 ### 2.5.0
 Choose which content types (pages, custom post types) are syndicated to Bluesky and show their discussion, with category rules per content type. The Styles settings preview layouts and themes live.

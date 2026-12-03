@@ -2,7 +2,7 @@
 /*
 Plugin Name: Social Integration for BlueSky
 Description: BlueSky social features into WordPress supporting multi-account: Post New Articles on BlueSky, Profile Card Block, Last Post feed block, and widgets.
-Version: 2.5.0
+Version: 2.6.0
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Geoffrey Crofte
@@ -18,7 +18,7 @@ if (!defined("ABSPATH")) {
     exit();
 }
 
-define("BLUESKY_PLUGIN_VERSION", "2.5.0");
+define("BLUESKY_PLUGIN_VERSION", "2.6.0");
 define("BLUESKY_PLUGIN_FILE", __FILE__);
 define("BLUESKY_PLUGIN_BASENAME", plugin_basename(__FILE__));
 define("BLUESKY_PLUGIN_FOLDER", plugin_dir_url(__FILE__));
@@ -31,6 +31,7 @@ define("BLUESKY_PLUGIN_TRANSIENT", "bluesky_cache_" . BLUESKY_PLUGIN_VERSION);
 require_once "classes/BlueSky_Helpers.php"; // V.1
 require_once "classes/BlueSky_Account_Manager.php"; // V.1.5.0
 require_once "classes/BlueSky_API_Handler.php"; // V.1
+require_once "classes/BlueSky_PDS_Resolver.php"; // V.2.6.0
 require_once "classes/BlueSky_Render_Front.php"; // V.1
 require_once "classes/BlueSky_Settings_Service.php"; // V.1.5.0
 require_once "classes/BlueSky_Circuit_Breaker.php"; // V.2.0.0

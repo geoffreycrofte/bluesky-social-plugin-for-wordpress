@@ -525,14 +525,15 @@
         let templateContent = newAccountTemplate.content.cloneNode(true);
         let row = templateContent.querySelector(".bluesky-new-account-row");
 
-        // Replace __INDEX__ in all input name attributes using safe DOM manipulation
-        row.querySelectorAll("input[name]").forEach(function (input) {
-          input.name = input.name.replace("__INDEX__", newAccountIndex);
-          input.id = input.id.replace("__INDEX__", newAccountIndex);
-        });
-        row.querySelectorAll("label[for]").forEach(function (label) {
-          console.log(label);
-          label.setAttribute('for', label.getAttribute('for').replace("__INDEX__", newAccountIndex) );
+        // Replace __INDEX__ in names, ids and the attributes pointing to ids
+        // (labels, help texts), so each added account has its own.
+        row.querySelectorAll("[name], [id], [for], [aria-describedby]").forEach(function (el) {
+          ["name", "id", "for", "aria-describedby"].forEach(function (attr) {
+            const value = el.getAttribute(attr);
+            if (value) {
+              el.setAttribute(attr, value.split("__INDEX__").join(newAccountIndex));
+            }
+          });
         });
         newAccountIndex++;
 
@@ -556,6 +557,36 @@
             // Hide hint if no more new accounts
             if (!newAccountsList.querySelector(".bluesky-new-account-row")) {
               if (addAccountHint) addAccountHint.style.display = "none";
+            }
+          });
+        }
+
+        // "Save this account": the handle and app password of this row are
+        // required. Checked on this button only: the main "Save Changes"
+        // button may be used from another tab, where these fields are hidden.
+        let saveBtn = lastRow
+          ? lastRow.querySelector(".bluesky-save-new-account")
+          : null;
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function (event) {
+            const required = lastRow.querySelectorAll(
+              'input[name$="[handle]"], input[name$="[app_password]"]',
+            );
+            for (const input of required) {
+              if (input.value.trim() === "") {
+                event.preventDefault();
+                input.required = true;
+                input.reportValidity();
+                input.focus();
+                input.addEventListener(
+                  "input",
+                  function () {
+                    input.required = false;
+                  },
+                  { once: true },
+                );
+                return;
+              }
             }
           });
         }
