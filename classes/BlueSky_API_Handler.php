@@ -170,16 +170,15 @@ class BlueSky_API_Handler
 
         // Check if refresh token exists to renew the access token
         if ($refresh_token && !$force) {
+            // The refresh token goes in the header only: refreshSession takes
+            // no body, and some servers refuse one ("A request body was
+            // provided when none was expected").
             $response = wp_safe_remote_post(
                 $this->bluesky_api_url . "com.atproto.server.refreshSession",
                 [
                     "timeout" => 15,
-                    "body" => wp_json_encode([
-                        "refreshJwt" => $refresh_token,
-                    ]),
                     "headers" => [
                         "Authorization" => "Bearer " . $refresh_token,
-                        "Content-Type" => "application/json",
                     ],
                 ],
             );
@@ -200,18 +199,18 @@ class BlueSky_API_Handler
                 isset($body["refreshJwt"]) &&
                 isset($body["did"])
             ) {
-                // Save new tokens
-                set_transient(
-                    $access_tkey,
-                    $body["accessJwt"],
-                    HOUR_IN_SECONDS,
-                );
+                // Save new tokens, the access token last (see below)
+                set_transient($did_tkey, $body["did"]);
                 set_transient(
                     $refresh_tkey,
                     $body["refreshJwt"],
                     WEEK_IN_SECONDS,
                 );
-                set_transient($did_tkey, $body["did"]);
+                set_transient(
+                    $access_tkey,
+                    $body["accessJwt"],
+                    HOUR_IN_SECONDS,
+                );
 
                 $this->access_token = $body["accessJwt"];
                 $this->did = $body["did"];
@@ -285,14 +284,17 @@ class BlueSky_API_Handler
                 isset($body["accessJwt"]) &&
                 isset($body["refreshJwt"])
             ) {
-                // Save tokens in transients
-                set_transient($access_tkey, $body["accessJwt"], HOUR_IN_SECONDS);
-                set_transient($refresh_tkey, $body["refreshJwt"], WEEK_IN_SECONDS);
-                set_transient($did_tkey, $body["did"]);
+                // Save the session. The access token goes last: a parallel
+                // request (wait_for_parallel_auth) uses the session as soon as
+                // it sees the token, so its server and DID must already be set,
+                // or the token would be sent to the wrong server.
                 set_transient($service_tkey, [
                     "identifier" => $identifier,
                     "url" => $this->service ?: BlueSky_PDS_Resolver::DEFAULT_SERVICE,
                 ]);
+                set_transient($did_tkey, $body["did"]);
+                set_transient($refresh_tkey, $body["refreshJwt"], WEEK_IN_SECONDS);
+                set_transient($access_tkey, $body["accessJwt"], HOUR_IN_SECONDS);
                 delete_transient($failure_key);
 
                 $this->did = $body["did"];
@@ -569,6 +571,83 @@ class BlueSky_API_Handler
         wp_cache_delete("notoptions", "options");
         wp_cache_delete("alloptions", "options");
         return get_transient($key);
+    }
+
+    /**
+     * Errors meaning the server refused the access token itself.
+     */
+    const REJECTED_TOKEN_ERRORS = ["InvalidToken", "ExpiredToken"];
+
+    /**
+     * Authenticated GET on an XRPC method of the session's server.
+     *
+     * Call authenticate() first. When the server refuses the token, the
+     * session is renewed once and the request sent again: the token may have
+     * been read while another request was replacing it.
+     *
+     * @param string $method XRPC method, e.g. app.bsky.actor.getProfile
+     * @param array $query Query parameters
+     * @return array|WP_Error HTTP response
+     */
+    private function xrpc_get($method, $query)
+    {
+        $response = $this->send_xrpc_get($method, $query);
+
+        if (!$this->is_rejected_token($response)) {
+            return $response;
+        }
+
+        $helpers = new BlueSky_Helpers();
+        $access_tkey = $helpers->get_access_token_transient_key($this->account_id);
+
+        // Drop the refused token, unless another request already replaced it
+        if ($this->read_fresh_transient($access_tkey) === $this->access_token) {
+            delete_transient($access_tkey);
+        }
+
+        if (!$this->authenticate()) {
+            return $response;
+        }
+
+        return $this->send_xrpc_get($method, $query);
+    }
+
+    /**
+     * Send one authenticated GET with the current token and server.
+     *
+     * @param string $method XRPC method
+     * @param array $query Query parameters
+     * @return array|WP_Error HTTP response
+     */
+    private function send_xrpc_get($method, $query)
+    {
+        return wp_safe_remote_get($this->bluesky_api_url . $method, [
+            "timeout" => 15,
+            "headers" => [
+                "Authorization" => "Bearer " . $this->access_token,
+            ],
+            "body" => $query,
+        ]);
+    }
+
+    /**
+     * Whether the server refused the access token of this response.
+     *
+     * @param array|WP_Error $response HTTP response
+     * @return bool
+     */
+    private function is_rejected_token($response)
+    {
+        if (is_wp_error($response)) {
+            return false;
+        }
+        $status = (int) wp_remote_retrieve_response_code($response);
+        if ($status !== 400 && $status !== 401) {
+            return false;
+        }
+        $body = json_decode(wp_remote_retrieve_body($response), true);
+        return is_array($body) &&
+            in_array($body["error"] ?? "", self::REJECTED_TOKEN_ERRORS, true);
     }
 
     /**
@@ -859,19 +938,10 @@ class BlueSky_API_Handler
         }
 
         // 5. MAKE API CALL
-        $response = wp_safe_remote_get(
-            $this->bluesky_api_url . "app.bsky.feed.getAuthorFeed",
-            [
-                "timeout" => 15,
-                "headers" => [
-                    "Authorization" => "Bearer " . $this->access_token,
-                ],
-                "body" => [
-                    "actor" => $this->did,
-                    "limit" => max(1, min(self::FEED_POOL_SIZE, intval($api_limit))),
-                ],
-            ],
-        );
+        $response = $this->xrpc_get("app.bsky.feed.getAuthorFeed", [
+            "actor" => $this->did,
+            "limit" => max(1, min(self::FEED_POOL_SIZE, intval($api_limit))),
+        ]);
 
         // 6. RATE LIMITER ON RESPONSE (check for 429)
         if ($this->rate_limiter->check_rate_limit($response, $account_id_for_limiter)) {
@@ -958,6 +1028,27 @@ class BlueSky_API_Handler
     }
 
     /**
+     * Cached profile, or false. A cached value that is not a profile (an
+     * error response stored by an earlier version) is deleted.
+     *
+     * @param string $cache_key Profile transient key
+     * @return array|false
+     */
+    public static function get_cached_profile($cache_key)
+    {
+        $cached = get_transient($cache_key);
+        if ($cached === false) {
+            return false;
+        }
+        if (!BlueSky_Helpers::is_profile($cached)) {
+            delete_transient($cache_key);
+            delete_transient($cache_key . '_fresh');
+            return false;
+        }
+        return $cached;
+    }
+
+    /**
      * Fetch BlueSky profile
      * @return array|false Profile data or false on failure
      */
@@ -981,9 +1072,11 @@ class BlueSky_API_Handler
         $cache_key = $helpers->get_profile_transient_key($this->account_id);
         $freshness_key = $cache_key . '_fresh';
 
+        // Also drops a cached error, so the stale fallbacks below never serve one
+        $cached_profile = self::get_cached_profile($cache_key);
+
         // Skip cache if duration is 0
         if ($cache_duration > 0) {
-            $cached_profile = get_transient($cache_key);
             if ($cached_profile !== false) {
                 // Store in request cache for subsequent calls
                 BlueSky_Request_Cache::set($request_cache_key, $cached_profile);
@@ -1020,18 +1113,9 @@ class BlueSky_API_Handler
         }
 
         // 5. MAKE API CALL
-        $response = wp_safe_remote_get(
-            $this->bluesky_api_url . "app.bsky.actor.getProfile",
-            [
-                "timeout" => 15,
-                "headers" => [
-                    "Authorization" => "Bearer " . $this->access_token,
-                ],
-                "body" => [
-                    "actor" => $this->did,
-                ],
-            ],
-        );
+        $response = $this->xrpc_get("app.bsky.actor.getProfile", [
+            "actor" => $this->did,
+        ]);
 
         // 6. RATE LIMITER ON RESPONSE (check for 429)
         if ($this->rate_limiter->check_rate_limit($response, $account_id_for_limiter)) {
@@ -1057,7 +1141,11 @@ class BlueSky_API_Handler
 
         $decoded = json_decode(wp_remote_retrieve_body($response), true);
 
-        if (empty($decoded)) {
+        // An error body ({"error": ...}) is not a profile: never cache it
+        if (
+            wp_remote_retrieve_response_code($response) !== 200 ||
+            !BlueSky_Helpers::is_profile($decoded)
+        ) {
             if ($circuit_breaker) {
                 $circuit_breaker->record_failure();
             }
@@ -1583,19 +1671,10 @@ class BlueSky_API_Handler
             return false;
         }
 
-        $response = wp_safe_remote_get(
-            $this->bluesky_api_url . "app.bsky.feed.getPostThread",
-            [
-                "timeout" => 15,
-                "headers" => [
-                    "Authorization" => "Bearer " . $this->access_token,
-                ],
-                "body" => [
-                    "uri" => $post_uri,
-                    "depth" => 10, // Get up to 10 levels of replies
-                ],
-            ],
-        );
+        $response = $this->xrpc_get("app.bsky.feed.getPostThread", [
+            "uri" => $post_uri,
+            "depth" => 10, // Get up to 10 levels of replies
+        ]);
 
         if (is_wp_error($response)) {
             return false;
@@ -1626,18 +1705,9 @@ class BlueSky_API_Handler
             return false;
         }
 
-        $response = wp_safe_remote_get(
-            $this->bluesky_api_url . "app.bsky.feed.getPosts",
-            [
-                "timeout" => 15,
-                "headers" => [
-                    "Authorization" => "Bearer " . $this->access_token,
-                ],
-                "body" => [
-                    "uris" => [$post_uri],
-                ],
-            ],
-        );
+        $response = $this->xrpc_get("app.bsky.feed.getPosts", [
+            "uris" => [$post_uri],
+        ]);
 
         if (is_wp_error($response)) {
             return false;

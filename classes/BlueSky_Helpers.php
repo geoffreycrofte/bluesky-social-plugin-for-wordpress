@@ -46,6 +46,16 @@ class BlueSky_Helpers {
     }
 
     /**
+     * Whether data is a profile (app.bsky.actor.getProfile), not an error body.
+     *
+     * @param mixed $data Decoded response or cached value
+     * @return bool
+     */
+    public static function is_profile($data) {
+        return is_array($data) && !empty($data['did']) && !empty($data['handle']);
+    }
+
+    /**
      * Get the access token transient key
      * @param string|null $account_id Optional account ID for multi-account scoping
      * @return string

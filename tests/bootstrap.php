@@ -57,6 +57,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 // Load classes under test
 require_once dirname( __DIR__ ) . '/classes/BlueSky_Helpers.php';
 require_once dirname( __DIR__ ) . '/classes/BlueSky_Account_Manager.php';
+require_once dirname( __DIR__ ) . '/classes/BlueSky_PDS_Resolver.php';
 require_once dirname( __DIR__ ) . '/classes/BlueSky_API_Handler.php';
 require_once dirname( __DIR__ ) . '/classes/BlueSky_AJAX_Service.php';
 require_once dirname( __DIR__ ) . '/classes/BlueSky_Syndication_Service.php';
