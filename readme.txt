@@ -5,7 +5,7 @@ Tags: BlueSky, Syndicate, Profile, Feed
 Requires at least: 5.0
 Tested up to: 6.9.1
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,14 @@ No it is not. But I'm always happy when core team developers suggest new feature
 16. The syndication options to associate categories and auto-syndication by account.
 
 == Changelog ==
+
+= 2.6.1 =
+* **Bug fix**
+ * Profile Card: an error returned by the account's server (a refused token, for example) was cached and shown as an empty card for up to 20 minutes. Only a valid profile is cached now, and errors cached by earlier versions are dropped.
+ * Accounts on other AT Protocol servers (W Social...): renewing the session failed, so the plugin signed in again each time the access token expired.
+ * When the server refuses the access token, the session is renewed and the request sent once more.
+ * Right after signing in, a request running in parallel could send the token to the wrong server.
+ * Profile Card: no empty image for an account without an avatar, and the handle is shown when the account has no display name.
 
 = 2.6.0 =
 * **New Feature**
@@ -392,6 +400,9 @@ Adds the proper information about the shortcodes in the setting page, the plugin
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.6.1 =
+Fixes an empty Profile Card, mostly with accounts hosted outside Bluesky (W Social...), and session renewal on those servers.
 
 = 2.6.0 =
 Connect accounts hosted outside Bluesky, on other AT Protocol networks (Eurosky, W Social, Blacksky, self-hosted servers). The blocks now work in the iframed block editor.
