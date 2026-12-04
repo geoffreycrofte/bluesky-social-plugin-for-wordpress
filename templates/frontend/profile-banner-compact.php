@@ -22,6 +22,7 @@ if (!defined("ABSPATH")) {
     <div class="bluesky-social-integration-image"
          style="<?php if (!$needs_gradient_fallback && !empty($profile['banner'])): ?>--bluesky-profile-banner: url(<?php echo esc_url($profile['banner']); ?>)<?php endif; ?>;">
 
+        <?php if (!empty($profile['avatar'])): ?>
         <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
         <img class="avatar bluesky-social-integration-avatar"
              src="<?php echo esc_url($profile['avatar']); ?>"
@@ -29,21 +30,22 @@ if (!defined("ABSPATH")) {
              width="60"
              height="60"
              loading="lazy">
+        <?php endif; ?>
 
         <div class="bluesky-social-integration-content">
             <h3 class="bluesky-social-integration-name">
-                <a href="https://bsky.app/profile/<?php echo esc_attr($profile['handle']); ?>" target="_blank" rel="noopener noreferrer">
-                    <?php echo esc_html($profile['displayName']); ?>
+                <a href="https://bsky.app/profile/<?php echo esc_attr($profile['handle'] ?? ''); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html(!empty($profile['displayName']) ? $profile['displayName'] : ($profile['handle'] ?? '')); ?>
                 </a>
             </h3>
 
             <p class="bluesky-social-integration-handle">
-                <a href="https://bsky.app/profile/<?php echo esc_attr($profile['handle']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr(sprintf(
+                <a href="https://bsky.app/profile/<?php echo esc_attr($profile['handle'] ?? ''); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr(sprintf(
                     /* translators: %s is the Bluesky handle */
                     __("@%s on Bluesky", "social-integration-for-bluesky"),
-                    $profile['handle']
+                    $profile['handle'] ?? ''
                 )); ?>">
-                    <span>@</span><?php echo esc_html($profile['handle']); ?>
+                    <span>@</span><?php echo esc_html($profile['handle'] ?? ''); ?>
                 </a>
             </p>
 
@@ -54,9 +56,9 @@ if (!defined("ABSPATH")) {
             <?php endif; ?>
 
             <p class="bluesky-social-integration-followers">
-                <span class="followers"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['followersCount']))); ?></span>&nbsp;<?php esc_html_e('Followers', 'social-integration-for-bluesky'); ?></span>
-                <span class="follows"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['followsCount']))); ?></span>&nbsp;<?php esc_html_e('Following', 'social-integration-for-bluesky'); ?></span>
-                <span class="posts"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['postsCount']))); ?></span>&nbsp;<?php esc_html_e('Posts', 'social-integration-for-bluesky'); ?></span>
+                <span class="followers"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['followersCount'] ?? 0))); ?></span>&nbsp;<?php esc_html_e('Followers', 'social-integration-for-bluesky'); ?></span>
+                <span class="follows"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['followsCount'] ?? 0))); ?></span>&nbsp;<?php esc_html_e('Following', 'social-integration-for-bluesky'); ?></span>
+                <span class="posts"><span class="nb"><?php echo esc_html(number_format_i18n(intval($profile['postsCount'] ?? 0))); ?></span>&nbsp;<?php esc_html_e('Posts', 'social-integration-for-bluesky'); ?></span>
             </p>
         </div>
     </div>

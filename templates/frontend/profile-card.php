@@ -21,41 +21,45 @@ if (!defined("ABSPATH")) {
     )
         ? esc_url($profile["banner"])
         : BLUESKY_PLUGIN_FOLDER . "/assets/img/banner@2x.png"; ?>)">
+        <?php if (!empty($profile["avatar"])) { ?>
         <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 ?>
         <img class="avatar bluesky-social-integration-avatar" width="80" height="80" src="<?php echo esc_url(
             $profile["avatar"],
         ); ?>" alt="">
+        <?php } ?>
     </div>
 
     <div class="bluesky-social-integration-content">
         <h2 class="bluesky-social-integration-name"><?php echo esc_html(
-            $profile["displayName"],
+            !empty($profile["displayName"])
+                ? $profile["displayName"]
+                : ($profile["handle"] ?? ''),
         ); ?></h2>
         <p class="bluesky-social-integration-handle"><a href="https://bsky.app/profile/<?php echo esc_attr(
-            $profile["handle"],
+            $profile["handle"] ?? '',
         ); ?>" aria-label="<?php echo esc_attr(sprintf(
             /* translators: %s is the Bluesky handle */
             __("@%s on Bluesky", "social-integration-for-bluesky"),
-            $profile["handle"]
-        )); ?>"><span>@</span><?php echo esc_html($profile["handle"]); ?></a></p>
+            $profile["handle"] ?? ''
+        )); ?>"><span>@</span><?php echo esc_html($profile["handle"] ?? ''); ?></a></p>
         <p class="bluesky-social-integration-followers">
             <span class="followers"><span class="nb"><?php echo esc_html(
-                intval($profile["followersCount"]),
+                intval($profile["followersCount"] ?? 0),
             ) .
                 "</span>&nbsp;" .
                 esc_html(
                     __("Followers", "social-integration-for-bluesky"),
                 ); ?></span>
             <span class="follows"><span class="nb"><?php echo esc_html(
-                intval($profile["followsCount"]),
+                intval($profile["followsCount"] ?? 0),
             ) .
                 "</span>&nbsp;" .
                 esc_html(
                     __("Following", "social-integration-for-bluesky"),
                 ); ?></span>
             <span class="posts"><span class="nb"><?php echo esc_html(
-                intval($profile["postsCount"]),
+                intval($profile["postsCount"] ?? 0),
             ) .
                 "</span>&nbsp;" .
                 esc_html(

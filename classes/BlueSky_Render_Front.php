@@ -270,7 +270,7 @@ class BlueSky_Render_Front
         $profile = null;
         if ($layout === 'layout_2') {
             $profile_cache_key = $helpers->get_profile_transient_key($account_id ?: null);
-            $profile = get_transient($profile_cache_key);
+            $profile = BlueSky_API_Handler::get_cached_profile($profile_cache_key);
             if ($profile === false) {
                 $profile = $this->api_handler->get_bluesky_profile();
             }
@@ -538,7 +538,7 @@ class BlueSky_Render_Front
         // Cache-first: check transient before making any API call
         $helpers = new BlueSky_Helpers();
         $profile_cache_key = $helpers->get_profile_transient_key($account_id);
-        $cached_profile = get_transient($profile_cache_key);
+        $cached_profile = BlueSky_API_Handler::get_cached_profile($profile_cache_key);
         $is_fresh = BlueSky_Helpers::is_cache_fresh($profile_cache_key);
         $cache_timestamp = null;
 
